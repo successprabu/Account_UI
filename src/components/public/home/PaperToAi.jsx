@@ -11,6 +11,7 @@ import { rupees, useDemoClock } from './motion';
 /**
  * Hero animation that tells the MySuccess story in three scenes:
  * a messy paper notebook → the same records in clean software → AI suggestions from that data.
+ * The sample records are generic business entries in English so the story fits any business.
  */
 
 const STAGES = [
@@ -20,10 +21,10 @@ const STAGES = [
 ];
 
 const ROWS = [
-  ['முருகன் · மதுரை', 1001],
-  ['லட்சுமி · சேலம்', 501],
-  ['செல்வம் · திருச்சி', 2001],
-  ['கவிதா · கோவை', 1116],
+  ['Ravi Kumar · Advance', 5000],
+  ['Invoice #214', 1250],
+  ['Priya Stores', 3400],
+  ['Office rent', 2600],
 ];
 const TOTAL = ROWS.reduce((s, r) => s + r[1], 0);
 const BARS = [38, 52, 44, 60, 48, 72, 96];
@@ -56,7 +57,7 @@ const Paper = () => (
         p: 2,
         pl: 4,
         backgroundImage: 'repeating-linear-gradient(transparent 0 27px, #bfdbfe 27px 28px), linear-gradient(90deg, transparent 22px, #fca5a5 22px 24px, transparent 24px)',
-        fontFamily: '"Segoe Print", "Comic Sans MS", "Noto Sans Tamil", cursive',
+        fontFamily: '"Segoe Print", "Bradley Hand", "Comic Sans MS", cursive',
         color: '#1e3a8a',
       }}
     >
@@ -67,9 +68,9 @@ const Paper = () => (
         </Stack>
       ))}
       <Stack direction="row" justifyContent="space-between" sx={{ mt: 1, height: 28, alignItems: 'flex-end', color: '#dc2626', fontWeight: 700 }}>
-        <span>மொத்தம்</span>
+        <span>Total</span>
         <span>
-          <span style={{ textDecoration: 'line-through' }}>4,519</span> 4,61? ❓
+          <span style={{ textDecoration: 'line-through' }}>12,150</span> 12,2?? ❓
         </span>
       </Stack>
       {/* tea stain */}
@@ -81,7 +82,7 @@ const Paper = () => (
 const Digital = ({ tx }) => (
   <Box sx={{ height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
     <Box sx={{ width: '72%', bgcolor: 'background.paper', borderRadius: 4, boxShadow: '0 18px 40px rgba(99,102,241,0.25)', overflow: 'hidden', border: 1, borderColor: 'divider' }}>
-      <Box sx={{ background: 'var(--ms-gradient)', color: '#fff', px: 2, py: 1.25, fontWeight: 700, fontSize: 14 }}>DigiMoi</Box>
+      <Box sx={{ background: 'var(--ms-gradient)', color: '#fff', px: 2, py: 1.25, fontWeight: 700, fontSize: 14 }}>MySuccess</Box>
       <Box sx={{ p: 1.5 }}>
         {ROWS.map(([n, a], i) => (
           <Stack key={n} component={motion.div} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.12 }} direction="row" justifyContent="space-between" sx={{ py: 0.75, borderBottom: 1, borderColor: 'divider', fontSize: 13 }}>
@@ -133,7 +134,7 @@ const Ai = ({ tx }) => (
           {tx('AI tip')}
         </Typography>
         <Typography variant="body2" sx={{ color: '#fff', fontWeight: 500 }}>
-          {tx('Most bookings come on Sundays. Offer a weekday price to fill more dates.')}
+          {tx('Sales are highest on weekends. Plan more stock and staff for Saturdays.')}
         </Typography>
       </Box>
     </Stack>
