@@ -7,7 +7,7 @@ import { CONTACT } from '../public/products';
  * Privacy policy for the website and the My Success Android app (needed for Google Play).
  * Kept in plain English; update the date when anything changes.
  */
-const UPDATED = '26 November 2026';
+const UPDATED = '1 December 2026';
 
 const SECTIONS = [
   {
@@ -39,6 +39,7 @@ const SECTIONS = [
     body: [
       'People you give access to: helpers you add to a function, hall staff, school staff with the right role, and parents for their own children only.',
       'Service providers that run parts of the service for us: Microsoft Azure (hosting), Razorpay (online payments; we never see card or UPI PIN details), Google Firebase (app notifications), email and SMS providers, and Anthropic (AI features).',
+      'Google Analytics on our website: which pages are visited and which buttons are used (for example, WhatsApp or sign-up), so we can improve the site. Private links are reported without their code, and it does not receive your name, phone number or records.',
       'Authorities, only when the law requires it.',
     ],
   },

@@ -4,6 +4,7 @@ import Rootlayout from "./components/common/Rootlayout";
 import Home from "./components/screen/Home";
 import PageLoader from "./components/common/PageLoader";
 import SupportChat from "./components/public/SupportChat";
+import { PageTracker } from "./utils/analytics";
 // import Registration from "./components/screen/Registration";
 // import AboutUs from "./components/screen/AboutUs";
 // import PageNotFound from "./components/screen/PageNotFound";
@@ -149,6 +150,7 @@ const Resume = lazy(() => import("./components/screen/AntonyResume/Resume"));
 const Router = () => {
   return (
     <BrowserRouter>
+    <PageTracker />
     <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="login" element={<Login />} />

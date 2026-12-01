@@ -1,4 +1,5 @@
 import { payOnline } from '../../mahal/payOnline';
+import { track } from '../../../utils/analytics';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { useTx } from '../../../language/site';
@@ -280,6 +281,7 @@ const MahalDetails = () => {
     });
     setSending(false);
     if (res.ok) {
+      track('booking_request', { mahal_id: Number(id) });
       setResult(res.data);
       setInfo((i) => {
         const req = new Set(i.requestedDates);
