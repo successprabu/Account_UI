@@ -1,0 +1,87 @@
+/* Public home page: background glow, marquee, animated gradient text and the typing caret. */
+
+.ms-home-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: ms-float 14s ease-in-out infinite alternate;
+}
+@keyframes ms-float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.12); }
+  100% { transform: translate(-30px, 20px) scale(0.95); }
+}
+
+.ms-gradient-text {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899, #f59e0b, #6366f1);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ms-shimmer 8s linear infinite;
+}
+@keyframes ms-shimmer {
+  to { background-position: 300% 0; }
+}
+
+.ms-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ms-marquee-track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: ms-marquee 45s linear infinite;
+}
+.ms-marquee:hover .ms-marquee-track { animation-play-state: paused; }
+@keyframes ms-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.ms-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: ms-blink 1s steps(1) infinite;
+}
+@keyframes ms-blink {
+  50% { opacity: 0; }
+}
+
+/* Card whose border glows with the brand gradient on hover */
+.ms-glow-card {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ms-glow-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.ms-glow-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(99, 102, 241, 0.18); }
+.ms-glow-card:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-home-blob,
+  .ms-gradient-text,
+  .ms-caret { animation: none; }
+  .ms-marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .ms-marquee-track > [aria-hidden='true'] { display: none; }
+  .ms-glow-card:hover { transform: none; }
+}
