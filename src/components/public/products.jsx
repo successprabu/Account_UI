@@ -15,42 +15,10 @@ export const linkProps = (link) =>
     : { component: RouterLink, to: link?.to };
 
 /**
- * The MySuccess products. Each live product has its own demo and pricing link. Titles and long descriptions come from the
+ * The MySuccess products, in the order the site shows them (Mahal Management, School ERP, DigiMoi, then the rest). Each live product has its own demo and pricing link. Titles and long descriptions come from the
  * translation files (titleKey / descriptionKey) so they show in all languages.
  */
 export const PRODUCTS = [
-  {
-    id: 'moitech',
-    titleKey: 'moitech',
-    title: 'DigiMoi',
-    descriptionKey: 'moitechDescription',
-    tagline: 'Moi and function accounting, done in minutes',
-    summary:
-      'Record every moi gift by name, village and amount during the function, then see totals, expenses and the handover summary the same evening.',
-    icon: <VolunteerActivismOutlinedIcon />,
-    color: '#6366f1',
-    features: [
-      'Record moi entries by name, village and amount',
-      'Type names in Tamil from an English keyboard',
-      'Track function expenses and other receipts',
-      'Income, expense and village-wise reports as PDF or Excel',
-      'Handover summary for the family at the end',
-    ],
-    cta: { label: 'Try DigiMoi free', to: '/purchase' },
-    demo: { label: 'Start the free trial', to: '/purchase' },
-    pricing: { to: '/pricing?product=moitech' },
-    // Shown when someone picks Moitech from the footer.
-    start: {
-      title: 'Want to try DigiMoi?',
-      steps: [
-        'Register with your mobile number. The first 7 days are free.',
-        'Sign in with your mobile number and password.',
-        'Add your function and start recording moi entries.',
-      ],
-      action: { label: 'Register for free', to: '/purchase' },
-      signIn: true,
-    },
-  },
   {
     id: 'mahal',
     titleKey: 'mahalManagement',
@@ -107,6 +75,38 @@ export const PRODUCTS = [
     demo: { label: 'Open the School ERP demo', href: SCHOOL_ERP_URL },
     // School has its own price list on the School ERP site
     pricing: { href: SCHOOL_PRICING_URL },
+  },
+  {
+    id: 'moitech',
+    titleKey: 'moitech',
+    title: 'DigiMoi',
+    descriptionKey: 'moitechDescription',
+    tagline: 'Moi and function accounting, done in minutes',
+    summary:
+      'Record every moi gift by name, village and amount during the function, then see totals, expenses and the handover summary the same evening.',
+    icon: <VolunteerActivismOutlinedIcon />,
+    color: '#6366f1',
+    features: [
+      'Record moi entries by name, village and amount',
+      'Type names in Tamil from an English keyboard',
+      'Track function expenses and other receipts',
+      'Income, expense and village-wise reports as PDF or Excel',
+      'Handover summary for the family at the end',
+    ],
+    cta: { label: 'Try DigiMoi free', to: '/purchase' },
+    demo: { label: 'Start the free trial', to: '/purchase' },
+    pricing: { to: '/pricing?product=moitech' },
+    // Shown when someone picks Moitech from the footer.
+    start: {
+      title: 'Want to try DigiMoi?',
+      steps: [
+        'Register with your mobile number. The first 7 days are free.',
+        'Sign in with your mobile number and password.',
+        'Add your function and start recording moi entries.',
+      ],
+      action: { label: 'Register for free', to: '/purchase' },
+      signIn: true,
+    },
   },
   {
     id: 'custom',

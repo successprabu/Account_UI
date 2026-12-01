@@ -9,16 +9,20 @@ import CheckIcon from '@mui/icons-material/Check';
 import { CtaBand, IconTile } from '../public/Section';
 import { PRODUCTS, linkProps } from '../public/products';
 import DemoMenu from '../public/DemoMenu';
+import { SERVICE_DEMOS } from '../public/home/ServiceDemos';
+import { Reveal } from '../public/home/motion';
+import '../public/home/home.css';
 
 const ProductBlock = ({ product, reverse }) => {
   const tx = useTx();
   const { t } = useTranslation();
   const p = product;
+  const Demo = SERVICE_DEMOS[p.id];
   const ctaProps = p.cta.href ? { href: p.cta.href, target: '_blank', rel: 'noopener noreferrer', endIcon: <OpenInNewIcon /> } : { component: RouterLink, to: p.cta.to, endIcon: <ArrowForwardIcon /> };
   return (
     <Box component="section" id={p.id} sx={{ py: { xs: 6, md: 8 }, scrollMarginTop: 80 }}>
       <Container maxWidth="lg">
-        <Grid container spacing={{ xs: 4, md: 8 }} alignItems="flex-start" direction={reverse ? 'row-reverse' : 'row'}>
+        <Grid container spacing={{ xs: 4, md: 8 }} alignItems="center" direction={reverse ? 'row-reverse' : 'row'}>
           <Grid item xs={12} md={6}>
             <IconTile color={p.color} size={56}>
               {p.icon}
@@ -58,6 +62,17 @@ const ProductBlock = ({ product, reverse }) => {
             </Stack>
           </Grid>
           <Grid item xs={12} md={6}>
+            {Demo && (
+              <Reveal sx={{ position: 'relative', mb: 3, maxWidth: 480, mx: 'auto' }}>
+                <Demo />
+                <Chip
+                  icon={<Box component="span" sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#ef4444', ml: '8px !important', animation: 'ms-blink 1.2s steps(1) infinite' }} />}
+                  label={tx(p.comingSoon ? 'Preview' : 'Live demo')}
+                  size="small"
+                  sx={{ position: 'absolute', top: -12, right: 16, bgcolor: 'background.paper', boxShadow: 2, fontWeight: 700 }}
+                />
+              </Reveal>
+            )}
             <Card sx={{ p: { xs: 2.5, md: 3.5 }, borderRadius: 4 }}>
               <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 2 }}>
                 {tx(p.comingSoon ? 'What it will do' : 'What it does')}
