@@ -32,21 +32,6 @@ import '../public/home/home.css';
 
 const AUDIENCE = ['Families & functions', 'Marriage halls', 'Schools', 'Every business'];
 
-const HIGHLIGHTS = [
-  'Tamil typing from an English keyboard',
-  'Moi entries in seconds',
-  'Handover summary for the family',
-  'Online hall booking',
-  'No double bookings',
-  'Advance and balance tracking',
-  'Attendance and exam results',
-  'Fee receipts',
-  'Parent and teacher portals',
-  'PDF and Excel reports',
-  '6 Indian languages',
-  'UPI, card and net banking',
-];
-
 const AIM = [
   {
     icon: <FlagOutlinedIcon />,
@@ -303,24 +288,6 @@ const Home = () => {
             </Grid>
           </Grid>
         </Container>
-      </Box>
-
-      {/* Moving strip of what the products do */}
-      <Box className="ms-marquee" sx={{ py: 2.5, borderBlock: 1, borderColor: 'divider', bgcolor: 'background.paper' }}>
-        <Box className="ms-marquee-track">
-          {[0, 1].map((copy) =>
-            HIGHLIGHTS.map((h) => (
-              <Chip
-                key={`${copy}-${h}`}
-                aria-hidden={copy === 1 ? 'true' : undefined}
-                icon={<CheckCircleIcon sx={{ fontSize: 18 }} />}
-                label={tx(h)}
-                variant="outlined"
-                sx={{ fontWeight: 600, py: 2.25, px: 0.5, borderRadius: 999, bgcolor: 'background.default', '& .MuiChip-icon': { color: 'primary.main' } }}
-              />
-            )),
-          )}
-        </Box>
       </Box>
 
       {/* Aim, vision and promise */}
