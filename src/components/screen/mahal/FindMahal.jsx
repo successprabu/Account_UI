@@ -31,6 +31,12 @@ import { EmptyState } from '../../ui';
 import { searchMahals, toDay } from '../../../api/mahal';
 import { EVENT_TYPES, MahalImage, fadeUp, placeLine, rupees } from '../../mahal/shared';
 import AiChat from '../../mahal/AiChat';
+import { BookingSteps, HallScene } from '../../mahal/FindMahalScenes';
+import { RotatingWord } from '../../public/home/motion';
+import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import '../../public/home/home.css';
 
 const MotionCard = motion(Card);
 
@@ -49,7 +55,7 @@ const MahalCard = ({ mahal, index, date }) => {
       layout
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-      sx={{ height: '100%', overflow: 'hidden', '&:hover': { boxShadow: theme.shadows[8] } }}
+      sx={{ height: '100%', overflow: 'hidden', borderRadius: 4, '& img': { transition: 'transform .6s ease' }, '&:hover img': { transform: 'scale(1.08)' }, '&:hover': { boxShadow: theme.shadows[8] } }}
     >
       <CardActionArea component={RouterLink} to={to} sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
         <MahalImage mahal={mahal} height={180}>
@@ -170,28 +176,45 @@ const FindMahal = () => {
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', display: 'flex', flexDirection: 'column' }}>
       <AppHeader />
 
-      {/* Hero */}
-      <Box sx={{ position: 'relative', overflow: 'hidden', background: 'var(--ms-gradient, linear-gradient(135deg,#6366f1,#db2777))', color: '#fff', pt: { xs: 6, md: 9 }, pb: { xs: 12, md: 14 } }}>
-        {[0, 1, 2].map((i) => (
-          <Box
-            key={i}
-            component={motion.div}
-            aria-hidden
-            animate={{ y: [0, -18, 0], x: [0, 10, 0] }}
-            transition={{ duration: 8 + i * 2, repeat: Infinity, ease: 'easeInOut' }}
-            sx={{ position: 'absolute', borderRadius: '50%', bgcolor: 'rgba(255,255,255,.12)', width: [220, 140, 320][i], height: [220, 140, 320][i], top: ['-60px', '40%', '10%'][i], left: ['-40px', '70%', '85%'][i] }}
-          />
-        ))}
+      {/* Hero: festive night colours, rotating occasions and an animated hall */}
+      <Box sx={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #3b0764 0%, #7f1d1d 55%, #b45309 100%)', color: '#fff', pt: { xs: 5, md: 8 }, pb: { xs: 12, md: 14 } }}>
+        <Box aria-hidden className="ms-home-blob" sx={{ width: 380, height: 380, top: -140, left: -100, background: '#e11d48', opacity: 0.35 }} />
+        <Box aria-hidden className="ms-home-blob" sx={{ width: 320, height: 320, bottom: -160, right: '30%', background: '#f59e0b', opacity: 0.3, animationDelay: '-6s' }} />
         <Container maxWidth="lg" sx={{ position: 'relative' }}>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <Typography variant="overline" sx={{ opacity: 0.85, letterSpacing: 2 }}>{tx("Online mahal booking")}</Typography>
-            <Typography variant="h2" component="h1" sx={{ color: '#fff', fontWeight: 800, fontSize: { xs: 32, md: 48 }, maxWidth: 720, lineHeight: 1.1 }}>
-              {tx("Find the perfect hall for your celebration")}
-            </Typography>
-            <Typography sx={{ mt: 1.5, opacity: 0.9, fontSize: { xs: 16, md: 18 }, maxWidth: 620 }}>
-              {tx("Marriages, receptions, birthdays and more. Check free dates, compare halls and send a booking request in minutes.")}
-            </Typography>
-          </motion.div>
+          <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center">
+            <Grid item xs={12} md={7}>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+                <Chip label={tx("Online mahal booking")} sx={{ bgcolor: 'rgba(255,255,255,0.15)', color: '#fff', fontWeight: 700, letterSpacing: 1, backdropFilter: 'blur(4px)' }} />
+                <Typography variant="h2" component="h1" sx={{ mt: 2, color: '#fff', fontWeight: 800, fontSize: { xs: 32, md: 48 }, maxWidth: 640, lineHeight: 1.1 }}>
+                  {tx("Find the perfect hall for your celebration")}
+                </Typography>
+                <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 2, fontSize: { xs: 18, md: 22 }, fontWeight: 700 }}>
+                  <Typography component="span" sx={{ fontSize: 'inherit', fontWeight: 500, opacity: 0.85, color: '#fff' }}>
+                    {tx("Perfect for")}
+                  </Typography>
+                  <RotatingWord words={EVENT_TYPES.filter((e) => e.key !== 'Other').map((e) => tx(e.key))} sx={{ color: '#fde68a' }} />
+                </Stack>
+                <Typography sx={{ mt: 1.5, opacity: 0.9, fontSize: { xs: 16, md: 18 }, maxWidth: 580 }}>
+                  {tx("Marriages, receptions, birthdays and more. Check free dates, compare halls and send a booking request in minutes.")}
+                </Typography>
+                <Stack direction="row" spacing={2} flexWrap="wrap" useFlexGap sx={{ mt: 2.5 }}>
+                  {['See free dates', 'Compare price and capacity', 'Request in minutes'].map((x, i) => (
+                    <Stack key={x} component={motion.div} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.12 }} direction="row" spacing={0.75} alignItems="center">
+                      <CheckCircleIcon sx={{ fontSize: 18, color: '#fde68a' }} />
+                      <Typography variant="body2" sx={{ color: '#fff', fontWeight: 600 }}>
+                        {tx(x)}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </motion.div>
+            </Grid>
+            <Grid item xs={12} md={5}>
+              <motion.div initial={{ opacity: 0, scale: 0.9, rotate: 2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
+                <HallScene />
+              </motion.div>
+            </Grid>
+          </Grid>
         </Container>
       </Box>
 
@@ -314,6 +337,47 @@ const FindMahal = () => {
             </AnimatePresence>
           </Grid>
         )}
+      </Container>
+
+      {/* How booking works */}
+      <Box component="section" sx={{ py: { xs: 6, md: 9 }, bgcolor: 'background.paper', borderTop: 1, borderColor: 'divider' }}>
+        <Container maxWidth="lg">
+          <Box component={motion.div} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6 }} sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
+            <Typography variant="overline" color="primary.main">{tx("How booking works")}</Typography>
+            <Typography variant="h3" component="h2" sx={{ fontWeight: 800 }}>{tx("Your hall booked in four easy steps")}</Typography>
+          </Box>
+          <BookingSteps />
+        </Container>
+      </Box>
+
+      {/* For hall owners */}
+      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
+        <Box
+          component={motion.div}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          sx={{ position: 'relative', overflow: 'hidden', borderRadius: 5, px: { xs: 3, md: 6 }, py: { xs: 4, md: 5 }, color: '#fff', background: 'linear-gradient(135deg, #b45309 0%, #e11d48 100%)' }}
+        >
+          <Box aria-hidden component={motion.div} animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: 'linear' }} sx={{ position: 'absolute', right: -60, top: -60, width: 220, height: 220, borderRadius: '50%', border: '18px dashed rgba(255,255,255,0.15)' }} />
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} alignItems={{ md: 'center' }} justifyContent="space-between" sx={{ position: 'relative' }}>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Box component={motion.div} animate={{ y: [0, -6, 0] }} transition={{ duration: 2.5, repeat: Infinity }} sx={{ width: 64, height: 64, borderRadius: 3, display: 'grid', placeItems: 'center', bgcolor: 'rgba(255,255,255,0.18)', flexShrink: 0 }}>
+                <StorefrontOutlinedIcon sx={{ fontSize: 34 }} />
+              </Box>
+              <Box>
+                <Typography variant="h4" component="h2" sx={{ color: '#fff', fontWeight: 800 }}>{tx("Own a mahal?")}</Typography>
+                <Typography sx={{ mt: 0.5, opacity: 0.92, maxWidth: 560 }}>
+                  {tx("List your hall here and take bookings online, with a calendar that stops double bookings. The first month is free.")}
+                </Typography>
+              </Box>
+            </Stack>
+            <Button component={RouterLink} to="/mahal-reg" size="large" variant="contained" endIcon={<ArrowForwardIcon />} sx={{ bgcolor: '#fff', color: '#b45309', fontWeight: 700, flexShrink: 0, '&:hover': { bgcolor: '#fff7ed' } }}>
+              {tx("Register your mahal")}
+            </Button>
+          </Stack>
+        </Box>
       </Container>
 
       <PublicFooter />
