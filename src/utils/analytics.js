@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import PAGES from '../seo/pages.json';
 
 /**
  * Google Analytics 4 for the website, plus a title and description for each public page.
@@ -35,35 +36,8 @@ const DEFAULT_TITLE = 'My Success';
 const DEFAULT_DESCRIPTION =
   'MySuccess helps businesses modernize, go digital and grow with AI. DigiMoi, Mahal Management and School ERP in six languages.';
 
-export const PAGE_META = {
-  '/': [
-    'MySuccess Technologies | Mahal Management, School ERP & DigiMoi Software',
-    'Simple software for marriage halls, schools and families: Mahal Management hall booking, School Website with ERP and DigiMoi moi accounting, in six Indian languages.',
-  ],
-  '/services': [
-    'Products | Mahal Management, School ERP, DigiMoi & Custom Software',
-    'See our products working: online marriage hall booking, school website with ERP, DigiMoi moi and function accounting, and custom software with AI.',
-  ],
-  '/pricing': ['Pricing | MySuccess Technologies', 'Plans for Mahal Management, School ERP and DigiMoi. Start free, then pay by UPI, card or net banking.'],
-  '/mahals': [
-    'Book a Marriage Hall Online | Check Free Dates & Prices',
-    'Find a marriage hall for your wedding, reception or birthday. See free dates, compare price and capacity, and send a booking request in minutes.',
-  ],
-  '/mahals/status': ['Check My Hall Booking | Mahal Management', 'Check the status of your marriage hall booking with your booking number and phone.'],
-  '/mahal-reg': [
-    'Marriage Hall Booking Software | Mahal Management',
-    'Manage your marriage hall online: bookings, a calendar that stops double bookings, advance and balance payments, expenses and reports. First month free.',
-  ],
-  '/purchase': [
-    'DigiMoi | மொய் கணக்கு App – Moi & Function Accounting',
-    'Record moi entries in minutes with Tamil typing, track function expenses, and get PDF/Excel reports and a handover summary for the family.',
-  ],
-  '/contactus': ['Contact Us | MySuccess Technologies', 'Talk to MySuccess about Mahal Management, School ERP, DigiMoi or custom software. Free consultation.'],
-  '/about': ['About Us | MySuccess Technologies', 'MySuccess Technologies builds practical, reliable software that moves businesses, schools and families from paper to digital.'],
-  '/download-app': ['Download the MySuccess App for Android', 'Get the MySuccess app for DigiMoi and Mahal Management on your Android phone.'],
-  '/user-guide': ['User Guides | MySuccess', 'Step-by-step guides for DigiMoi, Mahal Management and School ERP.'],
-  '/privacy': ['Privacy Policy | MySuccess Technologies', 'How MySuccess collects, uses and protects your data.'],
-};
+/** Titles and descriptions of the public pages. The same file is used by public/server.js, so Google gets them in the first HTML. */
+export const PAGE_META = Object.fromEntries(Object.entries(PAGES).map(([path, p]) => [path, [p.title, p.description]]));
 const OUR_TITLES = new Set(Object.values(PAGE_META).map(([t]) => t));
 
 const setDescription = (text) => {
