@@ -21,6 +21,18 @@ if (!window.matchMedia) {
   });
 }
 
+// jsdom has no IntersectionObserver (framer-motion's whileInView uses it on the home page)
+if (!window.IntersectionObserver) {
+  window.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  };
+}
+
 // recharts measures its container; give it a size
 if (!window.ResizeObserver) {
   window.ResizeObserver = class {
