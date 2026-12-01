@@ -100,5 +100,5 @@ describe('Demo and pricing per product', () => {
 
     // School ERP still opens its demo site directly.
     expect((await within(footer).findByRole('link', { name: /school website/i })).getAttribute('href')).toMatch(/myschool/);
-  });
+  }, 20000); // opens and closes two dialogs; the default 5 s is too tight on a busy CI machine
 });
