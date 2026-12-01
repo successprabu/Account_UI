@@ -1,4 +1,5 @@
 import { useTx } from '../../language/site';
+import { track } from '../../utils/analytics';
 import { useState } from 'react';
 import { submitEnquiry } from '../../api/enquiries';
 import { useSearchParams } from 'react-router-dom';
@@ -67,6 +68,7 @@ const ContactUs = () => {
     const res = await submitEnquiry(form);
     setSending(false);
     if (res.ok) {
+      track('generate_lead', { topic: form.topic });
       setSaved(tx(res.message || 'Thank you. We will reply within one working day.'));
       setForm({ ...emptyForm, topic: form.topic });
     } else {

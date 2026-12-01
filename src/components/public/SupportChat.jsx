@@ -146,8 +146,21 @@ const SupportChat = () => {
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
-            sx={{ position: 'fixed', right: { xs: 16, md: 28 }, bottom: { xs: 16, md: 28 }, zIndex: 1300 }}
+            sx={{ position: 'fixed', right: { xs: 16, md: 28 }, bottom: { xs: 16, md: 28 }, zIndex: 1300, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 1.5 }}
           >
+            <Tooltip title={tx('WhatsApp us')} placement="left">
+              <Fab
+                component="a"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={tx('WhatsApp us')}
+                size="medium"
+                sx={{ bgcolor: '#25D366', color: '#fff', boxShadow: '0 10px 24px rgba(37,211,102,0.45)', '&:hover': { bgcolor: '#1ebe5b' } }}
+              >
+                <WhatsAppIcon />
+              </Fab>
+            </Tooltip>
             <Fab variant="extended" color="primary" onClick={() => setOpen(true)} aria-label="Chat with us" sx={{ fontWeight: 800, textTransform: 'none', boxShadow: `0 10px 30px ${alpha(theme.palette.primary.main, 0.45)}` }}>
               <Box component={motion.span} animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 2.5 }} sx={{ display: 'flex', mr: 1 }}>
                 <ChatRoundedIcon />

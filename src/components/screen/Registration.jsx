@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { track } from '../../utils/analytics';
 import { partnerRef } from "../../utils/partnerRef";
 import { FaCheck, FaRedo, FaUserPlus } from 'react-icons/fa';
 import { useTranslation } from "react-i18next";
@@ -198,6 +199,7 @@ const Registration = () => {
       setIsLoading(true); // Start the loader
       try {
         await axios.post(SAVE_NEW_CUSTOMER_API, { ...formData, referedBy: partnerRef() });
+        track('sign_up', { method: 'digimoi' });
         toast.success("Registration successful!");
         navigate("/login");
       } catch (error) {
