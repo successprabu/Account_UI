@@ -56,6 +56,9 @@ import { getBooking, listBookings, listMyMahals, recordPayment, saveBooking, set
 import { getInvoice, isStaffUser, markReminder } from '../../../api/mahalOps';
 import { getQuote, listPackages, DAY_KIND } from '../../../api/mahalPlus';
 import EventChecklist from '../../mahal/EventChecklist';
+import { CancelDialog, ChargesDialog, PaymentsList, RefundDialog, totalsOf } from '../../mahal/Settlement';
+import ElectricBoltOutlinedIcon from '@mui/icons-material/ElectricBoltOutlined';
+import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
 
 import { hallMessage, printInvoice, waLink } from '../../mahal/hallMessages';
 import ReceiptOutlinedIcon from '@mui/icons-material/ReceiptOutlined';
@@ -352,39 +355,23 @@ const Line = ({ label, children }) => (
   </Stack>
 );
 
-const ReasonDialog = ({ open, title, label, confirmText, onClose, onConfirm, busy }) => {
-  const [reason, setReason] = useState('');
-  useEffect(() => {
-    if (open) setReason('');
-  }, [open]);
-  return (
-    <Dialog open={open} onClose={busy ? undefined : onClose} maxWidth="xs" fullWidth>
-      <DialogTitle>{title}</DialogTitle>
-      <DialogContent>
-        <TextField autoFocus fullWidth multiline minRows={2} label={label} value={reason} onChange={(e) => setReason(e.target.value)} helperText="The customer sees this when they check their booking." sx={{ mt: 1 }} inputProps={{ maxLength: 300 }} />
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose} disabled={busy}>Back</Button>
-        <Button color="error" variant="contained" disabled={busy || reason.trim().length < 3} onClick={() => onConfirm(reason.trim())}>{confirmText}</Button>
-      </DialogActions>
-    </Dialog>
-  );
-};
-
 const PaymentDialog = ({ open, booking, onClose, onDone }) => {
+  const tx = useTx();
   const [amount, setAmount] = useState('');
   const [method, setMethod] = useState('Cash');
+  const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   useEffect(() => {
     if (open) {
       setAmount(booking?.balance ? String(booking.balance) : '');
+      setNote('');
       setErr('');
     }
   }, [open, booking]);
   const save = async () => {
     setBusy(true);
-    const res = await recordPayment(booking.id, Number(amount), method);
+    const res = await recordPayment(booking.id, Number(amount), method, note.trim());
     setBusy(false);
     if (res.ok) {
       notify.success('Payment recorded');
@@ -401,6 +388,7 @@ const PaymentDialog = ({ open, booking, onClose, onDone }) => {
           <TextField select label="Paid by" value={method} onChange={(e) => setMethod(e.target.value)}>
             {PAY_METHODS.map((p) => <MenuItem key={p} value={p}>{p}</MenuItem>)}
           </TextField>
+          <TextField label={tx('Note (optional)')} value={note} onChange={(e) => setNote(e.target.value)} inputProps={{ maxLength: 200 }} helperText={tx('Printed on the receipt, e.g. second instalment')} />
           {err && <Alert severity="error">{err}</Alert>}
         </Stack>
       </DialogContent>
@@ -421,6 +409,9 @@ const BookingDrawer = ({ id, reloadKey, onClose, onChanged, onEdit }) => {
   const [busy, setBusy] = useState(false);
   const [ask, setAsk] = useState(null); // 'Rejected' | 'Cancelled' | 'Completed' | 'Confirmed'
   const [paying, setPaying] = useState(false);
+  const [refunding, setRefunding] = useState(false);
+  const [charging, setCharging] = useState(false);
+  const [payKey, setPayKey] = useState(0); // reloads the payments list after a payment or refund
   const [invoicing, setInvoicing] = useState(false);
   const tx = useTx();
   const staff = isStaffUser();
@@ -460,22 +451,30 @@ const BookingDrawer = ({ id, reloadKey, onClose, onChanged, onEdit }) => {
     };
   }, [id, reloadKey]);
 
-  const change = async (status, reason) => {
+  const change = async (status, reason, refund) => {
     setBusy(true);
-    const res = await setBookingStatus(b.id, status, reason);
+    const res = await setBookingStatus(b.id, status, reason, refund);
     setBusy(false);
     setAsk(null);
     if (res.ok) {
       notify.success(res.message);
       setB(res.data);
+      setPayKey((k) => k + 1);
       onChanged();
     } else notify.error(res.message);
+  };
+  const updated = (nb) => {
+    setB(nb);
+    setPayKey((k) => k + 1);
+    onChanged();
   };
 
   const s = b ? effectiveStatus(b) : null;
   const meta = b ? eventMeta(b.eventType) : null;
-  const paid = b ? (b.advance || 0) + (b.rcdAmount || 0) : 0;
+  const t = totalsOf(b);
+  const paid = t.paid;
   const live = b && (b.status === 'Confirmed' || b.status === 'Completed');
+  const ended = b && (b.status === 'Cancelled' || b.status === 'Rejected');
 
   return (
     <Drawer anchor="right" open={!!id} onClose={onClose} PaperProps={{ sx: { width: narrow ? '100%' : 440 } }}>
@@ -541,27 +540,50 @@ const BookingDrawer = ({ id, reloadKey, onClose, onChanged, onEdit }) => {
                 </Typography>
               )}
               {b.discount > 0 && <Line label="Discount">− {rupees(b.discount)}</Line>}
+              {b.extraAmount > 0 && <Line label={tx('Extra charges')}>+ {rupees(b.extraAmount)}</Line>}
+              {b.extraCharges?.length > 0 && (
+                <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: -0.5, mb: 0.5 }}>
+                  {b.extraCharges.map((c) => `${c.name} ${rupees(c.amount)}`).join(' · ')}
+                </Typography>
+              )}
               <Line label="Received">{rupees(paid)}{b.payMethod ? ` · ${b.payMethod}` : ''}</Line>
+              {t.refunded > 0 && <Line label={tx('Refunded')}>− {rupees(t.refunded)}</Line>}
               <Divider sx={{ my: 1 }} />
-              <Stack direction="row" justifyContent="space-between" alignItems="center">
-                <Typography fontWeight={700}>Balance</Typography>
-                <Typography variant="h6" fontWeight={800} color={b.balance > 0 ? 'warning.main' : 'success.main'}>{rupees(b.balance)}</Typography>
-              </Stack>
-              {b.totalAmount - b.discount > 0 && (
+              {ended ? (
+                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                  <Typography fontWeight={700}>{tx('Kept by the hall')}</Typography>
+                  <Typography variant="h6" fontWeight={800}>{rupees(t.kept)}</Typography>
+                </Stack>
+              ) : (
+                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                  <Typography fontWeight={700}>Balance</Typography>
+                  <Typography variant="h6" fontWeight={800} color={b.balance > 0 ? 'warning.main' : 'success.main'}>{rupees(b.balance)}</Typography>
+                </Stack>
+              )}
+              {!ended && t.bill > 0 && (
                 <Box sx={{ mt: 1, height: 8, borderRadius: 4, bgcolor: 'action.hover', overflow: 'hidden' }}>
-                  <Box component={motion.div} initial={{ width: 0 }} animate={{ width: `${Math.min(100, (paid / (b.totalAmount - b.discount)) * 100)}%` }} transition={{ duration: 0.8, ease: 'easeOut' }} sx={{ height: '100%', bgcolor: 'success.main', borderRadius: 4 }} />
+                  <Box component={motion.div} initial={{ width: 0 }} animate={{ width: `${Math.min(100, (paid / t.bill) * 100)}%` }} transition={{ duration: 0.8, ease: 'easeOut' }} sx={{ height: '100%', bgcolor: 'success.main', borderRadius: 4 }} />
                 </Box>
               )}
               {live && b.balance > 0 && (
                 <Button sx={{ mt: 1.5 }} fullWidth variant="outlined" startIcon={<PaymentsOutlinedIcon />} onClick={() => setPaying(true)}>Record payment</Button>
               )}
               {live && (
+                <Button sx={{ mt: 1 }} fullWidth variant="outlined" color="warning" startIcon={<ElectricBoltOutlinedIcon />} onClick={() => setCharging(true)}>
+                  {tx(b.extraAmount > 0 ? 'Edit final bill' : 'Final bill: electricity and extra charges')}
+                </Button>
+              )}
+              {ended && !staff && t.refundable > 0 && (
+                <Button sx={{ mt: 1.5 }} fullWidth variant="outlined" color="error" startIcon={<CurrencyExchangeIcon />} onClick={() => setRefunding(true)}>{tx('Record refund')}</Button>
+              )}
+              {(live || (b.status === 'Cancelled' && paid > 0)) && (
                 <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
                   <Button fullWidth variant="outlined" startIcon={<ReceiptOutlinedIcon />} disabled={invoicing} onClick={() => invoice(false)}>{tx('Invoice')}</Button>
                   <Button fullWidth variant="outlined" color="success" startIcon={<WhatsAppIcon />} disabled={invoicing} onClick={() => invoice(true)}>{tx('Send invoice')}</Button>
                 </Stack>
               )}
               {b.invoiceNo && <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>{tx('Invoice no. {{n}}', { n: b.invoiceNo })}</Typography>}
+              {b.status !== 'Pending' && <PaymentsList booking={b} reloadKey={payKey} />}
               {(b.status === 'Confirmed' || b.status === 'Completed') && (
                 <Box sx={{ mt: 2.5, p: 2, borderRadius: 2, border: 1, borderColor: 'divider' }}>
                   <EventChecklist bookingId={b.id} />
@@ -586,7 +608,7 @@ const BookingDrawer = ({ id, reloadKey, onClose, onChanged, onEdit }) => {
             <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
               {b.status === 'Confirmed' && s === 'Completed' && <Button startIcon={<TaskAltIcon />} disabled={busy} onClick={() => change('Completed')}>Mark completed</Button>}
               {b.status === 'Confirmed' && !staff && <Button color="error" startIcon={<EventBusyOutlinedIcon />} disabled={busy} onClick={() => setAsk('Cancelled')}>Cancel booking</Button>}
-              {b.status === 'Cancelled' && <Button startIcon={<UndoIcon />} disabled={busy} onClick={() => change('Confirmed')}>Restore booking</Button>}
+              {b.status === 'Cancelled' && !(t.refunded > 0) && <Button startIcon={<UndoIcon />} disabled={busy} onClick={() => change('Confirmed')}>Restore booking</Button>}
               {b.status === 'Rejected' && <Button startIcon={<UndoIcon />} disabled={busy} onClick={() => change('Pending')}>Reopen request</Button>}
               {b.status === 'Completed' && <Button startIcon={<UndoIcon />} disabled={busy} onClick={() => change('Confirmed')}>Mark not completed</Button>}
             </Stack>
@@ -597,16 +619,17 @@ const BookingDrawer = ({ id, reloadKey, onClose, onChanged, onEdit }) => {
         )}
       </Box>
 
-      <ReasonDialog
+      <CancelDialog
         open={ask === 'Rejected' || ask === 'Cancelled'}
-        title={ask === 'Rejected' ? 'Decline this request?' : 'Cancel this booking?'}
-        label={ask === 'Rejected' ? 'Reason, e.g. dates not free' : 'Reason for cancelling'}
-        confirmText={ask === 'Rejected' ? 'Decline' : 'Cancel booking'}
+        status={ask}
+        booking={b}
         busy={busy}
         onClose={() => setAsk(null)}
-        onConfirm={(r) => change(ask, r)}
+        onConfirm={(r, refund) => change(ask, r, refund)}
       />
-      <PaymentDialog open={paying} booking={b} onClose={() => setPaying(false)} onDone={(nb) => { setPaying(false); setB(nb); onChanged(); }} />
+      <PaymentDialog open={paying} booking={b} onClose={() => setPaying(false)} onDone={(nb) => { setPaying(false); updated(nb); }} />
+      <RefundDialog open={refunding} booking={b} onClose={() => setRefunding(false)} onDone={(nb) => { setRefunding(false); updated(nb); }} />
+      <ChargesDialog open={charging} booking={b} onClose={() => setCharging(false)} onDone={(nb) => { setCharging(false); updated(nb); }} />
     </Drawer>
   );
 };

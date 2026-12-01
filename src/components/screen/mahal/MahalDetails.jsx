@@ -24,6 +24,10 @@ import {
   Typography,
   Fab,
   useMediaQuery,
+  Checkbox,
+  Collapse,
+  FormControlLabel,
+  Link,
 } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -158,6 +162,8 @@ const MahalDetails = () => {
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState('');
+  const [agreed, setAgreed] = useState(false);
+  const [showTerms, setShowTerms] = useState(false);
   const [result, setResult] = useState(null);
   const [extras, setExtras] = useState(null);
   const [packageId, setPackageId] = useState(null);
@@ -261,6 +267,7 @@ const MahalDetails = () => {
     if (form.email && !/^\S+@\S+\.\S+$/.test(form.email.trim())) er.email = 'Enter a valid email address';
     if (!form.eventType) er.eventType = 'Choose the event';
     if (form.guestCount && mahal?.capacity && Number(form.guestCount) > mahal.capacity) er.guestCount = tx('This hall seats up to {{n}}', { n: mahal.capacity });
+    if (info?.terms && !agreed) er.terms = "Please read and accept the hall's terms.";
     setErrors(er);
     return Object.keys(er).length === 0;
   };
@@ -278,6 +285,7 @@ const MahalDetails = () => {
       toDate: toDay(range.to || range.from),
       packageId: packageId || null,
       addonIds,
+      acceptTerms: info?.terms ? agreed : undefined,
     });
     setSending(false);
     if (res.ok) {
@@ -569,6 +577,25 @@ const MahalDetails = () => {
                           <label htmlFor="mahal-website">{tx("Website")}</label>
                           <input id="mahal-website" tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} />
                         </Box>
+                        {info?.terms && (
+                          <Box sx={{ p: 1.5, borderRadius: 2, border: 1, borderColor: errors.terms ? 'error.main' : 'divider' }}>
+                            <FormControlLabel
+                              control={<Checkbox checked={agreed} onChange={(e) => { setAgreed(e.target.checked); if (errors.terms) setErrors((er) => ({ ...er, terms: undefined })); }} />}
+                              label={
+                                <Typography variant="body2">
+                                  {tx("I have read and accept the hall's terms")}{' '}
+                                  <Link component="button" type="button" onClick={() => setShowTerms((v) => !v)} sx={{ verticalAlign: 'baseline' }}>
+                                    {tx(showTerms ? 'Hide terms' : 'Read terms')}
+                                  </Link>
+                                </Typography>
+                              }
+                            />
+                            <Collapse in={showTerms}>
+                              <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-line', mt: 1, maxHeight: 220, overflowY: 'auto' }}>{info.terms}</Typography>
+                            </Collapse>
+                            {errors.terms && <Typography color="error" variant="caption" display="block">{tx(errors.terms)}</Typography>}
+                          </Box>
+                        )}
                         {sendError && <Alert severity="error">{sendError}</Alert>}
                         <Button
                           type="submit"

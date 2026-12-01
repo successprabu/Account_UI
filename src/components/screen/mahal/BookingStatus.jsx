@@ -129,8 +129,12 @@ const BookingStatus = () => {
                       <Divider />
                       <Row label={tx("Hall rent")} value={rupees(booking.totalAmount)} />
                       {booking.discount > 0 && <Row label={tx("Discount")} value={`− ${rupees(booking.discount)}`} />}
+                      {(booking.extraCharges || []).map((c, i) => <Row key={i} label={c.name} value={`+ ${rupees(c.amount)}`} />)}
                       {booking.paid > 0 && <Row label={tx("Paid")} value={rupees(booking.paid)} />}
-                      <Row label={tx("Balance")} value={rupees(booking.balance)} strong />
+                      {booking.refundAmount > 0 && <Row label={tx("Refunded")} value={`− ${rupees(booking.refundAmount)}`} />}
+                      {booking.status === 'Cancelled' || booking.status === 'Rejected'
+                        ? null
+                        : <Row label={tx("Balance")} value={rupees(booking.balance)} strong />}
                     </>
                   )}
                 </Stack>
