@@ -226,7 +226,7 @@ const Home = () => {
   const tx = useTx();
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default', overflowX: 'hidden' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default', overflowX: 'clip' /* 'hidden' would stop the header from staying at the top */ }}>
       <AppHeader />
 
       {/* Hero: the promise on the left, the paper → digital → AI story on the right */}
