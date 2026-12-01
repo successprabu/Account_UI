@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
-  Alert, Box, Button, Card, Collapse, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Link, Stack, Switch, TextField, Typography,
+  Alert, Box, Button, Card, Chip, Collapse, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, InputAdornment, Link, Stack, Switch, TextField, Typography,
 } from '@mui/material';
 import ReceiptOutlinedIcon from '@mui/icons-material/ReceiptOutlined';
 import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
+import GavelOutlinedIcon from '@mui/icons-material/GavelOutlined';
+import { forgetHalls } from './Settlement';
 import { saveBilling } from '../../api/mahalOps';
 import { notify } from '../ui';
 import { useTx } from '../../language/site';
@@ -13,6 +15,15 @@ import { useTx } from '../../language/site';
  * account: the owner pastes the Key Id and Key Secret from the Razorpay dashboard. The secret is stored encrypted
  * and never shown again.
  */
+// One-tap starting points for the hall's terms; the owner edits them freely.
+const TERM_IDEAS = [
+  'Advance is not refundable if cancelled within 30 days of the event.',
+  'Electricity is charged by meter reading after the event.',
+  'Music and sound must stop by 10 PM.',
+  'Any damage to the hall or items is charged at actual cost.',
+  'The hall must be vacated at the booked end time.',
+];
+
 const BillingDialog = ({ open, mahal, onClose, onSaved }) => {
   const tx = useTx();
   const [form, setForm] = useState(null);
@@ -28,6 +39,8 @@ const BillingDialog = ({ open, mahal, onClose, onSaved }) => {
       payOnline: !!mahal.payOnline,
       razorpayKeyId: mahal.razorpayKeyId || '',
       razorpayKeySecret: '',
+      terms: mahal.terms || '',
+      ebUnitRate: mahal.ebUnitRate ? String(mahal.ebUnitRate) : '',
     });
   }, [open, mahal]);
 
@@ -35,17 +48,18 @@ const BillingDialog = ({ open, mahal, onClose, onSaved }) => {
   const submit = async (e) => {
     e.preventDefault();
     setSaving(true);
-    const res = await saveBilling({ ...form, gstRate: Number(form.gstRate) || 18 });
+    const res = await saveBilling({ ...form, gstRate: Number(form.gstRate) || 18, terms: form.terms.trim(), ebUnitRate: Number(form.ebUnitRate) || 0 });
     setSaving(false);
     if (res.ok) {
       notify.success(tx(res.message));
+      forgetHalls();
       onSaved({ ...mahal, ...res.data });
     } else notify.error(tx(res.message));
   };
 
   return (
     <Dialog open={open} onClose={saving ? undefined : onClose} maxWidth="sm" fullWidth PaperProps={{ component: 'form', onSubmit: submit, noValidate: true }}>
-      <DialogTitle>{tx('Billing and online payment')} · {mahal?.mahalName}</DialogTitle>
+      <DialogTitle>{tx('Billing, payments and terms')} · {mahal?.mahalName}</DialogTitle>
       {form && (
         <DialogContent dividers>
           <Stack spacing={2.5}>
@@ -80,6 +94,37 @@ const BillingDialog = ({ open, mahal, onClose, onSaved }) => {
                   </Alert>
                 </Stack>
               </Collapse>
+            </Card>
+
+            <Card variant="outlined" sx={{ p: 2 }}>
+              <Stack direction="row" spacing={1} alignItems="center"><GavelOutlinedIcon color="primary" /><Typography fontWeight={700}>{tx('Booking terms and charges')}</Typography></Stack>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 1.5 }}>
+                {tx('Customers see these terms and must accept them when they book online. They are printed on every invoice and receipt.')}
+              </Typography>
+              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 1.5 }}>
+                {TERM_IDEAS.map((idea) => (
+                  <Chip key={idea} size="small" variant="outlined" label={`+ ${tx(idea)}`} onClick={() => setForm((f) => ({ ...f, terms: `${f.terms.trim() ? `${f.terms.trim()}\n` : ''}• ${tx(idea)}`.slice(0, 2000) }))} />
+                ))}
+              </Stack>
+              <TextField
+                fullWidth
+                multiline
+                minRows={4}
+                label={tx('Terms and conditions')}
+                value={form.terms}
+                onChange={set('terms')}
+                inputProps={{ maxLength: 2000 }}
+                helperText={`${form.terms.length}/2000`}
+              />
+              <TextField
+                sx={{ mt: 2, width: 220 }}
+                label={tx('Electricity: ₹ per unit')}
+                value={form.ebUnitRate}
+                onChange={(e) => setForm((f) => ({ ...f, ebUnitRate: e.target.value.replace(/[^\d.]/g, '') }))}
+                InputProps={{ startAdornment: <InputAdornment position="start">₹</InputAdornment> }}
+                inputProps={{ inputMode: 'decimal' }}
+                helperText={tx('Used for the meter reading on the final bill.')}
+              />
             </Card>
           </Stack>
         </DialogContent>

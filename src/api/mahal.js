@@ -61,8 +61,16 @@ export const saveMahal = (mahal) => call({ method: 'post', url: `${R}SaveMahal`,
 export const listBookings = (filters = {}) => call({ method: 'get', url: `${R}Bookings`, params: filters, headers: auth() });
 export const getBooking = (id) => call({ method: 'get', url: `${R}Booking`, params: { id }, headers: auth() });
 export const saveBooking = (booking) => call({ method: 'post', url: `${R}SaveBooking`, data: booking, headers: auth() });
-export const setBookingStatus = (id, status, reason) => call({ method: 'post', url: `${R}SetStatus`, data: { id, status, reason }, headers: auth() });
-export const recordPayment = (id, amount, payMethod) => call({ method: 'post', url: `${R}RecordPayment`, data: { id, amount, payMethod }, headers: auth() });
+/** refund (optional, when cancelling or declining): { amount, method } given back now. */
+export const setBookingStatus = (id, status, reason, refund) =>
+  call({ method: 'post', url: `${R}SetStatus`, data: { id, status, reason, refundAmount: refund?.amount || undefined, refundMethod: refund?.method || undefined }, headers: auth() });
+export const recordPayment = (id, amount, payMethod, note) => call({ method: 'post', url: `${R}RecordPayment`, data: { id, amount, payMethod, note: note || undefined }, headers: auth() });
+/** Every payment and refund on a booking, each with a receipt number. */
+export const listPayments = (id) => call({ method: 'get', url: `${R}Payments`, params: { id }, headers: auth() });
+/** Money given back after a cancellation (owner only). */
+export const recordRefund = (id, amount, payMethod, note) => call({ method: 'post', url: `${R}RecordRefund`, data: { id, amount, payMethod, note: note || undefined }, headers: auth() });
+/** Final bill after the event: the full list of extra charges (replaces the saved one). */
+export const saveCharges = (id, charges) => call({ method: 'post', url: `${R}SaveCharges`, data: { id, charges }, headers: auth() });
 export const getMahalSummary = () => call({ method: 'get', url: `${R}Summary`, headers: auth() });
 
 // ---- location dropdowns (login needed)
