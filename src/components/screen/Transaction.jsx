@@ -41,7 +41,7 @@ import { AnimatedNumber, EntryField, rupees, speechLang } from "../moitech/share
 import ReceiptImportDialog from "../moitech/ReceiptImportDialog";
 import PayModeToggle, { useCurrentFunction } from "../moitech/PayModeToggle";
 import { DuplicateDialog, OfflineBanner, SidePicker, useSide } from "../moitech/FunctionDay";
-import { enqueue, isNetworkError, newClientRef } from "../moitech/offlineQueue";
+import { enqueue, isNetworkError, newClientRef, useOfflineQueue } from "../moitech/offlineQueue";
 
 const TEXT_FIELDS = ["villageName", "name", "initial", "remarks"];
 const SUGGEST_LANGS = new Set(["ta", "hi", "ml", "te", "kn"]);
@@ -92,6 +92,9 @@ const Transaction = () => {
   const [recordingField, setRecordingField] = useState(null);
   const recognitionRef = useRef(null);
   const [lastRecord, setLastRecord] = useState(null);
+  const { items: waiting } = useOfflineQueue();
+  // An entry saved on this device stops showing the "waiting" note once it has been sent.
+  const lastWaiting = !!lastRecord?.offline && waiting.some((i) => i.payload.clientRef === lastRecord.transaction?.clientRef);
   const [savedCount, setSavedCount] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
   const [autoTranslateEnabled, setAutoTranslateEnabled] = useState(false);
@@ -517,7 +520,7 @@ const Transaction = () => {
                       </IconButton>
                     </Tooltip>
                   </Stack>
-                  {lastRecord.offline && (
+                  {lastWaiting && (
                     <Alert severity="warning" sx={{ mb: 1 }}>{tx("Saved on this device. It will be sent when the internet is back.")}</Alert>
                   )}
                   {!lastRecord.offline && [

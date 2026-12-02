@@ -58,7 +58,13 @@ export const SidePicker = ({ sides, value, onChange, error }) => {
   );
 };
 
-const time = (d) => (d ? new Date(d).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '');
+/** The server sends times in UTC without a zone mark; read them as UTC so they show in local time. */
+const time = (d) => {
+  if (!d) return '';
+  const s = String(d);
+  const at = new Date(/[zZ]$|[+-]\d\d:?\d\d$/.test(s) ? s : `${s}Z`);
+  return at.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+};
 
 export const DuplicateDialog = ({ dup, onCancel, onSaveAnyway }) => {
   const tx = useTx();
