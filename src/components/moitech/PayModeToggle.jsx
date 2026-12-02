@@ -23,8 +23,19 @@ export const upiLink = (upiId, name, note) =>
   `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(name || '')}&cu=INR${note ? `&tn=${encodeURIComponent(note)}` : ''}`;
 
 /** The current function (from the saved user's functionId), with its family UPI ID if set. */
+// The current function is kept on this device too, so the UPI QR and the sides still work without internet.
+const cachedFunction = () => {
+  try {
+    const u = readUser();
+    const fn = u?.functionId ? JSON.parse(localStorage.getItem(`moiFn:${u.functionId}`)) : null;
+    return fn && fn.id === u.functionId ? fn : null;
+  } catch {
+    return null;
+  }
+};
+
 export const useCurrentFunction = () => {
-  const [fn, setFn] = useState(null);
+  const [fn, setFn] = useState(cachedFunction);
   useEffect(() => {
     const u = readUser();
     if (!u?.functionId) return;
@@ -33,7 +44,15 @@ export const useCurrentFunction = () => {
     (async () => API_SERVICE.get(LIST_FUNCTION_API, { id: u.functionId, customer_id: u.customerID, function_name: '', current_page: 1, page_size: 50 }))()
       .then((r) => {
         const list = r?.data?.data?.functions || [];
-        if (live) setFn(list.find((f) => f.id === u.functionId) || null);
+        const found = list.find((f) => f.id === u.functionId) || null;
+        if (found) {
+          try {
+            localStorage.setItem(`moiFn:${found.id}`, JSON.stringify(found));
+          } catch {
+            /* ignore */
+          }
+        }
+        if (live && r?.data?.result !== false) setFn(found);
       })
       .catch(() => {});
     return () => {

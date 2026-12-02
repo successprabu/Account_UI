@@ -23,6 +23,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { API_SERVICE } from '../common/CommonMethod';
 import { SAVE_HANDOVER_API } from '../common/CommonApiURL';
 import { AnimatedNumber, rupees } from './shared';
+import { CashCount, countTotal } from './FunctionDay';
 
 const readUser = () => {
   try {
@@ -45,12 +46,18 @@ const HandoverDialog = ({ open, person, onClose, onSaved }) => {
   // Online moi went to the family's UPI directly, so only the cash part is handed over.
   const total = person ? (person.receipt || 0) - (person.online || 0) + (person.others || 0) - (person.expense || 0) : 0;
   const [form, setForm] = useState({ handoverAmount: '', receivedBy: '', receivedByMoible: '', remarks: '' });
+  const [notes, setNotes] = useState({});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
     if (open) {
       setForm({ handoverAmount: '', receivedBy: person?.receivedBy || '', receivedByMoible: '', remarks: person?.remarks || '' });
+      try {
+        setNotes(person?.cashCount ? JSON.parse(person.cashCount) : {});
+      } catch {
+        setNotes({});
+      }
       setError('');
     }
   }, [open, person]);
@@ -85,6 +92,8 @@ const HandoverDialog = ({ open, person, onClose, onSaved }) => {
         handoverAmount: amount,
         differnceAmount: difference,
         remarks: form.remarks,
+        // Notes counted, kept with the handover (only the ones entered).
+        cashCount: countTotal(notes) > 0 ? JSON.stringify(Object.fromEntries(Object.entries(notes).filter(([, v]) => Number(v) > 0).map(([k, v]) => [k, Number(v)]))) : '',
         createdBy: user?.id ?? 0,
         createdDt: new Date().toISOString(),
         updatedBy: user?.id ?? 0,
@@ -135,8 +144,16 @@ const HandoverDialog = ({ open, person, onClose, onSaved }) => {
           {total < 0 ? ` · ${t('handoverOwed', { defaultValue: 'They spent more than they received: pay them back.' })}` : ''}
         </Typography>
         <Stack spacing={2}>
+          <CashCount
+            value={notes}
+            expected={total}
+            onChange={(n) => {
+              setNotes(n);
+              const counted = countTotal(n);
+              if (counted > 0) setForm((f) => ({ ...f, handoverAmount: String(counted) }));
+            }}
+          />
           <TextField
-            autoFocus
             required
             type="number"
             label={t('handoverAmount')}

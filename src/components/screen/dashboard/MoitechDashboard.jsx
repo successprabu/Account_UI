@@ -18,6 +18,7 @@ import { API_SERVICE } from '../../common/CommonMethod';
 import { StatCard, SectionCard, EmptyState } from '../../ui';
 import QuickActions, { DashboardPage } from './QuickActions';
 import FamilyStrip from '../../moitech/FamilyStrip';
+import { OfflineBanner, SideTotals } from '../../moitech/FunctionDay';
 
 const inr = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(n) || 0);
 const compact = (n) => new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(Number(n) || 0);
@@ -117,6 +118,8 @@ const MoitechDashboard = ({ role = 'NU' }) => {
         </Grid>
       </Grid>
 
+      <SideTotals bySide={summary?.bySide} />
+      <OfflineBanner />
       <FamilyStrip role={role} />
 
       <Typography variant="h5" component="h2" sx={{ mb: 1.5 }}>
