@@ -1556,5 +1556,6 @@
   "For weddings where the bride's and groom's families each have a counter. Each entry is marked with its side and you see totals per side.": "వధువు, వరుడు కుటుంబాలకు వేర్వేరు కౌంటర్లు ఉండే పెళ్లిళ్ల కోసం. ప్రతి ఎంట్రీకి దాని పక్షం గుర్తించబడుతుంది, ప్రతి పక్షం మొత్తం కనిపిస్తుంది.",
   "First side": "మొదటి పక్షం",
   "Second side": "రెండో పక్షం",
-  "Side": "పక్షం"
+  "Side": "పక్షం",
+  "No internet. They are sent automatically when the connection is back.": "ఇంటర్నెట్ లేదు. కనెక్షన్ రాగానే ఆటోమేటిక్‌గా పంపబడతాయి."
 }

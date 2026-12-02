@@ -1556,5 +1556,6 @@
   "For weddings where the bride's and groom's families each have a counter. Each entry is marked with its side and you see totals per side.": "വധുവിന്റെയും വരന്റെയും കുടുംബങ്ങൾക്ക് വെവ്വേറെ കൗണ്ടറുള്ള വിവാഹങ്ങൾക്ക്. ഓരോ എൻട്രിയിലും അതിന്റെ വശം അടയാളപ്പെടുത്തും, ഓരോ വശത്തിന്റെയും ആകെ കാണാം.",
   "First side": "ആദ്യ വശം",
   "Second side": "രണ്ടാം വശം",
-  "Side": "വശം"
+  "Side": "വശം",
+  "No internet. They are sent automatically when the connection is back.": "ഇന്റർനെറ്റ് ഇല്ല. കണക്ഷൻ തിരികെ വരുമ്പോൾ തനിയെ അയയ്ക്കും."
 }

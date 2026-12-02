@@ -1556,5 +1556,6 @@
   "For weddings where the bride's and groom's families each have a counter. Each entry is marked with its side and you see totals per side.": "उन शादियों के लिए जहाँ वधू और वर पक्ष की अलग-अलग मेज़ होती है। हर एंट्री पर उसका पक्ष लिखा जाता है और हर पक्ष का जोड़ दिखता है।",
   "First side": "पहला पक्ष",
   "Second side": "दूसरा पक्ष",
-  "Side": "पक्ष"
+  "Side": "पक्ष",
+  "No internet. They are sent automatically when the connection is back.": "इंटरनेट नहीं है। कनेक्शन आते ही अपने-आप भेज दी जाएँगी।"
 }

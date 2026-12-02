@@ -1556,5 +1556,6 @@
   "For weddings where the bride's and groom's families each have a counter. Each entry is marked with its side and you see totals per side.": "ವಧು ಮತ್ತು ವರನ ಕುಟುಂಬಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ಕೌಂಟರ್ ಇರುವ ಮದುವೆಗಳಿಗೆ. ಪ್ರತಿ ನಮೂದಿಗೆ ಅದರ ಕಡೆ ಗುರುತಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಪ್ರತಿ ಕಡೆಯ ಒಟ್ಟು ಕಾಣುತ್ತದೆ.",
   "First side": "ಮೊದಲ ಕಡೆ",
   "Second side": "ಎರಡನೇ ಕಡೆ",
-  "Side": "ಕಡೆ"
+  "Side": "ಕಡೆ",
+  "No internet. They are sent automatically when the connection is back.": "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಸಂಪರ್ಕ ಬಂದಾಗ ತಾನಾಗಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ."
 }

@@ -1556,5 +1556,6 @@
   "For weddings where the bride's and groom's families each have a counter. Each entry is marked with its side and you see totals per side.": "பெண் வீட்டாருக்கும் மாப்பிள்ளை வீட்டாருக்கும் தனித்தனி மேசை உள்ள திருமணங்களுக்கு. ஒவ்வொரு பதிவும் அதன் பக்கத்துடன் குறிக்கப்படும்; ஒவ்வொரு பக்க மொத்தமும் தெரியும்.",
   "First side": "முதல் பக்கம்",
   "Second side": "இரண்டாம் பக்கம்",
-  "Side": "பக்கம்"
+  "Side": "பக்கம்",
+  "No internet. They are sent automatically when the connection is back.": "இணையம் இல்லை. இணைப்பு வந்ததும் தானாக அனுப்பப்படும்."
 }
