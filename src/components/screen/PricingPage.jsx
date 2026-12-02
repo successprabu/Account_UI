@@ -41,6 +41,7 @@ import LockIcon from '@mui/icons-material/Lock';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 
 import AutorenewIcon from '@mui/icons-material/Autorenew';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { cancelAutoPay, myAutoPay, startAutoPay, verifyAutoPay } from '../../api/autoPay';
 import { loadCheckout } from '../../api/mahalOps';
 import { REACT_APP_RAZORPAY_KEY_ID, SAVE_PAYMENT_ORDER_API, VERIFY_PAYMENT_API } from '../common/CommonApiURL';
@@ -52,8 +53,8 @@ const PRODUCT_TABS = [
   { id: 'moitech', label: 'DigiMoi', icon: <VolunteerActivismOutlinedIcon /> },
   { id: 'mahal', label: 'Mahal Management', icon: <ApartmentOutlinedIcon /> },
   { id: 'school', label: 'School ERP', icon: <SchoolOutlinedIcon />, href: SCHOOL_PRICING_URL },
-  // Construction is only in the Android app: 1 month free in the app, prices on request.
-  { id: 'construction', label: 'Construction App', icon: <ConstructionOutlinedIcon />, to: '/download-app?app=construction' },
+  // Construction is only in the Android app: sign up there (1 month free); plans are bought by WhatsApp for now.
+  { id: 'construction', label: 'Construction App', icon: <ConstructionOutlinedIcon /> },
 ];
 
 const readUser = () => {
@@ -71,7 +72,8 @@ const PricingPage = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [params, setParams] = useSearchParams();
-  const product = params.get('product') === 'mahal' ? 'mahal' : 'moitech';
+  const wanted = params.get('product');
+  const product = wanted === 'mahal' || wanted === 'construction' ? wanted : 'moitech';
   const [selectedPlan, setSelectedPlan] = useState('premium');
   const [billingCycle, setBillingCycle] = useState('monthly');
   // 'once' = pay for one period (old flow); 'auto' = Razorpay subscription that renews by itself.
@@ -258,7 +260,66 @@ const PricingPage = () => {
     },
   ];
 
-  const plans = product === 'mahal' ? mahalPlans : moitechPlans;
+  // Construction App (Android only). Sign up in the app; a paid plan is arranged with us on WhatsApp,
+  // because the app has no online plan payment yet.
+  const constructionFeatures = [
+    'Sites with their own site team',
+    'Daily attendance with overtime',
+    'Daily reports with site photos, PDF and WhatsApp',
+    'Materials, tasks and site issues',
+    'Workers, wages, advances and payments',
+    'Works offline at the site',
+  ];
+  const constructionPlans = [
+    {
+      id: 'construction-free',
+      name: 'Free trial',
+      cycle: 'trial',
+      price: 0,
+      period: 'for 1 month',
+      color: '#6366F1',
+      icon: <WbSunnyIcon />,
+      popular: false,
+      features: constructionFeatures.map((text) => ({ included: true, text })),
+      buttonText: 'Get the app, 1 month free',
+      description: 'Every feature free for your first month',
+    },
+    {
+      id: 'construction-monthly',
+      name: 'Monthly',
+      cycle: 'monthly',
+      price: 399,
+      period: '/month',
+      color: '#10B981',
+      icon: <StarIcon />,
+      popular: false,
+      features: [...constructionFeatures.map((text) => ({ included: true, text })), { included: true, text: 'Phone and WhatsApp support' }],
+      buttonText: 'Choose Monthly',
+      description: 'Pay month by month, stop anytime',
+      whatsapp: true,
+    },
+    {
+      id: 'construction-yearly',
+      name: 'Yearly',
+      cycle: 'yearly',
+      price: 3990,
+      period: '/year',
+      color: '#F59E0B',
+      icon: <EmojiEventsIcon />,
+      popular: true,
+      saving: tx('Save ₹{{amount}} a year', { amount: inr(399 * 12 - 3990) }),
+      features: [...constructionFeatures.map((text) => ({ included: true, text })), { included: true, text: 'Priority support and free setup' }],
+      buttonText: 'Choose Yearly',
+      description: 'Best value: 2 months free',
+      whatsapp: true,
+    },
+  ];
+  const buyOnWhatsApp = (plan) => {
+    const text = `Hi MySuccess, I want the Construction App ${plan.name} plan (₹${inr(plan.price)}${plan.period}).`;
+    window.open(`https://wa.me/918050386769?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const plans = product === 'mahal' ? mahalPlans : product === 'construction' ? constructionPlans : moitechPlans;
 
   // Back from sign-in with ?plan=: pick the same cycle and way, then open payment once.
   const resumed = useRef(false);
@@ -281,7 +342,7 @@ const PricingPage = () => {
     const tab = PRODUCT_TABS.find((p) => p.id === id);
     if (!tab || tab.href || tab.to) return;
     setParams(id === 'moitech' ? {} : { product: id }, { replace: true });
-    setSelectedPlan(id === 'mahal' ? 'mahal-yearly' : 'premium');
+    setSelectedPlan(id === 'mahal' ? 'mahal-yearly' : id === 'construction' ? 'construction-yearly' : 'premium');
   };
 
   const faqs = [
@@ -289,6 +350,8 @@ const PricingPage = () => {
       question: 'How does the free trial work?',
       answer: product === 'mahal'
         ? 'Register your mahal and use every feature free for one month. No card needed. Choose monthly or yearly when you are ready.'
+        : product === 'construction'
+        ? 'Install the app, pick Construction and tap Sign up. Every feature is free for one month. No card needed. Then choose monthly or yearly.'
         : 'Start with 7 days free access to all features. No credit card required. Upgrade anytime during or after trial.'
     },
     {
@@ -446,7 +509,7 @@ const PricingPage = () => {
 
   // The free trial starts by registering: Moitech for a demo account, Mahal for the hall.
   const handleFreeTrial = () => {
-    navigate(product === 'mahal' ? '/mahal-reg' : '/purchase');
+    navigate(product === 'mahal' ? '/mahal-reg' : product === 'construction' ? '/download-app?app=construction' : '/purchase');
   };
 
   return (
@@ -484,10 +547,12 @@ const PricingPage = () => {
           <Typography variant="subtitle1" color="text.secondary">
             {tx(product === 'mahal'
               ? 'Take marriage, birthday and event bookings online. First month free, no card needed.'
+              : product === 'construction'
+              ? 'Run every building site from the Android app. First month free, no card needed.'
               : 'Start with a 7-day free trial. No credit card required. Cancel or upgrade anytime.')}
           </Typography>
 
-          <Box sx={{ mt: 3, display: product === 'mahal' ? 'none' : 'flex', justifyContent: 'center' }}>
+          <Box sx={{ mt: 3, display: product === 'moitech' ? 'flex' : 'none', justifyContent: 'center' }}>
             <ToggleButtonGroup
               value={billingCycle}
               exclusive
@@ -503,7 +568,7 @@ const PricingPage = () => {
       </Box>
 
       {/* Pay once or AutoPay */}
-      <Box sx={{ textAlign: 'center', mb: 3 }}>
+      <Box sx={{ textAlign: 'center', mb: 3, display: product === 'construction' ? 'none' : 'block' }}>
         <ToggleButtonGroup exclusive size="small" color="primary" value={payWay} onChange={(e, v) => v && setPayWay(v)}>
           <ToggleButton value="once"><CreditCardIcon fontSize="small" sx={{ mr: 0.75 }} />{tx('Pay once')}</ToggleButton>
           <ToggleButton value="auto"><AutorenewIcon fontSize="small" sx={{ mr: 0.75 }} />{tx('AutoPay (renews by itself)')}</ToggleButton>
@@ -539,7 +604,7 @@ const PricingPage = () => {
                 }}
               >
                 <CardContent sx={{ flex: 1 }}>
-                  {plan.popular && <Chip label={tx(product === 'mahal' ? 'Best value' : 'Most popular')} color="primary" size="small" sx={{ mb: 2 }} />}
+                  {plan.popular && <Chip label={tx(product === 'moitech' ? 'Most popular' : 'Best value')} color="primary" size="small" sx={{ mb: 2 }} />}
                   <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
                     <Box sx={{ color: plan.color }}>{plan.icon}</Box>
                     <Box>
@@ -568,6 +633,10 @@ const PricingPage = () => {
                     <Button fullWidth size="large" variant="outlined" startIcon={<RocketLaunchIcon />} onClick={() => { setSelectedPlan(plan.id); handleFreeTrial(); }}>
                       {tx(plan.buttonText)}
                     </Button>
+                  ) : plan.whatsapp ? (
+                    <Button fullWidth size="large" variant={plan.popular ? 'contained' : 'outlined'} startIcon={<WhatsAppIcon />} onClick={() => { setSelectedPlan(plan.id); buyOnWhatsApp(plan); }}>
+                      {tx(plan.buttonText)}
+                    </Button>
                   ) : (
                     <Button
                       fullWidth
@@ -582,7 +651,12 @@ const PricingPage = () => {
                     </Button>
                   )}
 
-                  {plan.cycle !== 'trial' && (
+                  {plan.whatsapp && (
+                    <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
+                      {tx('We send you a UPI payment link on WhatsApp.')}
+                    </Typography>
+                  )}
+                  {plan.cycle !== 'trial' && !plan.whatsapp && (
                     <Typography variant="caption" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5 }}>
                       <LockIcon fontSize="small" />{tx(" Secure payment powered by Razorpay")}
                     </Typography>

@@ -1,0 +1,181 @@
+{
+  "id": "construction",
+  "title": "Construction App",
+  "heading": "Construction App user guide",
+  "summary": "Run every building site from your Android phone: attendance, daily reports with photos, materials, tasks, wages and payments, even where there is no signal. The first month is free, then ₹399 a month or ₹3,990 a year.",
+  "color": "#ea580c",
+  "sections": [
+    {
+      "title": "Get started",
+      "steps": [
+        {
+          "title": "Install the app and pick Construction",
+          "img": "01-signin.jpg",
+          "text": "Install the MySuccess app from mysuccess.azurewebsites.net/download-app. Open it and pick Construction on the sign-in screen.",
+          "points": [
+            "Tap Construction.",
+            "Owners and site staff sign in here with their mobile number and password.",
+            "New owner? Tap Sign up."
+          ]
+        },
+        {
+          "title": "Sign up your company",
+          "img": "02-signup.jpg",
+          "text": "Enter your name, mobile number and a password, then tap Sign up. The first month is free, with every feature."
+        },
+        {
+          "title": "Your home screen",
+          "img": "03-home.jpg",
+          "text": "The home shows your sites at a glance: workers on site today, labour cost today, open issues, reports waiting for your approval and sites that have not sent today's report.",
+          "points": [
+            "Tap a site to open it.",
+            "Reports to approve.",
+            "Sites without today's report.",
+            "New project."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Set up your sites",
+      "steps": [
+        {
+          "title": "Add a project",
+          "img": "04-new-project.jpg",
+          "text": "Tap New project. Enter the project name, site address, client and dates. The budget is optional and only owners see it.",
+          "points": [
+            "Project name and site address.",
+            "Planned start and completion dates.",
+            "Tick the site team: the supervisors and engineers who work here.",
+            "Save project."
+          ]
+        },
+        {
+          "title": "Give your site team their own login",
+          "img": "05-site-staff.jpg",
+          "text": "Open Site staff and tap Add site staff. Enter their name, mobile number and a password, and tick the sites they work on. Share the mobile number and password with them yourself.",
+          "points": [
+            "Site staff see only their own sites.",
+            "Only you see the budget, wages and payments."
+          ]
+        },
+        {
+          "title": "Add your workers",
+          "img": "06-workers.jpg",
+          "text": "Open Workers and tap Add worker. Add masons, helpers and subcontractor teams with their daily wage and overtime rate per hour."
+        },
+        {
+          "title": "The project page",
+          "img": "07-project.jpg",
+          "text": "Each site has its own page: labour today, materials on site, open issues, overdue tasks, progress pictures and every day's diary.",
+          "points": [
+            "Attendance, daily report, materials and tasks for this site.",
+            "Change site team.",
+            "Past reports."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Every day on site",
+      "steps": [
+        {
+          "title": "Mark attendance",
+          "img": "08-attendance.jpg",
+          "text": "Open Attendance. Mark each worker Present, Half day or Absent and add overtime hours. Tap Same as yesterday to copy the day before, check it and save.",
+          "points": [
+            "Present, Half day or Absent.",
+            "More or less overtime.",
+            "Same as yesterday.",
+            "All present."
+          ]
+        },
+        {
+          "title": "Send the daily report",
+          "img": "09-daily-report.jpg",
+          "text": "Open Daily report. The labour and materials recorded today are already filled in. Add the work done, delays and problems and the plan for tomorrow. You can type by voice.",
+          "points": [
+            "Work done today and progress.",
+            "Delays and problems.",
+            "Plan for tomorrow.",
+            "Send for approval."
+          ]
+        },
+        {
+          "title": "Add photos of the day",
+          "img": "10-photos.jpg",
+          "text": "Take site photos with the camera or pick them from the gallery. They are added to the day's report and kept on the phone until there is signal."
+        },
+        {
+          "title": "Approve and share the report",
+          "img": "11-approve.jpg",
+          "text": "The owner sees the report in Reports to approve. Approve it or send it back with a note, then share it as WhatsApp text or a PDF.",
+          "points": [
+            "Approve or Send back.",
+            "Share text on WhatsApp.",
+            "Share PDF."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Materials and tasks",
+      "steps": [
+        {
+          "title": "Materials on site",
+          "img": "12-materials.jpg",
+          "text": "Materials shows the stock on site for each material: received, used and balance."
+        },
+        {
+          "title": "Record what arrives and what is used",
+          "img": "13-material-entry.jpg",
+          "text": "Tap Add entry. Choose the material, received or used, the quantity, rate, supplier and bill or DC number. A wrong entry is reversed, never deleted, so the history stays complete."
+        },
+        {
+          "title": "Tasks and site issues",
+          "img": "14-tasks.jpg",
+          "text": "Add tasks with who does them and when they are due, and report issues with photos. Mark an issue This is holding up the work so the owner sees it at once.",
+          "points": [
+            "Open, overdue and done tasks.",
+            "Issues causing delay."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wages and payments",
+      "steps": [
+        {
+          "title": "Wages for the week or month",
+          "img": "15-wages.jpg",
+          "text": "Open Wages. See days worked (half day = 0.5), overtime and wages per worker or per team for this or last week or month, one site or all sites. Share it as a PDF.",
+          "points": [
+            "By worker or By team.",
+            "Paid in these days and still to pay.",
+            "Share as PDF."
+          ]
+        },
+        {
+          "title": "Pay a worker",
+          "img": "16-pay.jpg",
+          "text": "Tap Pay next to a worker. Enter wages or an advance, the amount and cash, UPI or bank. Recent payments are listed and can be removed if entered by mistake."
+        }
+      ]
+    },
+    {
+      "title": "More",
+      "steps": [
+        {
+          "title": "No signal at the site? Keep working",
+          "img": "17-offline.jpg",
+          "text": "Everything you save without signal is kept on the phone and marked Not sent yet. It is sent by itself, oldest first, as soon as the signal is back."
+        },
+        {
+          "title": "Notifications",
+          "img": "18-notification.jpg",
+          "text": "Owners get a notification when a report is sent or an issue is reported. Tap it to open that report or task list."
+        }
+      ]
+    }
+  ]
+}

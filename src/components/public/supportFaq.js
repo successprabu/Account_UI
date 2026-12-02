@@ -38,7 +38,7 @@ export const FAQ = [
     keys: ['construction', 'builder', 'contractor', 'building site', 'site engineer', 'supervisor', 'labour', 'labor', 'worker', 'mason', 'cement', 'material', 'wage', 'கட்டுமானம்', 'கட்டிட', 'சைட்', 'கூலி'],
     answer:
       'The Construction App runs your building sites from your Android phone: projects with their site team, daily attendance with overtime, daily reports with photos and voice typing (share as PDF or WhatsApp), materials stock, tasks and site issues, workers, wages, advances and payments. It works offline at the site.\n' +
-      `- Android app only. Install it, pick Construction on the sign-in screen and tap Sign up. 1 month free.\n- Get the app: ${SITE}/download-app?app=construction\n- Prices: ask us on WhatsApp ${PHONE}`,
+      `- Android app only. Install it, pick Construction on the sign-in screen and tap Sign up. 1 month free, then ₹399/month or ₹3,990/year.\n- Get the app: ${SITE}/download-app?app=construction\n- Prices: ${SITE}/pricing?product=construction`,
   },
   {
     id: 'custom',
@@ -61,7 +61,7 @@ export const FAQ = [
       'You can start free on every product:\n' +
       '- DigiMoi: 7-day trial; Free ₹0, ₹99/month or ₹199/month\n- Mahal Management: 1 month free; ₹4,999/month or ₹49,999/year\n' +
       '- School Website: 1 month free; ₹9,999/year (website) or ₹29,999/year (website + ERP)\n' +
-      '- Construction App (Android): 1 month free in the app; ask us for prices\n' +
+      '- Construction App (Android): 1 month free; ₹399/month or ₹3,990/year\n' +
       `Pay by UPI, card or net banking. All prices: ${SITE}/pricing`,
   },
   {

@@ -131,6 +131,7 @@ export const PRODUCTS = [
     ],
     cta: { label: 'Get the Android app', to: '/download-app?app=construction' },
     demo: { label: 'Get the Android app, 1 month free', to: '/download-app?app=construction' },
+    pricing: { to: '/pricing?product=construction' },
     start: {
       title: 'Run your building sites from your phone',
       steps: [
