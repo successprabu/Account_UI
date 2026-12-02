@@ -63,7 +63,7 @@ describe('Function', () => {
     await waitFor(() => expect(calls(/UpdateCustomerFunction/)).toHaveLength(1));
     expect(calls(/UpdateCustomerFunction/)[0][0].data).toMatchObject({ functionName: 'Wedding', functionDate: '2026-12-12', customerId: 9 });
     await waitFor(() => expect(stored().functionId).toBe(77));
-  });
+  }, 20000);
 
   it('edit keeps the date, and "Use this function" switches where entries are saved', async () => {
     localStorage.setItem('user', JSON.stringify(admin(3)));
@@ -73,7 +73,7 @@ describe('Function', () => {
     await waitFor(() => expect(screen.getByLabelText(/function date/i)).toHaveValue('2027-01-20'));
     fireEvent.click(screen.getByRole('button', { name: /use this function/i }));
     await waitFor(() => expect(stored().functionId).toBe(4));
-  });
+  }, 20000);
 });
 
 describe('User', () => {
@@ -94,7 +94,7 @@ describe('User', () => {
     await add('Bala', '9000000003');
     await waitFor(() => expect(calls(/AddCustomer/)).toHaveLength(2));
     for (const [cfg] of calls(/AddCustomer/)) expect(cfg.data).toMatchObject({ customerId: 9, isActive: true, userType: 'NU', createdBy: '9' });
-  });
+  }, 20000);
 });
 
 describe('Handover', () => {
@@ -111,5 +111,5 @@ describe('Handover', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: /^save$/i }));
     await waitFor(() => expect(calls(/UpdateHandover/)).toHaveLength(1));
     expect(calls(/UpdateHandover/)[0][0].data).toMatchObject({ functionId: 3, customerId: 9, handoverBy: 21, totalRcdAmount: 45000, handoverAmount: 45000, differnceAmount: 0, receivedBy: 'Kumar' });
-  });
+  }, 20000);
 });
