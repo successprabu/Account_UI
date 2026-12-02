@@ -83,11 +83,28 @@
         {
           "title": "Give your site staff a login",
           "img": "06-site-staff.jpg",
-          "text": "Open Site staff from the menu (or Staff in the bottom bar) and add your supervisor or site engineer with their name and mobile number. Share the password with them yourself. Then tick them in the Site team of each project they look after.",
+          "text": "Open Staff in the bottom bar (or Site staff in the menu). Give each supervisor or engineer their own login. They see only the sites you put them on.",
           "points": [
-            "Your staff sign in to the same app with their own mobile number. Their menu shows Site Staff under their name.",
-            "Site staff see Workers and Daily reports. Wages, budgets and staff logins stay with you.",
-            "My sites shows only the projects they are part of."
+            "Your site staff, with their role, mobile number and sites. Tap the pencil to change one.",
+            "Site staff can mark attendance, write the daily report, record materials, add tasks, report issues and add workers.",
+            "Only you can see wages, rates and budgets, approve reports, add projects or staff, and correct attendance older than 7 days.",
+            "Tap Add site staff.",
+            "Enter their name.",
+            "Enter their mobile number. This is their login.",
+            "Choose a password of at least 8 characters. Do not use their mobile number.",
+            "Choose Supervisor or Engineer.",
+            "Tick the sites they work on, or tap Select all.",
+            "Tap Save. Share the mobile number and password with them yourself."
+          ]
+        },
+        {
+          "title": "What your site staff see",
+          "img": "06b-staff-view.jpg",
+          "text": "Your staff install the same app, choose Construction and sign in with the mobile number and password you gave them.",
+          "points": [
+            "Their menu shows Site Staff under their name.",
+            "They get Workers and Daily reports. Wages, budgets and staff logins stay with you.",
+            "My sites shows only the sites you put them on."
           ]
         }
       ]
