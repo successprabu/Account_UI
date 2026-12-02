@@ -13,7 +13,7 @@ import { AppWindow, rupees, useCountUp, useDemoClock } from './motion';
 /**
  * Looping demos for the Services page. They show a different side of each product from the home page demos:
  * Mahal: a customer booking online · School: the parent portal · DigiMoi: reports and PDF
- * Custom Software: how a project is delivered · Healthcare: the clinic queue (preview).
+ * Custom Software: how a project is delivered · Healthcare: the clinic queue (preview) · Construction: wages worked out and paid.
  */
 
 const pop = { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -10 }, transition: { duration: 0.4 } };
@@ -472,7 +472,73 @@ export const ClinicQueueDemo = () => {
   );
 };
 
+/* ------------------------------------------------------------------ Construction: wages worked out and paid */
+
+const PAYROLL = [
+  { name: 'Karunathan', work: 'Mason', days: 6, amount: 7800 },
+  { name: 'Murugan', work: 'Helper', days: 6, amount: 3600 },
+  { name: 'Mannan', work: 'Electrician', days: 4.5, amount: 4050 },
+];
+const PAYROLL_TOTAL = PAYROLL.reduce((s, w) => s + w.amount, 0);
+
+export const ConstructionWagesDemo = () => {
+  const tx = useTx();
+  const { ref, t, still } = useDemoClock(650);
+  const k = still ? 12 : t % 16; // 0-1 list, 2-7 pay one by one, 8 export, 9-14 file ready, 15 hold
+  const paid = still ? PAYROLL.length : Math.max(0, Math.min(PAYROLL.length, Math.floor((k - 2) / 2) + 1));
+  const due = useCountUp(PAYROLL_TOTAL - PAYROLL.slice(0, paid).reduce((s, w) => s + w.amount, 0), 0.7);
+
+  return (
+    <Box ref={ref}>
+      <AppWindow title={`Construction App · ${tx('Wages')} · ${tx('This week')}`} color="#ea580c">
+        <Stack spacing={0.75}>
+          {PAYROLL.map((w, i) => {
+            const done = i < paid;
+            return (
+              <Stack key={w.name} direction="row" alignItems="center" spacing={1} sx={{ p: 1, borderRadius: 2, border: 1, borderColor: 'divider' }}>
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>{w.name}</Typography>
+                  <Typography variant="caption" color="text.secondary">{w.days} {tx('days')} · {tx(w.work)}</Typography>
+                </Box>
+                <Typography variant="body2" sx={{ fontWeight: 800 }}>{rupees(w.amount)}</Typography>
+                <AnimatePresence mode="wait">
+                  {done ? (
+                    <Chip key="paid" component={motion.div} initial={{ scale: 0 }} animate={{ scale: 1 }} size="small" color="success" icon={<CheckCircleRoundedIcon />} label={tx('All paid')} sx={{ minWidth: 92 }} />
+                  ) : (
+                    <Chip key="pay" component={motion.div} {...pop} size="small" label={tx('Pay')} sx={{ minWidth: 92, bgcolor: 'rgba(234,88,12,0.12)', color: '#c2410c', fontWeight: 700 }} />
+                  )}
+                </AnimatePresence>
+              </Stack>
+            );
+          })}
+        </Stack>
+
+        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mt: 1.5, p: 1.25, borderRadius: 2, bgcolor: due ? 'rgba(220,38,38,0.08)' : 'rgba(22,163,74,0.1)' }}>
+          <Typography variant="body2" sx={{ fontWeight: 600 }}>{tx('Still to pay')}</Typography>
+          <Typography sx={{ fontWeight: 800, color: due ? '#dc2626' : '#16a34a' }}>{rupees(due)}</Typography>
+        </Stack>
+
+        <Box sx={{ mt: 1.5, minHeight: 56 }}>
+          <AnimatePresence mode="wait">
+            {k >= 9 && k < 15 && (
+              <Stack key="file" component={motion.div} {...pop} direction="row" spacing={1.25} alignItems="center" sx={{ p: 1, borderRadius: 2, border: 1, borderColor: 'divider' }}>
+                <PictureAsPdfOutlinedIcon sx={{ color: '#ef4444', fontSize: 34 }} />
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>Wages_ABC_Project.pdf</Typography>
+                  <Typography variant="caption" color="text.secondary">{tx('Report ready to share')}</Typography>
+                </Box>
+                <WhatsAppIcon sx={{ color: '#25d366' }} />
+              </Stack>
+            )}
+          </AnimatePresence>
+        </Box>
+      </AppWindow>
+    </Box>
+  );
+};
+
 export const SERVICE_DEMOS = {
+  construction: ConstructionWagesDemo,
   mahal: MahalBookingDemo,
   school: SchoolParentDemo,
   moitech: MoiReportDemo,

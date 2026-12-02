@@ -30,7 +30,7 @@ const CONSTRUCTION_STEPS = [
   'Tap Download on your Android phone.',
   'Open the downloaded MySuccess.apk.',
   'If asked, allow your browser to "Install unknown apps", then tap Install.',
-  'Open My Success, pick Construction and tap Sign up. The first month is free.',
+  'Open the app, pick Construction and tap Create an account. Verify your mobile with an OTP and set a password. The first month is free.',
 ];
 
 const FEATURES = ['DigiMoi: moi entries, expenses and the handover', 'Mahal Management bookings', 'Construction App: sites, attendance, daily reports and wages', 'Works in six languages'];

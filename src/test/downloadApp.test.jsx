@@ -39,7 +39,7 @@ describe('Download app page', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))));
     await renderAt('/download-app?app=construction');
     expect(await screen.findByRole('heading', { name: /run every building site from your phone/i }, { timeout: 5000 })).toBeInTheDocument();
-    expect(screen.getByText(/pick construction and tap sign up/i)).toBeInTheDocument();
+    expect(screen.getByText(/pick construction and tap create an account/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /download mysuccess\.apk \(17 mb\)/i })).toBeInTheDocument();
   });
 
