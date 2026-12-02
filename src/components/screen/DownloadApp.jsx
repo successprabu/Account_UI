@@ -1,11 +1,13 @@
 import { useTx } from '../../language/site';
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Alert, Box, Button, Card, Container, Grid, Link, Stack, Typography } from '@mui/material';
 import AndroidIcon from '@mui/icons-material/Android';
 import DownloadIcon from '@mui/icons-material/Download';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import PhoneAndroidIcon from '@mui/icons-material/PhoneAndroid';
+import ConstructionOutlinedIcon from '@mui/icons-material/ConstructionOutlined';
 import CheckIcon from '@mui/icons-material/Check';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { notify } from '../ui';
@@ -23,7 +25,27 @@ const STEPS = [
   'Open My Success and sign in with your mobile number and password.',
 ];
 
-const FEATURES = ['Record moi entries and expenses', 'Type names in Tamil by voice or keyboard', 'Reports and handover summary', 'Works in six languages'];
+/** Construction is only in the app: sign up there, on the sign-in screen. */
+const CONSTRUCTION_STEPS = [
+  'Tap Download on your Android phone.',
+  'Open the downloaded MySuccess.apk.',
+  'If asked, allow your browser to "Install unknown apps", then tap Install.',
+  'Open My Success, pick Construction and tap Sign up. The first month is free.',
+];
+
+const FEATURES = ['DigiMoi: moi entries, expenses and the handover', 'Mahal Management bookings', 'Construction App: sites, attendance, daily reports and wages', 'Works in six languages'];
+
+const CONSTRUCTION_FEATURES = [
+  'Daily attendance with overtime',
+  'Daily reports with site photos',
+  'Materials, tasks and site issues',
+  'Wages, advances and payments',
+  'Works offline at the site',
+  'Share reports as PDF or on WhatsApp',
+];
+
+/** Size shown when GitHub cannot be reached (the APK is about 17 MB). */
+export const APK_SIZE_MB = 17;
 
 const isAndroid = () => typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent);
 
@@ -36,24 +58,30 @@ const DownloadApp = () => {
   // GitHub serves the APK labelled as an Android app, so phones save one MySuccess.apk and offer to
   // install it. (The copy the deploy puts on this site stays as a backup at /downloads/MySuccess.apk.)
   const apkUrl = APK_ON_GITHUB;
-  const [sizeMb, setSizeMb] = useState(null);
+  // Megabytes as phones show them (1 MB = 1,000,000 bytes), rounded: 16.7 MB shows as 17 MB.
+  const [sizeMb, setSizeMb] = useState(APK_SIZE_MB);
+  const [params] = useSearchParams();
+  const construction = params.get('app') === 'construction';
+  const steps = construction ? CONSTRUCTION_STEPS : STEPS;
+  const features = construction ? CONSTRUCTION_FEATURES : FEATURES;
 
   useEffect(() => {
-    document.title = 'Download the My Success app';
+    document.title = construction ? 'MySuccess Construction App for Android' : 'Download the My Success app';
     let live = true;
     fetch(LATEST_RELEASE_API)
       .then((r) => (r.ok ? r.json() : null))
       .then((release) => {
         const apk = release?.assets?.find((a) => a.name === 'MySuccess.apk');
-        if (live && apk?.size > 0) setSizeMb(Math.round((apk.size / 1048576) * 10) / 10);
+        if (live && apk?.size > 0) setSizeMb(Math.max(1, Math.round(apk.size / 1000000)));
       })
       .catch(() => {});
     return () => {
       live = false;
     };
-  }, []);
+  }, [construction]);
 
-  const pageUrl = typeof window !== 'undefined' ? `${window.location.origin}/download-app` : '/download-app';
+  const pagePath = construction ? '/download-app?app=construction' : '/download-app';
+  const pageUrl = typeof window !== 'undefined' ? `${window.location.origin}${pagePath}` : pagePath;
   const android = isAndroid();
   const copyLink = async () => {
     try {
@@ -73,15 +101,17 @@ const DownloadApp = () => {
           <Grid container spacing={{ xs: 5, md: 8 }} alignItems="center">
             <Grid item xs={12} md={7}>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-                <Stack direction="row" spacing={1} alignItems="center" sx={{ color: '#10b981', mb: 1.5 }}>
-                  <AndroidIcon />
-                  <Typography variant="overline" sx={{ color: 'inherit' }}>{tx("Android app")}</Typography>
+                <Stack direction="row" spacing={1} alignItems="center" sx={{ color: construction ? '#ea580c' : '#10b981', mb: 1.5 }}>
+                  {construction ? <ConstructionOutlinedIcon /> : <AndroidIcon />}
+                  <Typography variant="overline" sx={{ color: 'inherit' }}>{tx(construction ? 'Construction App · Android only' : 'Android app')}</Typography>
                 </Stack>
                 <Typography variant="h1" component="h1" sx={{ fontSize: { xs: 32, md: 46 }, letterSpacing: '-0.02em' }}>
-                  {tx("My Success on your phone")}
+                  {tx(construction ? 'Run every building site from your phone' : 'My Success on your phone')}
                 </Typography>
                 <Typography color="text.secondary" sx={{ mt: 2, fontSize: { xs: 17, md: 19 }, maxWidth: 560 }}>
-                  {tx("The same account as the website. Record moi at the function, check totals and share reports, right from your phone.")}
+                  {tx(construction
+                    ? 'For builders and contractors: attendance, daily reports with photos, materials, tasks and wages for every site, even where there is no signal. Sign up inside the app; the first month is free.'
+                    : 'The same account as the website. Record moi at the function, manage hall bookings or run your building sites, right from your phone.')}
                 </Typography>
 
                 {android ? (
@@ -136,7 +166,7 @@ const DownloadApp = () => {
                 )}
 
                 <Stack direction="row" spacing={2.5} flexWrap="wrap" useFlexGap sx={{ mt: 3 }}>
-                  {FEATURES.map((f) => (
+                  {features.map((f) => (
                     <Stack key={f} direction="row" spacing={0.75} alignItems="center">
                       <CheckIcon sx={{ fontSize: 18, color: 'success.main' }} />
                       <Typography variant="body2" color="text.secondary">{tx(f)}</Typography>
@@ -153,7 +183,7 @@ const DownloadApp = () => {
                   <Typography variant="h6" fontWeight={700}>{tx("How to install")}</Typography>
                 </Stack>
                 <Box component="ol" sx={{ listStyle: 'none', p: 0, m: 0 }}>
-                  {STEPS.map((s, i) => (
+                  {steps.map((s, i) => (
                     <Stack component={motion.li} key={s} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.08 }} direction="row" spacing={1.5} alignItems="flex-start" sx={{ mb: 2 }}>
                       <Box sx={{ width: 28, height: 28, borderRadius: '50%', bgcolor: 'primary.main', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 14, flexShrink: 0 }}>{i + 1}</Box>
                       <Typography sx={{ pt: 0.25 }}>{tx(s)}</Typography>

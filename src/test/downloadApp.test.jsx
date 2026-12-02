@@ -28,11 +28,19 @@ describe('Download app page', () => {
 
   it('on a phone, downloads the single APK from GitHub (served as an Android app) and shows its size', async () => {
     asAndroid();
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ assets: [{ name: 'MySuccess.apk', size: 14.5 * 1048576 }] }) })));
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ assets: [{ name: 'MySuccess.apk', size: 16706467 }] }) })));
     await renderAt('/download-app');
-    const link = await screen.findByRole('link', { name: /download for android \(14\.5 mb\)/i }, { timeout: 5000 });
+    const link = await screen.findByRole('link', { name: /download for android \(17 mb\)/i }, { timeout: 5000 });
     expect(link.getAttribute('href')).toMatch(/github\.com\/successprabu\/AIMobileApp\/releases\/latest\/download\/MySuccess\.apk$/);
     expect(link).toHaveAttribute('download', 'MySuccess.apk');
+  });
+
+  it('shows the Construction App steps when opened from a Construction link', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))));
+    await renderAt('/download-app?app=construction');
+    expect(await screen.findByRole('heading', { name: /run every building site from your phone/i }, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.getByText(/pick construction and tap sign up/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /download mysuccess\.apk \(17 mb\)/i })).toBeInTheDocument();
   });
 
   it('on a computer, offers to send the link to the phone and explains the APK file', async () => {

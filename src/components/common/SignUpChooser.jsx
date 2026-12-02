@@ -7,12 +7,14 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import VolunteerActivismOutlinedIcon from '@mui/icons-material/VolunteerActivismOutlined';
 import ApartmentOutlinedIcon from '@mui/icons-material/ApartmentOutlined';
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
+import ConstructionOutlinedIcon from '@mui/icons-material/ConstructionOutlined';
 import { SCHOOL_ERP_URL } from '../public/products';
 
 /** Sign-up choices: each product has its own registration. */
 export const SIGN_UPS = [
   { id: 'moitech', title: 'DigiMoi', text: 'Record moi (gifts) at your function. 7 days free.', to: '/purchase', icon: <VolunteerActivismOutlinedIcon />, color: '#6366f1' },
   { id: 'mahal', title: 'Mahal Management', text: 'For hall owners: take bookings online. 1 month free.', to: '/mahal-reg', icon: <ApartmentOutlinedIcon />, color: '#f59e0b' },
+  { id: 'construction', title: 'Construction App', text: 'For builders: run your sites from the Android app. 1 month free.', to: '/download-app?app=construction', icon: <ConstructionOutlinedIcon />, color: '#ea580c' },
   { id: 'school', title: 'School Website & ERP', text: 'Register your school: website and ERP. 1 month free.', href: `${SCHOOL_ERP_URL}register-school`, icon: <SchoolOutlinedIcon />, color: '#10b981' },
 ];
 

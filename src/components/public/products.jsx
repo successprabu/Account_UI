@@ -3,6 +3,7 @@ import ApartmentOutlinedIcon from '@mui/icons-material/ApartmentOutlined';
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import LocalHospitalOutlinedIcon from '@mui/icons-material/LocalHospitalOutlined';
 import DashboardCustomizeOutlinedIcon from '@mui/icons-material/DashboardCustomizeOutlined';
+import ConstructionOutlinedIcon from '@mui/icons-material/ConstructionOutlined';
 import { Link as RouterLink } from 'react-router-dom';
 
 export const SCHOOL_ERP_URL = 'https://myschool-d5f9fueuajgvdkaj.westus3-01.azurewebsites.net/';
@@ -15,7 +16,7 @@ export const linkProps = (link) =>
     : { component: RouterLink, to: link?.to };
 
 /**
- * The MySuccess products, in the order the site shows them (Mahal Management, School ERP, DigiMoi, then the rest). Each live product has its own demo and pricing link. Titles and long descriptions come from the
+ * The MySuccess products, in the order the site shows them (Mahal Management, School ERP, DigiMoi, Construction, then the rest). Each live product has its own demo and pricing link. Titles and long descriptions come from the
  * translation files (titleKey / descriptionKey) so they show in all languages.
  */
 export const PRODUCTS = [
@@ -106,6 +107,38 @@ export const PRODUCTS = [
       ],
       action: { label: 'Register for free', to: '/purchase' },
       signIn: true,
+    },
+  },
+  {
+    id: 'construction',
+    titleKey: 'constructionApp',
+    title: 'Construction App',
+    descriptionKey: 'constructionDescription',
+    // Only in the Android app: there is no website sign-up; people sign up inside the app.
+    mobileOnly: true,
+    tagline: 'Run every building site from your phone',
+    summary:
+      'An Android app for builders and contractors: attendance, daily reports with photos, materials, tasks and wages for every site, even where there is no signal.',
+    icon: <ConstructionOutlinedIcon />,
+    color: '#ea580c',
+    features: [
+      'Sites and projects, each with its own site team (supervisors and engineers)',
+      'Daily attendance with overtime, or "Same as yesterday" in one tap',
+      'Daily report with site photos and voice typing; share as PDF or on WhatsApp',
+      'Materials stock in and out, tasks and site issues',
+      'Workers, wages, advances and payments, with a wage report PDF',
+      'Works offline at the site and sends everything when the signal is back',
+    ],
+    cta: { label: 'Get the Android app', to: '/download-app?app=construction' },
+    demo: { label: 'Get the Android app, 1 month free', to: '/download-app?app=construction' },
+    start: {
+      title: 'Run your building sites from your phone',
+      steps: [
+        'Install the MySuccess app on your Android phone.',
+        'On the sign-in screen pick Construction and tap Sign up. The first month is free.',
+        'Add your site, workers and site staff, then mark attendance and send daily reports.',
+      ],
+      action: { label: 'Get the Android app', to: '/download-app?app=construction' },
     },
   },
   {

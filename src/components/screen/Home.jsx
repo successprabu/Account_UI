@@ -205,6 +205,7 @@ const ProductShowcase = () => {
                       {t(o.titleKey, { defaultValue: o.title })}
                     </Typography>
                     {o.comingSoon && <Chip label={tx('Coming soon')} size="small" color="error" variant="outlined" />}
+                    {o.mobileOnly && <Chip label={tx('Android app')} size="small" variant="outlined" sx={{ color: o.color, borderColor: o.color }} />}
                   </Stack>
                   <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
                     {tx(o.summary)}

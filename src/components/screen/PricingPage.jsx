@@ -16,13 +16,14 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ApartmentOutlinedIcon from '@mui/icons-material/ApartmentOutlined';
 import VolunteerActivismOutlinedIcon from '@mui/icons-material/VolunteerActivismOutlined';
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
+import ConstructionOutlinedIcon from '@mui/icons-material/ConstructionOutlined';
 
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
@@ -51,6 +52,8 @@ const PRODUCT_TABS = [
   { id: 'moitech', label: 'DigiMoi', icon: <VolunteerActivismOutlinedIcon /> },
   { id: 'mahal', label: 'Mahal Management', icon: <ApartmentOutlinedIcon /> },
   { id: 'school', label: 'School ERP', icon: <SchoolOutlinedIcon />, href: SCHOOL_PRICING_URL },
+  // Construction is only in the Android app: 1 month free in the app, prices on request.
+  { id: 'construction', label: 'Construction App', icon: <ConstructionOutlinedIcon />, to: '/download-app?app=construction' },
 ];
 
 const readUser = () => {
@@ -276,7 +279,7 @@ const PricingPage = () => {
   }, [wantPlan, billingCycle, payWay]);
   const switchProduct = (_, id) => {
     const tab = PRODUCT_TABS.find((p) => p.id === id);
-    if (!tab || tab.href) return;
+    if (!tab || tab.href || tab.to) return;
     setParams(id === 'moitech' ? {} : { product: id }, { replace: true });
     setSelectedPlan(id === 'mahal' ? 'mahal-yearly' : 'premium');
   };
@@ -470,6 +473,8 @@ const PricingPage = () => {
             {PRODUCT_TABS.map((p) =>
               p.href ? (
                 <Tab key={p.id} value={p.id} icon={p.icon} iconPosition="start" label={<Stack direction="row" spacing={0.5} alignItems="center"><span>{tx(p.label)}</span><OpenInNewIcon sx={{ fontSize: 14 }} /></Stack>} component="a" href={p.href} target="_blank" rel="noopener noreferrer" />
+              ) : p.to ? (
+                <Tab key={p.id} value={p.id} icon={p.icon} iconPosition="start" label={tx(p.label)} component={RouterLink} to={p.to} />
               ) : (
                 <Tab key={p.id} value={p.id} icon={p.icon} iconPosition="start" label={tx(p.label)} />
               )
