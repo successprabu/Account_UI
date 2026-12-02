@@ -79,6 +79,7 @@
         },
         {
           "title": "Booking terms and electricity price",
+          "img": "31-terms.jpg",
           "text": "In My mahals, tap Billing on your hall. Under Booking terms and charges, write your hall's rules: cancellation policy, timings, music cut-off, what is included. Tap a ready-made line to add it, then change the words as you like. Also enter your price per electricity (EB) unit.",
           "points": [
             "Customers must tick I have read and accept the hall's terms before they send a request online. The date they accepted is printed on the invoice.",
@@ -152,6 +153,7 @@
         },
         {
           "title": "Payments and receipts",
+          "img": "32-payments.jpg",
           "text": "Under Payments and receipts, every payment on the booking is listed with its date, method and receipt number (for example RC-12-00045). Tap the print button to open a receipt for that payment, or the WhatsApp button to send it to the customer. In the app, the receipt is a PDF you can share.",
           "points": [
             "Each instalment gets its own receipt, so the customer always has proof of what they paid.",
@@ -160,6 +162,7 @@
         },
         {
           "title": "Final bill after the event",
+          "img": "33-final-bill.jpg",
           "text": "After the event, open the booking and tap Final bill: electricity and extra charges. Tap a line to add it: Electricity (EB), Generator, Extra hours, Cleaning, Damage / breakage or Other. For electricity, enter the opening and closing meter readings; the units and amount are worked out for you. The extra charges are added to the balance, the invoice and your income.",
           "points": [
             "You see the total of the extra charges and the new balance as you type.",
@@ -168,6 +171,7 @@
         },
         {
           "title": "Cancel a booking and refund",
+          "img": "34-cancel-refund.jpg",
           "text": "On a confirmed booking, tap Cancel booking and write the reason; the customer sees it on their booking status page. If money was paid, enter how much you give back now: tap Full refund, Half or No refund, or type any amount, and choose how you paid it back. The dialog shows what the hall keeps as the cancellation charge.",
           "points": [
             "If you pay the refund later, open the cancelled booking and tap Record refund.",
