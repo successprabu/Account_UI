@@ -4,7 +4,7 @@
 import { chromium } from 'playwright';
 
 const BASE = process.env.GUIDE_BASE_URL || 'http://localhost:4173';
-const IDS = (process.env.GUIDE_IDS || 'moitech,mahal,school').split(',');
+const IDS = (process.env.GUIDE_IDS || 'moitech,mahal,school,construction').split(',');
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1100, height: 1400 } });

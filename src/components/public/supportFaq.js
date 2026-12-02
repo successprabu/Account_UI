@@ -38,7 +38,7 @@ export const FAQ = [
     keys: ['construction', 'builder', 'contractor', 'building site', 'site engineer', 'supervisor', 'labour', 'labor', 'worker', 'mason', 'cement', 'material', 'wage', 'கட்டுமானம்', 'கட்டிட', 'சைட்', 'கூலி'],
     answer:
       'The Construction App runs your building sites from your Android phone: projects with their site team, daily attendance with overtime, daily reports with photos and voice typing (share as PDF or WhatsApp), materials stock, tasks and site issues, workers, wages, advances and payments. It works offline at the site.\n' +
-      `- Android app only. Install it, pick Construction on the sign-in screen and tap Sign up. 1 month free.\n- Get the app: ${SITE}/download-app?app=construction\n- Prices: ask us on WhatsApp ${PHONE}`,
+      `- Android app only. Install it, pick Construction on the sign-in screen and tap Create an account, then verify your mobile with an OTP and set a password. 1 month free, then ₹399/month or ₹3,990/year.\n- Get the app: ${SITE}/download-app?app=construction\n- Prices: ${SITE}/pricing?product=construction\n- Guide: ${SITE}/user-guide/construction`,
   },
   {
     id: 'custom',
@@ -77,7 +77,7 @@ export const FAQ = [
   {
     id: 'guide',
     keys: ['guide', 'how to', 'help', 'tutorial', 'steps', 'manual', 'pdf'],
-    answer: `Step-by-step guides (also as PDF): ${SITE}/user-guide\n- DigiMoi: ${SITE}/user-guide/moitech\n- Mahal: ${SITE}/user-guide/mahal\n- School: ${SITE}/user-guide/school`,
+    answer: `Step-by-step guides (also as PDF): ${SITE}/user-guide\n- DigiMoi: ${SITE}/user-guide/moitech\n- Mahal: ${SITE}/user-guide/mahal\n- School: ${SITE}/user-guide/school\n- Construction App: ${SITE}/user-guide/construction`,
   },
   {
     id: 'language',

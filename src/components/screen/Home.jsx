@@ -163,7 +163,10 @@ const ProductShowcase = () => {
               <Typography variant="h3" component="h3" sx={{ mt: 2, fontSize: { xs: 24, md: 30 } }}>
                 {t(p.titleKey, { defaultValue: p.title })}
               </Typography>
-              <Typography sx={{ mt: 0.5, color: p.color, fontWeight: 600 }}>{tx(p.tagline)}</Typography>
+              <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mt: 0.5 }}>
+                <Typography sx={{ color: p.color, fontWeight: 600 }}>{tx(p.tagline)}</Typography>
+                {p.mobileOnly && <Chip label={tx('Android app')} size="small" variant="outlined" sx={{ color: p.color, borderColor: p.color }} />}
+              </Stack>
               <Typography color="text.secondary" sx={{ mt: 1.5 }}>
                 {tx(p.summary)}
               </Typography>
@@ -177,7 +180,7 @@ const ProductShowcase = () => {
               </Stack>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3.5 }}>
                 <Button {...linkProps(p.demo)} variant="contained" size="large" endIcon={<ArrowForwardIcon />} sx={{ bgcolor: p.color, '&:hover': { bgcolor: p.color, filter: 'brightness(0.92)' } }}>
-                  {tx('Try demo')}
+                  {tx(p.mobileOnly ? p.cta.label : 'Try demo')}
                 </Button>
                 {p.pricing && (
                   <Button {...linkProps(p.pricing)} variant="outlined" size="large" color="inherit">

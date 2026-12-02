@@ -351,4 +351,82 @@ export const SchoolDemo = () => {
   );
 };
 
-export const DEMOS = { moitech: MoiDemo, mahal: MahalDemo, school: SchoolDemo };
+/* ------------------------------------------------------------------ Construction App */
+
+const CREW = [
+  { name: 'Karunathan', work: 'Mason', mark: 'P', wage: 1300 },
+  { name: 'Mannan', work: 'Electrician', mark: 'H', wage: 900 },
+  { name: 'Murugan', work: 'Helper', mark: 'P', wage: 600 },
+  { name: 'Selvi', work: 'Helper', mark: 'P', wage: 600 },
+];
+const MARKS = { P: ['#16a34a', 'Present'], H: ['#d97706', 'Half day'], A: ['#dc2626', 'Absent'] };
+const LABOUR = CREW.reduce((s, w) => s + (w.mark === 'H' ? w.wage / 2 : w.wage), 0);
+
+export const ConstructionDemo = () => {
+  const tx = useTx();
+  const { ref, t, still } = useDemoClock(500);
+  const k = still ? 14 : t % 18; // 0-4 attendance, 5-9 labour cost, 10-15 daily report sent, 16-17 hold
+  const marked = Math.min(k, CREW.length);
+  const labour = useCountUp(k >= 5 ? LABOUR : 0, 0.9);
+  const manDays = k >= 5 ? CREW.reduce((s, w) => s + (w.mark === 'H' ? 0.5 : 1), 0) : 0;
+
+  return (
+    <Box ref={ref}>
+      <AppWindow title={`Construction App · ${tx('Attendance')} · ABC Project`} color="#ea580c">
+        <Stack spacing={0.5}>
+          {CREW.map((w, i) => {
+            const done = i < marked;
+            return (
+              <Stack key={w.name} direction="row" alignItems="center" spacing={1} sx={{ py: 0.4 }}>
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>{w.name}</Typography>
+                  <Typography variant="caption" color="text.secondary">{tx(w.work)}</Typography>
+                </Box>
+                {['P', 'H', 'A'].map((m) => {
+                  const on = done && w.mark === m;
+                  const [c, label] = MARKS[m];
+                  return (
+                    <Box key={m} component={motion.div} animate={{ scale: on ? [1, 1.18, 1] : 1 }} transition={{ duration: 0.3 }} title={tx(label)}
+                      sx={{ width: 30, height: 30, borderRadius: 1.5, display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 13, border: `2px solid ${c}`, color: on ? '#fff' : c, bgcolor: on ? c : 'transparent', transition: 'background-color .2s, color .2s' }}>
+                      {m}
+                    </Box>
+                  );
+                })}
+              </Stack>
+            );
+          })}
+        </Stack>
+
+        <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, mt: 1.5 }}>
+          {[
+            ['Workers', marked, '#ea580c'],
+            ['Man-days', manDays, '#0ea5e9'],
+            ['Labour today', rupees(labour), '#16a34a'],
+          ].map(([label, val, c]) => (
+            <Box key={label} sx={{ p: 1, borderRadius: 2, bgcolor: `${c}14`, textAlign: 'center' }}>
+              <Typography variant="caption" color="text.secondary" noWrap component="div">{tx(label)}</Typography>
+              <Typography sx={{ fontWeight: 800, color: c, fontSize: 15 }}>{val}</Typography>
+            </Box>
+          ))}
+        </Box>
+
+        <Box sx={{ mt: 1.5, minHeight: 64 }}>
+          <AnimatePresence mode="wait">
+            {k >= 10 && k < 16 && (
+              <Stack key="report" component={motion.div} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} direction="row" spacing={1.5} alignItems="center" sx={{ p: 1.5, borderRadius: 2, border: '1px dashed #ea580c', bgcolor: 'rgba(234,88,12,0.06)' }}>
+                <ReceiptLongOutlinedIcon sx={{ color: '#ea580c' }} />
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 700 }}>{tx('Daily report')} · 35%</Typography>
+                  <Typography variant="caption" color="text.secondary">{tx('Sent for approval')} · 4 {tx('Photos')}</Typography>
+                </Box>
+                <CheckCircleRoundedIcon color="success" />
+              </Stack>
+            )}
+          </AnimatePresence>
+        </Box>
+      </AppWindow>
+    </Box>
+  );
+};
+
+export const DEMOS = { moitech: MoiDemo, mahal: MahalDemo, school: SchoolDemo, construction: ConstructionDemo };

@@ -1,0 +1,248 @@
+{
+  "id": "construction",
+  "title": "Construction App",
+  "heading": "Construction App user guide",
+  "summary": "Run every building site from your phone: attendance, daily reports, photos, materials, tasks, issues and wages. Android app, first month free.",
+  "color": "#ea580c",
+  "sections": [
+    {
+      "title": "Get started",
+      "steps": [
+        {
+          "title": "Sign in or create an account",
+          "img": "01-signin.jpg",
+          "text": "Install the MySuccess Android app from the Get the app page on our website. Open it and choose the Construction tab. New here? Tap Create an account. The first month is free.",
+          "points": [
+            "Choose Construction at the top of the sign-in screen.",
+            "Already have an account? Enter your mobile number and password.",
+            "Tap Sign In.",
+            "New here? Tap Create an account.",
+            "In Sign up for, choose Construction."
+          ]
+        },
+        {
+          "title": "Verify your mobile and set a password",
+          "img": "02-signup.jpg",
+          "text": "Creating an account takes three short steps: Mobile, Verify and Details.",
+          "points": [
+            "Enter your name.",
+            "Enter your mobile number. This is your login ID.",
+            "Tap Send OTP, then enter the code you receive to verify your number.",
+            "Choose a password of at least 8 characters. Do not use your mobile number.",
+            "Type the password again to confirm it.",
+            "Enter your pincode.",
+            "Switch on Add address if you want to add your address. This is optional.",
+            "Tap Register. You are signed in as the Construction Admin."
+          ]
+        },
+        {
+          "title": "Your home screen and menu",
+          "img": "03-home.jpg",
+          "text": "My sites is your home screen. It shows today at a glance and every project you run. Tap the menu button at the top left for everything else.",
+          "points": [
+            "Today across all sites: workers on site, labour cost today, open issues and sites without today's report.",
+            "Your projects, with progress, people on site, tasks, issues and whether today's report is in. Tap one to open it.",
+            "Tap New project to add a site.",
+            "The bottom bar takes you to Sites, Workers, Reports and Staff.",
+            "Workers: everyone you pay.",
+            "Wages: what each worker has earned and what is still to pay.",
+            "Site staff: logins for your supervisors and engineers.",
+            "Choose your language (English, Tamil, Malayalam, Telugu, Kannada or Hindi). Dark theme and App lock (fingerprint or PIN) are here too."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Set up your sites",
+      "steps": [
+        {
+          "title": "Add a project",
+          "img": "04-new-project.jpg",
+          "text": "Tap New project on My sites. Add one project for every building site.",
+          "points": [
+            "Enter the project name and, if you like, the client or owner's name.",
+            "Enter the site address and the city or town.",
+            "Set the start date and the planned completion date.",
+            "Add the budget if you want. Only admins can see it.",
+            "Choose the status: Active, On hold or Completed. Scroll down, tick the site team for this project and tap Save."
+          ]
+        },
+        {
+          "title": "Add your workers",
+          "img": "05-workers.jpg",
+          "text": "Open Workers from the bottom bar or the menu and tap Add. Add each worker once. Everyone you add can be marked present on any of your sites.",
+          "points": [
+            "Enter the worker's name and, if you have it, their mobile number.",
+            "Choose their work: Mason, Helper, Carpenter, Bar bender, Electrician, Plumber, Painter, Tile layer, Welder or Operator.",
+            "Choose Our worker or Subcontractor.",
+            "Enter the daily wage and, if you pay it, the overtime rate per hour.",
+            "Tap Save.",
+            "The Workers list shows each worker's work and daily wage. Tap a worker to change their details."
+          ]
+        },
+        {
+          "title": "Give your site staff a login",
+          "img": "06-site-staff.jpg",
+          "text": "Open Site staff from the menu (or Staff in the bottom bar) and add your supervisor or site engineer with their name and mobile number. Share the password with them yourself. Then tick them in the Site team of each project they look after.",
+          "points": [
+            "Your staff sign in to the same app with their own mobile number. Their menu shows Site Staff under their name.",
+            "Site staff see Workers and Daily reports. Wages, budgets and staff logins stay with you.",
+            "My sites shows only the projects they are part of."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Every day on site",
+      "steps": [
+        {
+          "title": "Open a project",
+          "img": "07-project.jpg",
+          "text": "Tap a project on My sites. Everything for that site is on one page.",
+          "points": [
+            "Today: workers present and the state of today's daily report.",
+            "Record: Attendance, Daily report, Site photos and Materials.",
+            "Tasks and Issues, with the number still open.",
+            "Past reports (every day's diary) and Timeline (everything that happened).",
+            "Week / month: a report to share with your client.",
+            "Site team: the staff working on this site."
+          ]
+        },
+        {
+          "title": "Mark attendance",
+          "img": "08-attendance.jpg",
+          "text": "Tap Attendance on the project page. Marking a whole team takes a few taps.",
+          "points": [
+            "All present marks everyone present.",
+            "Same as yesterday copies yesterday's attendance.",
+            "Mark each worker P (present), H (half day) or A (absent).",
+            "Add overtime hours with the minus and plus buttons.",
+            "Someone new on site? Tap Add a worker.",
+            "Check the totals and tap Save attendance. The wages add up by themselves."
+          ]
+        },
+        {
+          "title": "Write the daily report",
+          "img": "09-daily-report.jpg",
+          "text": "Tap Daily report on the project page. Use the arrows at the top to go to another day.",
+          "points": [
+            "Today's attendance is already counted. Tap Add this to the report to put it in.",
+            "Choose the weather: Sunny, Cloudy, Light rain, Heavy rain or Very hot.",
+            "Fill in Work done today, Plan for tomorrow and Delays and problems. Tap the mic to speak instead of typing.",
+            "Set the overall progress of the project with the minus and plus buttons.",
+            "Add photos of the day with Camera or Gallery.",
+            "Tap Send for approval when the report is ready.",
+            "Not finished? Tap Save draft and come back later.",
+            "Share the report on WhatsApp as text or as a PDF."
+          ]
+        },
+        {
+          "title": "Site photos",
+          "img": "10-photos.jpg",
+          "text": "Tap Site photos on the project page to add progress pictures for the day.",
+          "points": [
+            "Take a photo with Camera or pick one from Gallery.",
+            "Tip: take a photo from the same spot every day to see the building grow."
+          ]
+        },
+        {
+          "title": "Check and approve reports",
+          "img": "11-reports.jpg",
+          "text": "Open Reports from the bottom bar to see the daily reports from all your sites.",
+          "points": [
+            "Filter by All, To approve, Draft or Approved.",
+            "Each card shows the date, site, progress and work done. Tap a report to open it and approve it."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Materials, tasks and issues",
+      "steps": [
+        {
+          "title": "Materials on site",
+          "img": "12-materials.jpg",
+          "text": "Tap Materials on the project page to record what arrives at the site and what is used.",
+          "points": [
+            "Stock on site shows what is left of each material. Entries lists every entry.",
+            "Tap Add entry.",
+            "Choose Received, Used, Wasted or Returned.",
+            "Enter the material name, for example Cement.",
+            "Choose the unit: Bag, Kg, Ton, Cft, Cum, Sqft, Load, Litre, Nos or Metre.",
+            "Enter the quantity.",
+            "Add the supplier, bill or DC number and rate if you have them.",
+            "Tap Save. Stock on site updates at once."
+          ]
+        },
+        {
+          "title": "Tasks and issues",
+          "img": "13-tasks-issues.jpg",
+          "text": "Tap Tasks or Issues on the project page, then tap Add. Tasks are work for the site team with a due date. Issues are problems at the site, so the admin sees them at once.",
+          "points": [
+            "Task: write what needs doing, for example Post centring. Add details if needed.",
+            "Choose the priority: Low, Normal or High.",
+            "Set the due date.",
+            "Tap Save.",
+            "Issue: write what the problem is.",
+            "Switch on This is holding up the work if the problem is delaying the site.",
+            "Tap Save.",
+            "Needs attention at the bottom of the project page counts overdue tasks, issues causing delay and workers absent today."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Reports and wages",
+      "steps": [
+        {
+          "title": "Week or month report and timeline",
+          "img": "14-project-report.jpg",
+          "text": "Tap Week / month on the project page for a report to share with your client, or Timeline to see everything that happened.",
+          "points": [
+            "Choose This week, Last week, This month or Last month.",
+            "See progress, man-days, tasks done, open issues and photos for those days.",
+            "Share the report as a PDF or on WhatsApp.",
+            "Workers per day shows how many people were on site each day.",
+            "Timeline: choose 7, 14 or 30 days.",
+            "Each entry shows what happened, when and who recorded it."
+          ]
+        },
+        {
+          "title": "Wages",
+          "img": "15-wages.jpg",
+          "text": "Open Wages from the menu. Wages are worked out from attendance and each worker's daily wage, so there is nothing to calculate.",
+          "points": [
+            "Choose the period and one site or All sites.",
+            "See total wages, workers, man-days, overtime, what you paid in these days and what is still to pay.",
+            "Download the wages as PDF or Excel.",
+            "By team shows your own workers and each subcontractor.",
+            "By worker shows days worked and the amount still to pay.",
+            "Tap Pay next to a worker to record a payment."
+          ]
+        },
+        {
+          "title": "Pay a worker",
+          "img": "16-pay.jpg",
+          "text": "Tap Pay next to a worker on the Wages page. The app records the payment; it does not send the money.",
+          "points": [
+            "Choose Wages paid or Advance.",
+            "The amount still to pay is filled in. Change it if you pay less.",
+            "Choose how you paid: Cash, UPI or Bank.",
+            "Tap Save payment.",
+            "Recent payments lists what this worker has been paid.",
+            "Still to pay goes down straight away and the worker shows All paid."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Need help?",
+      "steps": [
+        {
+          "title": "Plans and support",
+          "text": "The first month is free. After that the Construction App is ₹399 a month or ₹3,990 a year (you save ₹798). Message us on WhatsApp at +91 80503 86769 and we send you a UPI payment link. We are happy to help you set up your sites, Monday to Saturday, 9 AM to 8 PM."
+        }
+      ]
+    }
+  ]
+}

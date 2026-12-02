@@ -11,6 +11,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import ZoomInIcon from '@mui/icons-material/ZoomIn';
 import VolunteerActivismOutlinedIcon from '@mui/icons-material/VolunteerActivismOutlined';
 import ApartmentOutlinedIcon from '@mui/icons-material/ApartmentOutlined';
+import ConstructionOutlinedIcon from '@mui/icons-material/ConstructionOutlined';
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import AppHeader from '../common/AppHeader';
 import PublicFooter from '../public/PublicFooter';
@@ -25,6 +26,7 @@ export const GUIDES = [
   { id: 'moitech', title: 'DigiMoi', icon: <VolunteerActivismOutlinedIcon />, color: '#6366f1', who: 'For families recording moi (gifts) at their function' },
   { id: 'mahal', title: 'Mahal Management', icon: <ApartmentOutlinedIcon />, color: '#f59e0b', who: 'For marriage hall and party hall owners' },
   { id: 'school', title: 'School Website & ERP', icon: <SchoolOutlinedIcon />, color: '#10b981', who: 'For school admins, staff and parents' },
+  { id: 'construction', title: 'Construction App', icon: <ConstructionOutlinedIcon />, color: '#ea580c', who: 'For builders, contractors and their site staff' },
 ];
 
 const useGuide = (id) => {

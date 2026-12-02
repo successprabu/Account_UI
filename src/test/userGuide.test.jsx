@@ -38,7 +38,7 @@ describe('User guides', () => {
   });
 
   it('every guide file is complete and points at pictures that exist', () => {
-    for (const id of ['moitech', 'mahal', 'school']) {
+    for (const id of ['moitech', 'mahal', 'school', 'construction']) {
       const g = guideFile(id);
       expect(g.id).toBe(id);
       expect(g.sections.length).toBeGreaterThan(2);
@@ -51,11 +51,11 @@ describe('User guides', () => {
     }
   });
 
-  it('lists the three guides with a PDF for each', async () => {
+  it('lists the four guides with a PDF for each', async () => {
     serveGuides();
     await renderAt('/user-guide');
     expect(await screen.findByRole('heading', { name: 'User guides' }, { timeout: 5000 })).toBeInTheDocument();
-    for (const id of ['moitech', 'mahal', 'school']) {
+    for (const id of ['moitech', 'mahal', 'school', 'construction']) {
       expect(screen.getAllByRole('link', { name: /download pdf/i }).some((a) => a.getAttribute('href') === `/guide/${id}.pdf`)).toBe(true);
     }
   });
