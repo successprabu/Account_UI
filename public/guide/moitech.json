@@ -47,6 +47,7 @@
         },
         {
           "title": "Two sides: bride and groom",
+          "img": "32-two-sides.jpg",
           "text": "At many weddings the bride's and the groom's families each have their own moi counter. When you add or edit the function, switch on Two sides collect moi separately. The names are Bride side and Groom side; change them if you like.",
           "points": [
             "On the receipt screen, each helper chooses which side they are collecting for. The phone or browser remembers it, so they choose only once.",
@@ -95,6 +96,7 @@
         },
         {
           "title": "When the internet is down",
+          "img": "34-offline.jpg",
           "text": "You can keep entering moi without internet. Each entry is saved on the phone or browser, and the form is ready for the next person straight away. A yellow box shows how many entries are waiting and their total. They are sent by themselves when the internet is back; you can also tap Send now.",
           "points": [
             "Each entry is saved only once, even if it is sent twice.",
@@ -228,6 +230,7 @@
         },
         {
           "title": "Count the notes at handover",
+          "img": "35-cash-count.jpg",
           "text": "In the handover window, use Count the notes: enter how many ₹500, ₹200, ₹100, ₹50, ₹20 and ₹10 notes the helper hands over, and the coins. The counted total fills the amount handed over and shows Matches, Short by or Extra against what the helper should hand over.",
           "points": [
             "The count is saved with the handover, so you can check it later."
