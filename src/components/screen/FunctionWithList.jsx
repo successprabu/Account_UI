@@ -16,6 +16,9 @@ import {
   IconButton,
   Skeleton,
   Stack,
+  Switch,
+  TextField,
+  FormControlLabel,
   Tooltip,
   Typography,
 } from "@mui/material";
@@ -77,6 +80,8 @@ const emptyFunction = (user) => ({
   funMessage: "",
   upiId: "",
   upiName: "",
+  // "Bride side|Groom side" when the two families collect moi separately; "" = one counter.
+  sideNames: "",
   createdBy: user ? String(user.id) : "SYSTEM",
   createdDt: new Date().toISOString(),
   updatedBy: user ? String(user.id) : "SYSTEM",
@@ -256,6 +261,46 @@ const FunctionWithList = () => {
           <Grid item xs={12} sm={6}>{field("upiName", tx("Name shown in UPI apps (optional)"), null, saveRef, { onMic: undefined })}</Grid>
           <Grid item xs={12}>
             <Typography variant="caption" color="text.secondary">{tx("Guests can scan a QR on the receipt screen to give moi straight to this UPI ID. Mark those receipts as Online.")}</Typography>
+          </Grid>
+          <Grid item xs={12}>
+            <Box sx={{ p: 2, borderRadius: 2, border: 1, borderColor: "divider" }}>
+              <FormControlLabel
+                control={
+                  <Switch
+                    checked={!!formData.sideNames}
+                    onChange={(e) => setFormData((f) => ({ ...f, sideNames: e.target.checked ? `${tx("Bride side")}|${tx("Groom side")}` : "" }))}
+                  />
+                }
+                label={
+                  <Box>
+                    <Typography fontWeight={600}>{tx("Two sides collect moi separately")}</Typography>
+                    <Typography variant="body2" color="text.secondary">{tx("For weddings where the bride's and groom's families each have a counter. Each entry is marked with its side and you see totals per side.")}</Typography>
+                  </Box>
+                }
+                sx={{ alignItems: "flex-start", m: 0, gap: 1 }}
+              />
+              <Collapse in={!!formData.sideNames}>
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mt: 2 }}>
+                  {[0, 1].map((i) => (
+                    <TextField
+                      key={i}
+                      fullWidth
+                      size="small"
+                      label={tx(i === 0 ? "First side" : "Second side")}
+                      value={(formData.sideNames || "").split("|")[i] || ""}
+                      inputProps={{ maxLength: 40 }}
+                      onChange={(e) =>
+                        setFormData((f) => {
+                          const parts = (f.sideNames || "|").split("|");
+                          parts[i] = e.target.value.replace(/\|/g, "");
+                          return { ...f, sideNames: `${parts[0] || ""}|${parts[1] || ""}` };
+                        })
+                      }
+                    />
+                  ))}
+                </Stack>
+              </Collapse>
+            </Box>
           </Grid>
         </Grid>
         <Translator

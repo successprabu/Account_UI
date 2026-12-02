@@ -40,6 +40,8 @@ import { schema } from "../moitech/receiptSchema";
 import { AnimatedNumber, EntryField, rupees, speechLang } from "../moitech/shared";
 import ReceiptImportDialog from "../moitech/ReceiptImportDialog";
 import PayModeToggle, { useCurrentFunction } from "../moitech/PayModeToggle";
+import { DuplicateDialog, OfflineBanner, SidePicker, useSide } from "../moitech/FunctionDay";
+import { enqueue, isNetworkError, newClientRef } from "../moitech/offlineQueue";
 
 const TEXT_FIELDS = ["villageName", "name", "initial", "remarks"];
 const SUGGEST_LANGS = new Set(["ta", "hi", "ml", "te", "kn"]);
@@ -74,6 +76,8 @@ const emptyReceipt = (user) => ({
   returnStatus: "N",
   returnRemark: "",
   functionId: user?.functionId || 0,
+  // Given now, so the server saves this entry once even if it is sent again (offline, or a retry).
+  clientRef: newClientRef(),
 });
 
 /** Moi entry: one receipt at a time, with voice input, Tamil suggestions and bulk import. */
@@ -99,6 +103,8 @@ const Transaction = () => {
   const [showGuestQr, setShowGuestQr] = useState(false);
   const [fieldBeingTranslated, setFieldBeingTranslated] = useState(null);
   const currentFunction = useCurrentFunction();
+  const { sides, side, setSide } = useSide(currentFunction);
+  const [dup, setDup] = useState(null);
 
   const villageNameRef = useRef(null);
   const nameRef = useRef(null);
@@ -244,8 +250,8 @@ const Transaction = () => {
     villageNameRef.current?.focus();
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e, force = false) => {
+    e?.preventDefault?.();
     if (isSaving) return;
     const userDetail = readUser();
     if (!userDetail || !userDetail.functionId) {
@@ -264,11 +270,25 @@ const Transaction = () => {
       ({ villageName: villageNameRef, name: nameRef, oldAmount: oldAmountRef, newAmount: newAmountRef, amount: newAmountRef, phoneNo: phoneNoRef })[first]?.current?.focus();
       return;
     }
+    if (sides.length && !side) {
+      setErrors({ side: true });
+      return;
+    }
 
+    const payload = { ...formData, side: side || null, checkDuplicate: !force };
+    const ready = () => {
+      setFormData(emptyReceipt(userDetail));
+      setErrors({});
+      clearSuggestions();
+      setTimeout(() => villageNameRef.current?.focus(), 50);
+    };
     setIsSaving(true);
     try {
-      const response = await API_SERVICE.post(SAVE_NEW_TRANS_API, formData);
-      if (response?.data?.result) {
+      const response = await API_SERVICE.post(SAVE_NEW_TRANS_API, payload);
+      if (response?.data?.data?.duplicate) {
+        // Same name, village and amount already in this function: ask before saving it twice.
+        setDup(response.data.data.duplicate);
+      } else if (response?.data?.result) {
         setLastRecord(response.data.data);
         setSavedCount((c) => c + 1);
         setFormData(emptyReceipt(userDetail));
@@ -281,8 +301,17 @@ const Transaction = () => {
         toast.error(response?.data?.message || "Something went wrong on Transaction Save..pls Try Again");
       }
     } catch (error) {
-      toast.error(error?.response?.data?.message || "API call error");
-      console.error("API call error:", error);
+      if (isNetworkError(error)) {
+        // No internet: keep it on this device and send it when the connection is back.
+        enqueue(payload);
+        setLastRecord({ transaction: payload, offline: true });
+        setSavedCount((c) => c + 1);
+        toast.info(tx("No internet. Saved on this device; it will be sent automatically."));
+        ready();
+      } else {
+        toast.error(error?.response?.data?.message || "API call error");
+        console.error("API call error:", error);
+      }
     } finally {
       setIsSaving(false);
     }
@@ -352,6 +381,8 @@ const Transaction = () => {
         }
       />
 
+      <OfflineBanner />
+
       {noFunction && (
         <Alert severity="warning" sx={{ mb: 2.5 }} action={<Button color="inherit" component={RouterLink} to="/function">{t("functionMaster", { defaultValue: "Add function" })}</Button>}>
           {t("createFunctionFirst", { defaultValue: "Add your function first. Receipts are saved under the selected function." })}
@@ -394,6 +425,11 @@ const Transaction = () => {
             <Box sx={{ mt: 2 }}>
               <PayModeToggle value={formData.payMode} fn={currentFunction} onChange={(m) => setFormData((f) => ({ ...f, payMode: m }))} />
             </Box>
+            {sides.length > 0 && (
+              <Box sx={{ mt: 2 }}>
+                <SidePicker sides={sides} value={side} error={!!errors.side} onChange={(s) => { setSide(s); setErrors((er) => ({ ...er, side: undefined })); }} />
+              </Box>
+            )}
 
             <Divider sx={{ my: 2.5 }} />
 
@@ -481,7 +517,10 @@ const Transaction = () => {
                       </IconButton>
                     </Tooltip>
                   </Stack>
-                  {[
+                  {lastRecord.offline && (
+                    <Alert severity="warning" sx={{ mb: 1 }}>{tx("Saved on this device. It will be sent when the internet is back.")}</Alert>
+                  )}
+                  {!lastRecord.offline && [
                     [t("totalRecord"), lastRecord.totalTrans],
                     [t("totalAmount"), rupees(lastRecord.totalAmount)],
                   ].map(([label, value]) => (
@@ -509,6 +548,17 @@ const Transaction = () => {
         </Grid>
       </Grid>
 
+      <DuplicateDialog
+        dup={dup}
+        onCancel={() => {
+          setDup(null);
+          handleClear();
+        }}
+        onSaveAnyway={() => {
+          setDup(null);
+          void handleSubmit(null, true);
+        }}
+      />
       <GuestQrDialog open={showGuestQr} onClose={() => setShowGuestQr(false)} />
       <ReceiptImportDialog open={showImport} onClose={() => setShowImport(false)} schema={schema} />
     </Box>

@@ -20,6 +20,7 @@ const TransactionList = () => {
     { key: "newAmount", label: t("newAmount"), align: "right", render: (r) => rupees(r.newAmount) },
     { key: "amount", label: t("amount"), align: "right", bold: true, render: (r) => rupees(r.amount) },
     { key: "payMode", label: tx("Paid by"), render: modeChip },
+    { key: "side", label: tx("Side"), render: (r) => (r.side ? <Chip size="small" color="secondary" variant="outlined" label={r.side} /> : "") },
     { key: "phoneNo", label: t("phoneNo") },
   ];
 
@@ -32,6 +33,7 @@ const TransactionList = () => {
       <Stack direction="row" spacing={1} alignItems="center">
         <Typography variant="body2" color="text.secondary">{r.villageName}</Typography>
         {r.payMode === "Online" && modeChip(r)}
+        {r.side && <Chip size="small" color="secondary" variant="outlined" label={r.side} />}
       </Stack>
       {r.oldAmount > 0 && r.newAmount > 0 && (
         <Typography variant="caption" color="text.secondary" display="block">
