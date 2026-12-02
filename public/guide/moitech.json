@@ -89,6 +89,7 @@
         },
         {
           "title": "If the same entry is already there",
+          "img": "33-duplicate.jpg",
           "text": "If you save a moi with the same name, village and amount as one already in this function, DigiMoi asks Already entered? and shows the earlier entry, the time and who entered it. Tap Do not save if it was entered twice by mistake. Tap Save again only if this person really gave moi twice.",
           "points": [
             "This stops wrong totals when two helpers enter the same person, or when Save is tapped twice."
