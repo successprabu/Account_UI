@@ -35,6 +35,7 @@ const ProductBlock = ({ product, reverse }) => {
                 {t(p.titleKey, { defaultValue: p.title })}
               </Typography>
               {p.comingSoon && <Chip label={tx("Coming soon")} color="error" variant="outlined" />}
+              {p.mobileOnly && <Chip label={tx("Android app")} sx={{ color: p.color, borderColor: p.color }} variant="outlined" />}
             </Stack>
             <Typography color="text.secondary" sx={{ mt: 2, fontSize: 17 }}>
               {t(p.descriptionKey, { defaultValue: p.summary })}
@@ -42,7 +43,7 @@ const ProductBlock = ({ product, reverse }) => {
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3.5 }} flexWrap="wrap" useFlexGap>
               {p.demo ? (
                 <Button variant="contained" size="large" {...linkProps(p.demo)} endIcon={p.demo.href ? <OpenInNewIcon /> : <ArrowForwardIcon />}>
-                  {tx("Try demo")}
+                  {tx(p.mobileOnly ? p.cta.label : "Try demo")}
                 </Button>
               ) : (
                 <Button variant="contained" size="large" {...ctaProps}>

@@ -34,6 +34,13 @@ export const FAQ = [
       `- 1 month free. Website ₹9,999/year. Website + ERP ₹29,999/year.\n- Live demo: ${SCHOOL_SITE}/\n- Register your school: ${SCHOOL_SITE}/register-school\n- Prices: ${SCHOOL_SITE}/pricing`,
   },
   {
+    id: 'construction',
+    keys: ['construction', 'builder', 'contractor', 'building site', 'site engineer', 'supervisor', 'labour', 'labor', 'worker', 'mason', 'cement', 'material', 'wage', 'கட்டுமானம்', 'கட்டிட', 'சைட்', 'கூலி'],
+    answer:
+      'The Construction App runs your building sites from your Android phone: projects with their site team, daily attendance with overtime, daily reports with photos and voice typing (share as PDF or WhatsApp), materials stock, tasks and site issues, workers, wages, advances and payments. It works offline at the site.\n' +
+      `- Android app only. Install it, pick Construction on the sign-in screen and tap Sign up. 1 month free.\n- Get the app: ${SITE}/download-app?app=construction\n- Prices: ask us on WhatsApp ${PHONE}`,
+  },
+  {
     id: 'custom',
     keys: ['custom', 'billing', 'stock', 'inventory', 'app develop', 'website for', 'my business', 'shop'],
     answer:
@@ -54,12 +61,13 @@ export const FAQ = [
       'You can start free on every product:\n' +
       '- DigiMoi: 7-day trial; Free ₹0, ₹99/month or ₹199/month\n- Mahal Management: 1 month free; ₹4,999/month or ₹49,999/year\n' +
       '- School Website: 1 month free; ₹9,999/year (website) or ₹29,999/year (website + ERP)\n' +
+      '- Construction App (Android): 1 month free in the app; ask us for prices\n' +
       `Pay by UPI, card or net banking. All prices: ${SITE}/pricing`,
   },
   {
     id: 'app',
     keys: ['android', 'mobile app', 'apk', 'download', 'install', 'play store', 'iphone', 'ios'],
-    answer: `Get the Android app here: ${SITE}/download-app\nSign in with the same mobile number and password as the website. On iPhone, open the website in Safari; it works on any device.`,
+    answer: `Get the Android app here: ${SITE}/download-app (about 17 MB)\nSign in with the same mobile number and password as the website. The Construction App is only in the Android app: pick Construction on the sign-in screen. On iPhone, open the website in Safari; it works on any device.`,
   },
   {
     id: 'login',
@@ -84,7 +92,7 @@ export const FAQ = [
 ];
 
 export const FALLBACK =
-  'I can help with DigiMoi (moi accounting), Mahal Management (hall bookings), School Website with ERP, custom software and prices. ' +
+  'I can help with DigiMoi (moi accounting), Mahal Management (hall bookings), School Website with ERP, the Construction App, custom software and prices. ' +
   `Try asking "How much is DigiMoi?" or "School ERP features". ${CONTACT}`;
 
 const norm = (s) => (s || '').toLowerCase();

@@ -1,15 +1,15 @@
 {
   "/": {
-    "title": "MySuccess Technologies | Mahal Management, School ERP & DigiMoi Software",
-    "description": "Simple software for marriage halls, schools and families: Mahal Management hall booking, School Website with ERP and DigiMoi moi accounting, in six Indian languages."
+    "title": "MySuccess Technologies | Mahal Management, School ERP, DigiMoi & Construction App",
+    "description": "Simple software for marriage halls, schools, families and builders: Mahal Management hall booking, School Website with ERP, DigiMoi moi accounting and the Construction App for building sites, in six Indian languages."
   },
   "/services": {
-    "title": "Products | Mahal Management, School ERP, DigiMoi & Custom Software",
-    "description": "See our products working: online marriage hall booking, school website with ERP, DigiMoi moi and function accounting, and custom software with AI."
+    "title": "Products | Mahal Management, School ERP, DigiMoi, Construction App & Custom Software",
+    "description": "See our products working: online marriage hall booking, school website with ERP, DigiMoi moi accounting, the Construction App for building sites, and custom software with AI."
   },
   "/pricing": {
     "title": "Pricing | MySuccess Technologies",
-    "description": "Plans for Mahal Management, School ERP and DigiMoi. Start free, then pay by UPI, card or net banking."
+    "description": "Plans for Mahal Management, School ERP and DigiMoi; the Construction App is free for the first month. Start free, then pay by UPI, card or net banking."
   },
   "/mahals": {
     "title": "Book a Marriage Hall Online | Check Free Dates & Prices",
@@ -29,7 +29,7 @@
   },
   "/contactus": {
     "title": "Contact Us | MySuccess Technologies",
-    "description": "Talk to MySuccess about Mahal Management, School ERP, DigiMoi or custom software. Free consultation."
+    "description": "Talk to MySuccess about Mahal Management, School ERP, DigiMoi, the Construction App or custom software. Free consultation."
   },
   "/about": {
     "title": "About Us | MySuccess Technologies",
@@ -37,7 +37,7 @@
   },
   "/download-app": {
     "title": "Download the MySuccess App for Android",
-    "description": "Get the MySuccess app on your Android phone: record moi entries and expenses, type names in Tamil, and get reports and the handover summary."
+    "description": "Get the MySuccess app on your Android phone (about 17 MB): DigiMoi moi entries, Mahal Management bookings and the Construction App for building sites: attendance, daily reports, materials and wages."
   },
   "/user-guide": {
     "title": "User Guides | MySuccess",
