@@ -51,7 +51,7 @@
   "Amount (₹)": "தொகை (₹)",
   "Amounts cannot be negative.": "தொகை எதிர்மறையாக இருக்கக்கூடாது.",
   "An error occurred. Please try again later.": "பிழை ஏற்பட்டது. பிறகு மீண்டும் முயலவும்.",
-  "Android app": "Android செயலி",
+  "Android app": "Android ஆப்",
   "Android phones": "Android கைபேசிகள்",
   "Anything the hall should know? (optional)": "மண்டபம் அறிய வேண்டியது ஏதேனும்? (விருப்பம்)",
   "Appointment booking and queue display": "சந்திப்பு முன்பதிவு மற்றும் வரிசை காட்சி",
@@ -289,7 +289,7 @@
   "Generator diesel": "ஜெனரேட்டர் டீசல்",
   "Get in touch": "தொடர்பில் இருங்கள்",
   "Get started immediately after payment": "பணம் செலுத்தியவுடன் உடனே தொடங்குங்கள்",
-  "Get the Android app": "Android செயலியைப் பெறுங்கள்",
+  "Get the Android app": "Android ஆப்பைப் பெறுங்கள்",
   "Get the app": "செயலியைப் பெறுங்கள்",
   "Get these from the Razorpay dashboard: Account & Settings → API keys.": "இவற்றை Razorpay டாஷ்போர்டில் பெறுங்கள்: Account & Settings → API keys.",
   "Gifts you add will appear here.": "நீங்கள் சேர்க்கும் பரிசுகள் இங்கே தெரியும்.",
@@ -1615,5 +1615,13 @@
   "Every day on site": "சைட்டில் தினமும்",
   "Materials, tasks and issues": "பொருட்கள், பணிகள் மற்றும் சிக்கல்கள்",
   "Reports and wages": "அறிக்கைகள் மற்றும் கூலி",
-  "Need help?": "உதவி வேண்டுமா?"
+  "Need help?": "உதவி வேண்டுமா?",
+  "Sites with their own site team": "ஒவ்வொரு சைட்டுக்கும் தனி சைட் குழு",
+  "Daily reports with site photos, PDF and WhatsApp": "சைட் போட்டோக்களுடன் தினசரி அறிக்கைகள், PDF மற்றும் WhatsApp",
+  "Workers, wages, advances and payments": "தொழிலாளர்கள், கூலி, அட்வான்ஸ் மற்றும் பணம் செலுத்தல்",
+  "Get the app, 1 month free": "ஆப்பைப் பெறுங்கள், 1 மாதம் இலவசம்",
+  "Best value: 2 months free": "சிறந்த மதிப்பு: 2 மாதங்கள் இலவசம்",
+  "Install the app, pick Construction and tap Sign up. Every feature is free for one month. No card needed. Then choose monthly or yearly.": "ஆப்பை நிறுவி, Construction-ஐத் தேர்ந்தெடுத்து Sign up தட்டுங்கள். ஒரு மாதம் எல்லா வசதிகளும் இலவசம். கார்டு தேவையில்லை. பிறகு மாதாந்திர அல்லது வருடாந்திர திட்டத்தைத் தேர்ந்தெடுங்கள்.",
+  "Run every building site from the Android app. First month free, no card needed.": "ஒவ்வொரு கட்டுமான சைட்டையும் Android ஆப்பில் நடத்துங்கள். முதல் மாதம் இலவசம், கார்டு தேவையில்லை.",
+  "We send you a UPI payment link on WhatsApp.": "WhatsApp-ல் உங்களுக்கு UPI பணம் செலுத்தும் லிங்க் அனுப்புவோம்."
 }
