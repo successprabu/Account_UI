@@ -1557,5 +1557,12 @@
   "First side": "முதல் பக்கம்",
   "Second side": "இரண்டாம் பக்கம்",
   "Side": "பக்கம்",
-  "No internet. They are sent automatically when the connection is back.": "இணையம் இல்லை. இணைப்பு வந்ததும் தானாக அனுப்பப்படும்."
+  "No internet. They are sent automatically when the connection is back.": "இணையம் இல்லை. இணைப்பு வந்ததும் தானாக அனுப்பப்படும்.",
+  "Booking terms and electricity price": "முன்பதிவு விதிமுறைகளும் மின்சார விலையும்",
+  "Cancel a booking and refund": "முன்பதிவை ரத்து செய்து திருப்பித் தருதல்",
+  "Customers accept your terms": "வாடிக்கையாளர்கள் உங்கள் விதிமுறைகளை ஏற்கின்றனர்",
+  "Two sides: bride and groom": "இரு வீட்டார்: பெண் மற்றும் மாப்பிள்ளை",
+  "If the same entry is already there": "அதே பதிவு ஏற்கனவே இருந்தால்",
+  "When the internet is down": "இணையம் இல்லாதபோது",
+  "Count the notes at handover": "ஒப்படைப்பில் நோட்டுகளை எண்ணுதல்"
 }

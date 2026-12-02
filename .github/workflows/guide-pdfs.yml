@@ -1,0 +1,47 @@
+# Remakes the user guide PDFs (public/guide/<id>.pdf) from the print layout of each guide whenever a guide's
+# text changes on main, and commits them. The commit changes only the PDFs, so it does not start this again.
+name: Guide PDFs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/guide/*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guide-pdfs
+  cancel-in-progress: true
+
+jobs:
+  pdfs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Install Chromium for printing
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Print the guides
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          npx --yes wait-on@8 http://localhost:4173 --timeout 60000
+          node scripts/guide-pdfs.mjs
+      - name: Commit the PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/guide/*.pdf
+          if git diff --cached --quiet; then echo "PDFs unchanged"; exit 0; fi
+          git commit -m "Update user guide PDFs"
+          git push

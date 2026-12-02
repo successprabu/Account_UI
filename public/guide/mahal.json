@@ -78,6 +78,15 @@
           ]
         },
         {
+          "title": "Booking terms and electricity price",
+          "text": "In My mahals, tap Billing on your hall. Under Booking terms and charges, write your hall's rules: cancellation policy, timings, music cut-off, what is included. Tap a ready-made line to add it, then change the words as you like. Also enter your price per electricity (EB) unit.",
+          "points": [
+            "Customers must tick I have read and accept the hall's terms before they send a request online. The date they accepted is printed on the invoice.",
+            "Your terms are printed on every invoice and payment receipt.",
+            "The price per unit fills in by itself on the final bill after the event."
+          ]
+        },
+        {
           "title": "Your event-day checklist",
           "img": "20-checklist-setup.jpg",
           "text": "In My mahals, tap Checklist. Your hall starts with a ready list: cleaning, chairs, power and generator, AC and fans, water, stage and lights, keys handed over, damage check and keys returned. Edit the lines, add your own, move them up, or untick a line to stop using it."
@@ -136,9 +145,36 @@
         {
           "title": "Record a payment",
           "img": "10-payment.jpg",
-          "text": "Open a booking to see the rent, amount received and balance. When the customer pays, tap Record payment and enter the amount and how they paid. The balance on the booking and on your dashboard updates. Payments made online by the customer are added by themselves.",
+          "text": "Open a booking to see the rent, amount received and balance. When the customer pays, tap Record payment, enter the amount, how they paid and, if you like, a note such as second instalment. The balance on the booking and on your dashboard updates. Payments made online by the customer are added by themselves.",
           "points": [
             "Record payment adds a payment to this booking."
+          ]
+        },
+        {
+          "title": "Payments and receipts",
+          "text": "Under Payments and receipts, every payment on the booking is listed with its date, method and receipt number (for example RC-12-00045). Tap the print button to open a receipt for that payment, or the WhatsApp button to send it to the customer. In the app, the receipt is a PDF you can share.",
+          "points": [
+            "Each instalment gets its own receipt, so the customer always has proof of what they paid.",
+            "Bookings from before receipts were added show one Paid earlier line, so the list still adds up."
+          ]
+        },
+        {
+          "title": "Final bill after the event",
+          "text": "After the event, open the booking and tap Final bill: electricity and extra charges. Tap a line to add it: Electricity (EB), Generator, Extra hours, Cleaning, Damage / breakage or Other. For electricity, enter the opening and closing meter readings; the units and amount are worked out for you. The extra charges are added to the balance, the invoice and your income.",
+          "points": [
+            "You see the total of the extra charges and the new balance as you type.",
+            "To change it later, tap Edit final bill. Removing all lines removes the extra charges."
+          ]
+        },
+        {
+          "title": "Cancel a booking and refund",
+          "text": "On a confirmed booking, tap Cancel booking and write the reason; the customer sees it on their booking status page. If money was paid, enter how much you give back now: tap Full refund, Half or No refund, or type any amount, and choose how you paid it back. The dialog shows what the hall keeps as the cancellation charge.",
+          "points": [
+            "If you pay the refund later, open the cancelled booking and tap Record refund.",
+            "Each refund gets its own receipt number (RF-…) that you can print or send.",
+            "The money the hall keeps counts as income in your dashboard and reports.",
+            "A booking with a refund cannot be restored. Add a new booking instead.",
+            "Only the owner can record refunds and cancel bookings; staff logins cannot."
           ]
         },
         {
@@ -205,6 +241,10 @@
           "title": "Customers request a date",
           "img": "12-details.jpg",
           "text": "The customer picks the dates on the calendar, chooses a package and add-ons, and sees the estimated rent for those days. They enter their name and phone and send the request. It reaches you as a request to confirm."
+        },
+        {
+          "title": "Customers accept your terms",
+          "text": "If you have saved booking terms, the booking form shows I have read and accept the hall's terms with a Read terms link. Customers must tick it before they can send the request, so there are no arguments about rules later."
         },
         {
           "title": "Customers pay the advance online",

@@ -46,6 +46,14 @@
           ]
         },
         {
+          "title": "Two sides: bride and groom",
+          "text": "At many weddings the bride's and the groom's families each have their own moi counter. When you add or edit the function, switch on Two sides collect moi separately. The names are Bride side and Groom side; change them if you like.",
+          "points": [
+            "On the receipt screen, each helper chooses which side they are collecting for. The phone or browser remembers it, so they choose only once.",
+            "The receipt list shows the side of each entry, and the dashboard shows the moi and number of entries for each side."
+          ]
+        },
+        {
           "title": "Switch to another function",
           "img": "05-function-use.jpg",
           "text": "The green card is the function your entries are saved to. To work on a different one, tap Use this function on its card. Tap the pencil to change a function's details.",
@@ -76,6 +84,22 @@
             "Their name. Add the surname, mobile and remarks if you have them.",
             "New Amount is the moi given today. Old Amount is for a moi you are returning from an earlier function.",
             "Tap Save. The entry appears under Recently Saved Transaction with the running total."
+          ]
+        },
+        {
+          "title": "If the same entry is already there",
+          "text": "If you save a moi with the same name, village and amount as one already in this function, DigiMoi asks Already entered? and shows the earlier entry, the time and who entered it. Tap Do not save if it was entered twice by mistake. Tap Save again only if this person really gave moi twice.",
+          "points": [
+            "This stops wrong totals when two helpers enter the same person, or when Save is tapped twice."
+          ]
+        },
+        {
+          "title": "When the internet is down",
+          "text": "You can keep entering moi without internet. Each entry is saved on the phone or browser, and the form is ready for the next person straight away. A yellow box shows how many entries are waiting and their total. They are sent by themselves when the internet is back; you can also tap Send now.",
+          "points": [
+            "Each entry is saved only once, even if it is sent twice.",
+            "On the website, do not clear the browser data while entries are waiting.",
+            "If the server refuses an entry (for example, the plan has ended), it stays in the list with the reason. Fix it by hand, then remove it from the list."
           ]
         },
         {
@@ -201,6 +225,13 @@
           "title": "Record the handover",
           "img": "15-handover-dialog.jpg",
           "text": "Enter the amount handed over and who received it. If the amount is less than expected, the difference is shown so you can sort it out on the spot. Tap Save."
+        },
+        {
+          "title": "Count the notes at handover",
+          "text": "In the handover window, use Count the notes: enter how many ₹500, ₹200, ₹100, ₹50, ₹20 and ₹10 notes the helper hands over, and the coins. The counted total fills the amount handed over and shows Matches, Short by or Extra against what the helper should hand over.",
+          "points": [
+            "The count is saved with the handover, so you can check it later."
+          ]
         }
       ]
     },

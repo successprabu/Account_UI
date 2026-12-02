@@ -1557,5 +1557,12 @@
   "First side": "ആദ്യ വശം",
   "Second side": "രണ്ടാം വശം",
   "Side": "വശം",
-  "No internet. They are sent automatically when the connection is back.": "ഇന്റർനെറ്റ് ഇല്ല. കണക്ഷൻ തിരികെ വരുമ്പോൾ തനിയെ അയയ്ക്കും."
+  "No internet. They are sent automatically when the connection is back.": "ഇന്റർനെറ്റ് ഇല്ല. കണക്ഷൻ തിരികെ വരുമ്പോൾ തനിയെ അയയ്ക്കും.",
+  "Booking terms and electricity price": "ബുക്കിംഗ് നിബന്ധനകളും വൈദ്യുതി നിരക്കും",
+  "Cancel a booking and refund": "ബുക്കിംഗ് റദ്ദാക്കി പണം തിരികെ നൽകൽ",
+  "Customers accept your terms": "ഉപഭോക്താക്കൾ നിങ്ങളുടെ നിബന്ധനകൾ അംഗീകരിക്കുന്നു",
+  "Two sides: bride and groom": "രണ്ടു വശം: വധുവും വരനും",
+  "If the same entry is already there": "അതേ എൻട്രി ഇതിനകം ഉണ്ടെങ്കിൽ",
+  "When the internet is down": "ഇന്റർനെറ്റ് ഇല്ലാത്തപ്പോൾ",
+  "Count the notes at handover": "കൈമാറ്റത്തിൽ നോട്ടുകൾ എണ്ണുക"
 }
