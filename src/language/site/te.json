@@ -1557,5 +1557,12 @@
   "First side": "మొదటి పక్షం",
   "Second side": "రెండో పక్షం",
   "Side": "పక్షం",
-  "No internet. They are sent automatically when the connection is back.": "ఇంటర్నెట్ లేదు. కనెక్షన్ రాగానే ఆటోమేటిక్‌గా పంపబడతాయి."
+  "No internet. They are sent automatically when the connection is back.": "ఇంటర్నెట్ లేదు. కనెక్షన్ రాగానే ఆటోమేటిక్‌గా పంపబడతాయి.",
+  "Booking terms and electricity price": "బుకింగ్ నిబంధనలు మరియు విద్యుత్ ధర",
+  "Cancel a booking and refund": "బుకింగ్ రద్దు చేసి రీఫండ్ ఇవ్వడం",
+  "Customers accept your terms": "కస్టమర్లు మీ నిబంధనలు అంగీకరిస్తారు",
+  "Two sides: bride and groom": "రెండు పక్షాలు: వధువు మరియు వరుడు",
+  "If the same entry is already there": "అదే ఎంట్రీ ఇప్పటికే ఉంటే",
+  "When the internet is down": "ఇంటర్నెట్ లేనప్పుడు",
+  "Count the notes at handover": "అప్పగింతలో నోట్లు లెక్కించడం"
 }

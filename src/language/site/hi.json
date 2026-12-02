@@ -1557,5 +1557,12 @@
   "First side": "पहला पक्ष",
   "Second side": "दूसरा पक्ष",
   "Side": "पक्ष",
-  "No internet. They are sent automatically when the connection is back.": "इंटरनेट नहीं है। कनेक्शन आते ही अपने-आप भेज दी जाएँगी।"
+  "No internet. They are sent automatically when the connection is back.": "इंटरनेट नहीं है। कनेक्शन आते ही अपने-आप भेज दी जाएँगी।",
+  "Booking terms and electricity price": "बुकिंग के नियम और बिजली की दर",
+  "Cancel a booking and refund": "बुकिंग रद्द करें और पैसे लौटाएँ",
+  "Customers accept your terms": "ग्राहक आपके नियम मानते हैं",
+  "Two sides: bride and groom": "दो पक्ष: वधू और वर",
+  "If the same entry is already there": "अगर वही एंट्री पहले से है",
+  "When the internet is down": "जब इंटरनेट न हो",
+  "Count the notes at handover": "हैंडओवर पर नोट गिनें"
 }

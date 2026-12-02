@@ -1557,5 +1557,12 @@
   "First side": "ಮೊದಲ ಕಡೆ",
   "Second side": "ಎರಡನೇ ಕಡೆ",
   "Side": "ಕಡೆ",
-  "No internet. They are sent automatically when the connection is back.": "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಸಂಪರ್ಕ ಬಂದಾಗ ತಾನಾಗಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ."
+  "No internet. They are sent automatically when the connection is back.": "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಸಂಪರ್ಕ ಬಂದಾಗ ತಾನಾಗಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
+  "Booking terms and electricity price": "ಬುಕಿಂಗ್ ನಿಯಮಗಳು ಮತ್ತು ವಿದ್ಯುತ್ ದರ",
+  "Cancel a booking and refund": "ಬುಕಿಂಗ್ ರದ್ದುಗೊಳಿಸಿ ಮರುಪಾವತಿ",
+  "Customers accept your terms": "ಗ್ರಾಹಕರು ನಿಮ್ಮ ನಿಯಮಗಳನ್ನು ಒಪ್ಪುತ್ತಾರೆ",
+  "Two sides: bride and groom": "ಎರಡು ಕಡೆ: ವಧು ಮತ್ತು ವರ",
+  "If the same entry is already there": "ಅದೇ ನಮೂದು ಈಗಾಗಲೇ ಇದ್ದರೆ",
+  "When the internet is down": "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದಿದ್ದಾಗ",
+  "Count the notes at handover": "ಹಸ್ತಾಂತರದಲ್ಲಿ ನೋಟುಗಳನ್ನು ಎಣಿಸಿ"
 }
