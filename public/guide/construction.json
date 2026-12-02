@@ -64,7 +64,9 @@
             "Enter the site address and the city or town.",
             "Set the start date and the planned completion date.",
             "Add the budget if you want. Only admins can see it.",
-            "Choose the status: Active, On hold or Completed. Scroll down, tick the site team for this project and tap Save."
+            "Choose the status: Active, On hold or Completed.",
+            "Under Site team, tick the staff who work on this site.",
+            "Tap Save project."
           ]
         },
         {
@@ -83,7 +85,7 @@
         {
           "title": "Give your site staff a login",
           "img": "06-site-staff.jpg",
-          "text": "Open Staff in the bottom bar (or Site staff in the menu). Give each supervisor or engineer their own login. They see only the sites you put them on.",
+          "text": "Open Staff in the bottom bar (or Site staff in the menu). Give each supervisor or engineer their own login. They see only the sites you put them on. You can also add staff to a site from the project page with Change site team.",
           "points": [
             "Your site staff, with their role, mobile number and sites. Tap the pencil to change one.",
             "Site staff can mark attendance, write the daily report, record materials, add tasks, report issues and add workers.",
@@ -115,14 +117,18 @@
         {
           "title": "Open a project",
           "img": "07-project.jpg",
-          "text": "Tap a project on My sites. Everything for that site is on one page.",
+          "text": "Tap a project on My sites. Everything for that site is on one page. As the owner you see a few extra things.",
           "points": [
             "Today: workers present and the state of today's daily report.",
             "Record: Attendance, Daily report, Site photos and Materials.",
             "Tasks and Issues, with the number still open.",
             "Past reports (every day's diary) and Timeline (everything that happened).",
             "Week / month: a report to share with your client.",
-            "Site team: the staff working on this site."
+            "Site team: the staff working on this site.",
+            "Tap the pencil to change the project details.",
+            "Wages: pay and balances for this site.",
+            "Labour cost for the last 7 days and this month.",
+            "Change site team adds or removes staff from this site."
           ]
         },
         {
@@ -165,10 +171,12 @@
         {
           "title": "Check and approve reports",
           "img": "11-reports.jpg",
-          "text": "Open Reports from the bottom bar to see the daily reports from all your sites.",
+          "text": "Your site staff send their daily report from the site. You check it in Reports.",
           "points": [
-            "Filter by All, To approve, Draft or Approved.",
-            "Each card shows the date, site, progress and work done. Tap a report to open it and approve it."
+            "When your staff tap Send for approval, the report reaches you straight away.",
+            "Open Reports in the bottom bar and tap To approve.",
+            "Reports waiting for you show Submitted. Tap one to open it and approve it.",
+            "Approved reports show Approved. Use All, Draft or Approved to filter the list."
           ]
         }
       ]
