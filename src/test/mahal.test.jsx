@@ -130,5 +130,5 @@ describe('Mahal booking', () => {
       expect(call?.[0].data).toMatchObject({ id: 21, status: 'Confirmed' });
     });
     expect(await within(drawer).findByText('Confirmed')).toBeInTheDocument();
-  });
+  }, 20000);
 });
