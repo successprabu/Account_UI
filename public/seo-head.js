@@ -74,7 +74,7 @@ const PRODUCTS = {
     "Web, Android",
     "Moi and function accounting app: record moi entries with Tamil typing, track expenses, and get PDF/Excel reports and a handover summary.",
     `${SITE}/purchase`,
-    [inr(0, "Free plan up to 100 entries"), inr(99, "Standard, per month"), inr(199, "Premium, per month")],
+    [inr(0, "Free 7-day trial, up to 100 entries"), inr(99, "Standard, per month"), inr(999, "Standard, per year"), inr(199, "Premium, per month"), inr(1999, "Premium, per year")],
   ),
   construction: app(
     "MySuccess Construction App",
@@ -85,10 +85,63 @@ const PRODUCTS = {
     [inr(0, "First month free"), inr(399, "Monthly plan"), inr(3990, "Yearly plan")],
   ),
 };
+/** Prices in words, for the pricing, home and services pages and for llms.txt (keep in step with PricingPage.jsx). */
+const PRICE_LIST = [
+  {
+    product: "Mahal Management (marriage hall booking software)",
+    url: `${SITE}/pricing?product=mahal`,
+    plans: ["First month free", "Monthly: ₹4,999 a month", "Yearly: ₹49,999 a year (saves ₹9,989)"],
+    note: "Online booking page, booking calendar without double bookings, advance and balance payments, invoices and WhatsApp reminders, expenses and profit reports.",
+  },
+  {
+    product: "DigiMoi (moi and function accounting)",
+    url: `${SITE}/pricing?product=moitech`,
+    plans: ["Free: 7-day trial, up to 100 entries", "Standard: ₹99 a month or ₹999 a year", "Premium: ₹199 a month or ₹1,999 a year"],
+    note: "Record moi with Tamil typing and voice, import a written list from a photo, expenses, helper handover and PDF/Excel reports.",
+  },
+  {
+    product: "Construction App (site management for builders and contractors, Android)",
+    url: `${SITE}/pricing?product=construction`,
+    plans: ["First month free", "Monthly: ₹399 a month", "Yearly: ₹3,990 a year (saves ₹798)"],
+    note: "Attendance and overtime, daily reports with photos, materials, tasks and issues, wages and payments; works offline at the site.",
+  },
+  {
+    product: "School Website with ERP",
+    url: "https://myschool-d5f9fueuajgvdkaj.westus3-01.azurewebsites.net/pricing",
+    plans: ["First month free", "School website: ₹9,999 a year", "Website + ERP: ₹29,999 a year"],
+    note: "School website, admissions, fees with receipts and dues reminders, attendance, marks and report cards, parent portal and AI assistant.",
+  },
+  {
+    product: "Custom software",
+    url: `${SITE}/contactus?topic=Custom%20Software`,
+    plans: ["Free consultation; price quoted for each project"],
+    note: "Web and mobile apps for billing, stock, bookings, staff and reports, in Indian languages, usually delivered within a month.",
+  },
+];
+const PAY_NOTE = "Pay by UPI, card or net banking. Prices in Indian rupees. Call or WhatsApp +91 80503 86769.";
+
+/** The price list as plain HTML (read by search engines and AI assistants before the app starts). */
+function priceListHtml() {
+  const blocks = PRICE_LIST.map(
+    (p) => `<h2><a href="${esc(p.url)}">${esc(p.product)}</a></h2><ul>${p.plans.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p>${esc(p.note)}</p>`,
+  ).join("");
+  return `${blocks}<p>${esc(PAY_NOTE)}</p>`;
+}
+
+/** The same price list as questions and answers (schema.org FAQPage). */
+const PRICE_FAQ = {
+  "@type": "FAQPage",
+  mainEntity: PRICE_LIST.map((p) => ({
+    "@type": "Question",
+    name: `How much does ${p.product.replace(/ \(.*\)$/, "")} cost?`,
+    acceptedAnswer: { "@type": "Answer", text: `${p.plans.join(". ")}. ${PAY_NOTE}` },
+  })),
+};
+
 const PAGE_GRAPH = {
   "/": [WEBSITE, PRODUCTS.mahal, PRODUCTS.digimoi, PRODUCTS.construction],
   "/services": [PRODUCTS.mahal, PRODUCTS.digimoi, PRODUCTS.construction],
-  "/pricing": [PRODUCTS.mahal, PRODUCTS.digimoi, PRODUCTS.construction],
+  "/pricing": [PRODUCTS.mahal, PRODUCTS.digimoi, PRODUCTS.construction, PRICE_FAQ],
   "/mahal-reg": [PRODUCTS.mahal],
   "/purchase": [PRODUCTS.digimoi],
   "/download-app": [PRODUCTS.digimoi, PRODUCTS.construction],
@@ -142,9 +195,9 @@ function withHead(html, meta) {
 }
 
 /** The words a search engine reads before the app starts: the page's heading and description, and its links. */
-function seoBody(title, description, links = []) {
+function seoBody(title, description, links = [], extraHtml = "") {
   const items = links.map(([href, text]) => (href ? `<li><a href="${esc(href)}">${esc(text)}</a></li>` : `<li>${esc(text)}</li>`)).join("");
-  return `<main style="font-family:sans-serif;padding:24px;max-width:860px;margin:auto"><h1>${esc(title)}</h1><p>${esc(description)}</p>${items ? `<ul>${items}</ul>` : ""}</main>`;
+  return `<main style="font-family:sans-serif;padding:24px;max-width:860px;margin:auto"><h1>${esc(title)}</h1><p>${esc(description)}</p>${extraHtml}${items ? `<ul>${items}</ul>` : ""}</main>`;
 }
 
 /** One hall's page: its own title, description, photo and schema.org EventVenue. */
@@ -189,4 +242,4 @@ function hallMeta(h, apiBase) {
   return { title, description, path, image, graph: [venue, crumbs], body: seoBody(h.mahalName, about ? `${description} ${about}` : description, [["/mahals", "See more halls"]]) };
 }
 
-module.exports = { SITE, withHead, seoBody, hallMeta, PAGE_GRAPH };
+module.exports = { SITE, withHead, seoBody, hallMeta, PAGE_GRAPH, PRICE_LIST, PAY_NOTE, priceListHtml };
