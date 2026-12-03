@@ -11,7 +11,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from 
 import { dirname, join } from 'node:path';
 
 const require = createRequire(import.meta.url);
-const { SITE, withHead, seoBody, hallMeta } = require('../public/seo-head.js');
+const { SITE, withHead, seoBody, hallMeta, PRICE_LIST, PAY_NOTE, priceListHtml } = require('../public/seo-head.js');
 const DIST = 'dist';
 const API = (process.env.VITE_API_BASE_URL || 'https://successapi.azurewebsites.net/api/').replace(/\/?$/, '/');
 const today = new Date().toISOString().slice(0, 10);
@@ -47,7 +47,9 @@ const NOT_LISTED = new Set(['/mahals/status']); // reachable, but not worth a si
 
 // 1. Pages with their own title and description.
 for (const [path, meta] of Object.entries(pages)) {
-  const html = withHead(index, { ...meta, path, body: seoBody(meta.title, meta.description, NAV) });
+  // Pages that talk about prices carry the full price list in plain words.
+  const extra = ['/', '/pricing', '/services'].includes(path) ? `<h2>Prices</h2>${priceListHtml()}` : '';
+  const html = withHead(index, { ...meta, path, body: seoBody(meta.title, meta.description, NAV, extra) });
   write(path === '/' ? 'home.html' : `${path.slice(1)}.html`, html);
   if (!NOT_LISTED.has(path)) urls.push([path, ...(FREQ[path] || ['monthly', '0.7'])]);
 }
@@ -79,7 +81,31 @@ try {
   console.warn(`seo-build: halls skipped (${err.message}); hall pages still work, without their own preview`);
 }
 
-// 4. Sitemap and robots.txt for the main domain.
+// 4. llms.txt: a plain summary for AI assistants (products, prices, links), per https://llmstxt.org.
+const llms = `# MySuccess Technologies
+
+> Simple software from Bengaluru, India for marriage halls, families, schools and builders: Mahal Management, DigiMoi,
+> School Website with ERP, the Construction App and custom software with AI. Six languages (English, Tamil, Hindi,
+> Telugu, Kannada, Malayalam). Website: ${SITE}
+
+## Prices (Indian rupees)
+
+${PRICE_LIST.map((p) => `### ${p.product}\n${p.plans.map((x) => `- ${x}`).join('\n')}\n${p.note}\nDetails: ${p.url}`).join('\n\n')}
+
+${PAY_NOTE}
+
+## Pages
+
+${NAV.map(([href, text]) => `- [${text}](${SITE}${href === '/' ? '/' : href})`).join('\n')}
+
+## Contact
+
+- Phone / WhatsApp: +91 80503 86769 (Mon-Sat, 9 AM-8 PM IST)
+- Email: mysuccesstechnologies@gmail.com
+`;
+writeFileSync(join(DIST, 'llms.txt'), llms);
+
+// 5. Sitemap and robots.txt for the main domain.
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([p, f, pr]) => `  <url><loc>${SITE}${p === '/' ? '/' : p}</loc><lastmod>${today}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join('\n')}
