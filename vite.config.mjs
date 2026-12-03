@@ -16,7 +16,7 @@ export default defineConfig({
   plugins: [react(), seoPages()],
   server: { port: 3000, open: true },
   build: {
-    outDir: 'dist', // Hostinger's output directory; the Azure deploy workflow also uploads this folder
+    outDir: 'dist', // Hostinger's output directory (scripts/copy-build.mjs mirrors it to build/); the Azure deploy uploads dist
     emptyOutDir: true,
     sourcemap: false,
     chunkSizeWarningLimit: 900,
