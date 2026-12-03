@@ -44,73 +44,16 @@ const TYPES = {
   ".mp4": "video/mp4",
 };
 const COMPRESSIBLE = new Set([".html", ".js", ".mjs", ".css", ".json", ".map", ".txt", ".xml", ".svg", ".ttf", ".eot", ".ico"]);
-const HIDDEN = new Set(["server.js", ".htaccess"]);
+const HIDDEN = new Set(["server.js", ".htaccess", "seo-head.js"]);
 
 const cache = new Map(); // key: file|encoding|mtime -> Buffer
 
 /* ------------------------------------------------------------------ SEO head for index.html */
 
-const SITE = "https://mysuccess.azurewebsites.net";
-const OG_IMAGE = `${SITE}/og-image.jpg`;
+// Shared with scripts/seo-build.mjs, which writes a ready page per address at build time (pricing.html,
+// mahals/12.html, home.html…). Those files are served first; this adds the head for anything else.
+const { SITE, withHead, seoBody } = require("./seo-head.js");
 const PRIVATE_PAGE = /^\/(moi|live|invite)\//;
-
-const ORGANIZATION = {
-  "@type": "Organization",
-  "@id": `${SITE}/#organization`,
-  name: "MySuccess Technologies",
-  url: `${SITE}/`,
-  logo: `${SITE}/logo.png`,
-  image: OG_IMAGE,
-  email: "mysuccesstechnologies@gmail.com",
-  telephone: "+91-80503-86769",
-  description:
-    "MySuccess Technologies builds simple software for marriage halls, schools, families and businesses: Mahal Management, School Website with ERP, DigiMoi and custom software with AI.",
-  areaServed: "IN",
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+91-80503-86769",
-    email: "mysuccesstechnologies@gmail.com",
-    contactType: "customer support",
-    areaServed: "IN",
-    availableLanguage: ["English", "Tamil", "Hindi", "Telugu", "Kannada", "Malayalam"],
-  },
-};
-const WEBSITE = { "@type": "WebSite", "@id": `${SITE}/#website`, name: "MySuccess Technologies", url: `${SITE}/`, publisher: { "@id": `${SITE}/#organization` }, inLanguage: "en-IN" };
-const app = (name, category, os, description, url, extra = {}) => ({
-  "@type": "SoftwareApplication",
-  name,
-  applicationCategory: category,
-  operatingSystem: os,
-  description,
-  url,
-  publisher: { "@id": `${SITE}/#organization` },
-  ...extra,
-});
-const PRODUCTS = {
-  mahal: app(
-    "Mahal Management",
-    "BusinessApplication",
-    "Web",
-    "Marriage hall booking and management software: online booking page, calendar that prevents double bookings, advance and balance payments, expenses and reports.",
-    `${SITE}/mahal-reg`,
-  ),
-  digimoi: app(
-    "DigiMoi",
-    "FinanceApplication",
-    "Web, Android",
-    "Moi and function accounting app: record moi entries with Tamil typing, track expenses, and get PDF/Excel reports and a handover summary.",
-    `${SITE}/purchase`,
-    { offers: { "@type": "Offer", price: "0", priceCurrency: "INR", description: "Free plan up to 100 entries" } },
-  ),
-};
-const PAGE_GRAPH = {
-  "/": [WEBSITE, PRODUCTS.mahal, PRODUCTS.digimoi],
-  "/services": [PRODUCTS.mahal, PRODUCTS.digimoi],
-  "/mahal-reg": [PRODUCTS.mahal],
-  "/purchase": [PRODUCTS.digimoi],
-};
-
-const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 let PAGES = {};
 try {
@@ -119,49 +62,40 @@ try {
   /* no SEO file: index.html is served as it is */
 }
 
+const cleanPath = (urlPath) => (urlPath || "/").split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
+
 /** Which version of index.html a path gets: its own page, the private version, or the default. */
 function pageKey(urlPath) {
-  const p = (urlPath || "/").split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
+  const p = cleanPath(urlPath);
   if (PAGES[p]) return p;
   return PRIVATE_PAGE.test(p) ? "private" : "default";
 }
 
-function indexHtml(key) {
-  let html = fs.readFileSync(INDEX, "utf8");
-  const meta = PAGES[key];
-  const head = [];
-  if (key === "private") {
-    head.push('<meta name="robots" content="noindex, nofollow" />');
-  } else {
-    const title = meta ? meta.title : (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "MySuccess Technologies";
-    const description = meta ? meta.description : (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
-    if (meta) {
-      html = html
-        .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-        .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(description)}" />`);
-      head.push(`<link rel="canonical" href="${SITE}${key === "/" ? "/" : key}" />`);
-    }
-    const url = meta ? `${SITE}${key === "/" ? "/" : key}` : `${SITE}/`;
-    head.push(
-      '<meta property="og:type" content="website" />',
-      '<meta property="og:site_name" content="MySuccess Technologies" />',
-      '<meta property="og:locale" content="en_IN" />',
-      `<meta property="og:title" content="${esc(title)}" />`,
-      `<meta property="og:description" content="${esc(description)}" />`,
-      `<meta property="og:url" content="${url}" />`,
-      `<meta property="og:image" content="${OG_IMAGE}" />`,
-      '<meta property="og:image:width" content="1200" />',
-      '<meta property="og:image:height" content="630" />',
-      '<meta name="twitter:card" content="summary_large_image" />',
-      `<meta name="twitter:title" content="${esc(title)}" />`,
-      `<meta name="twitter:description" content="${esc(description)}" />`,
-      `<meta name="twitter:image" content="${OG_IMAGE}" />`,
-    );
-    const graph = [ORGANIZATION, ...(PAGE_GRAPH[key] || [])];
-    const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
-    head.push(`<script type="application/ld+json">${ld}</script>`);
+/** The page written at build time for this address, if there is one (home.html for /, pricing.html for /pricing…). */
+function prerendered(urlPath) {
+  const p = cleanPath(urlPath);
+  let rel;
+  try {
+    rel = p === "/" ? "home.html" : `${decodeURIComponent(p).slice(1)}.html`;
+  } catch {
+    return null;
   }
-  return html.replace("</head>", `  ${head.join("\n    ")}\n  </head>`);
+  const file = path.normalize(path.join(ROOT, rel));
+  if (!file.startsWith(ROOT + path.sep)) return null;
+  try {
+    const stat = fs.statSync(file);
+    return stat.isFile() ? { file, stat } : null;
+  } catch {
+    return null;
+  }
+}
+
+function indexHtml(key) {
+  const html = fs.readFileSync(INDEX, "utf8");
+  if (key === "private") return withHead(html, { noindex: true });
+  const meta = PAGES[key];
+  if (!meta) return html;
+  return withHead(html, { ...meta, path: key, body: seoBody(meta.title, meta.description) });
 }
 
 /** Sends index.html with the SEO head for this path (built once per page, encoding and file version). */
@@ -284,6 +218,17 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
   try {
+    // Optional: send visitors of the Azure address to the main domain (App Setting REDIRECT_TO_SITE=1).
+    const host = String(req.headers.host || "");
+    if (process.env.REDIRECT_TO_SITE === "1" && host.endsWith(".azurewebsites.net")) {
+      res.writeHead(301, { Location: `${SITE}${req.url || "/"}`, "Cache-Control": "public, max-age=3600" });
+      return res.end();
+    }
+
+    // A page written at build time with its own title, description and canonical link.
+    const ready = prerendered(req.url || "/");
+    if (ready) return send(req, res, ready.file, ready.stat);
+
     const found = resolveFile(req.url || "/");
     if (found) return found.file === INDEX ? sendIndex(req, res, req.url) : send(req, res, found.file, found.stat);
 

@@ -1,9 +1,0 @@
-# https://www.robotstxt.org/robotstxt.html
-User-agent: *
-Disallow: /moi/
-Disallow: /live/
-Disallow: /invite/
-Disallow: /dashboard
-Disallow: /login
-
-Sitemap: https://mysuccess.azurewebsites.net/sitemap.xml

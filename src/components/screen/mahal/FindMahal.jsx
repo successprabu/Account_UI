@@ -10,18 +10,19 @@ import {
   CardActionArea,
   Chip,
   Container,
+  Fab,
   Grid,
   InputAdornment,
   Skeleton,
   Stack,
   TextField,
   Typography,
+  Zoom,
 } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
 import SearchIcon from '@mui/icons-material/Search';
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
-import EventAvailableOutlinedIcon from '@mui/icons-material/EventAvailableOutlined';
 import EventBusyOutlinedIcon from '@mui/icons-material/EventBusyOutlined';
 import ManageSearchIcon from '@mui/icons-material/ManageSearch';
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
@@ -37,6 +38,8 @@ import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import '../../public/home/home.css';
+import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
+import { Kolam, OccasionTiles, Petals, Sparkles, StatsStrip, Toran, usePauseOffscreen, useScrolledPast } from '../../mahal/FestiveDecor';
 
 const MotionCard = motion(Card);
 
@@ -62,8 +65,8 @@ const MahalCard = ({ mahal, index, date }) => {
           {mahal.availableOnDate !== null && mahal.availableOnDate !== undefined && (
             <Chip
               size="small"
-              icon={mahal.availableOnDate ? <EventAvailableOutlinedIcon /> : <EventBusyOutlinedIcon />}
-              label={tx(mahal.availableOnDate ? 'Available' : 'Booked')}
+              icon={mahal.availableOnDate ? undefined : <EventBusyOutlinedIcon />}
+              label={mahal.availableOnDate ? <><span className="mf-free-dot" aria-hidden />{tx('Available')}</> : tx('Booked')}
               color={mahal.availableOnDate ? 'success' : 'default'}
               sx={{ position: 'absolute', top: 12, left: 12, fontWeight: 600, bgcolor: mahal.availableOnDate ? undefined : 'rgba(15,23,42,.75)', color: mahal.availableOnDate ? undefined : '#fff', '& .MuiChip-icon': { color: 'inherit' } }}
             />
@@ -117,6 +120,8 @@ const FindMahal = () => {
   const [error, setError] = useState('');
   const [mahals, setMahals] = useState([]);
   const [places, setPlaces] = useState([]);
+  const heroRef = usePauseOffscreen();
+  const scrolled = useScrolledPast(700);
 
   const run = useCallback(async (f) => {
     setLoading(true);
@@ -177,14 +182,17 @@ const FindMahal = () => {
       <AppHeader />
 
       {/* Hero: festive night colours, rotating occasions and an animated hall */}
-      <Box sx={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #3b0764 0%, #7f1d1d 55%, #b45309 100%)', color: '#fff', pt: { xs: 5, md: 8 }, pb: { xs: 12, md: 14 } }}>
+      <Box id="find-hall-top" ref={heroRef} sx={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #3b0764 0%, #7f1d1d 55%, #b45309 100%)', color: '#fff', pt: { xs: 8, md: 10 }, pb: { xs: 12, md: 14 } }}>
+        <Toran />
+        <Petals />
+        <Sparkles />
         <Box aria-hidden className="ms-home-blob" sx={{ width: 380, height: 380, top: -140, left: -100, background: '#e11d48', opacity: 0.35 }} />
         <Box aria-hidden className="ms-home-blob" sx={{ width: 320, height: 320, bottom: -160, right: '30%', background: '#f59e0b', opacity: 0.3, animationDelay: '-6s' }} />
         <Container maxWidth="lg" sx={{ position: 'relative' }}>
           <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center">
             <Grid item xs={12} md={7}>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-                <Chip label={tx("Online mahal booking")} sx={{ bgcolor: 'rgba(255,255,255,0.15)', color: '#fff', fontWeight: 700, letterSpacing: 1, backdropFilter: 'blur(4px)' }} />
+                <Chip label={<span className="mf-gold">✨ {tx("Online mahal booking")}</span>} sx={{ bgcolor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(253,230,138,0.45)', fontWeight: 800, letterSpacing: 1, backdropFilter: 'blur(4px)' }} />
                 <Typography variant="h2" component="h1" sx={{ mt: 2, color: '#fff', fontWeight: 800, fontSize: { xs: 32, md: 48 }, maxWidth: 640, lineHeight: 1.1 }}>
                   {tx("Find the perfect hall for your celebration")}
                 </Typography>
@@ -211,7 +219,12 @@ const FindMahal = () => {
             </Grid>
             <Grid item xs={12} md={5}>
               <motion.div initial={{ opacity: 0, scale: 0.9, rotate: 2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
-                <HallScene />
+                <Box sx={{ position: 'relative' }}>
+                  <Kolam />
+                  <Box sx={{ position: 'relative' }}>
+                    <HallScene />
+                  </Box>
+                </Box>
               </motion.div>
             </Grid>
           </Grid>
@@ -220,7 +233,7 @@ const FindMahal = () => {
 
       {/* Search panel floating over the hero */}
       <Container maxWidth="lg" sx={{ mt: { xs: -9, md: -10 }, position: 'relative', zIndex: 1 }}>
-        <Card component={motion.div} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} sx={{ p: { xs: 2, md: 3 }, boxShadow: theme.shadows[10] }}>
+        <Card component={motion.div} className="mf-glass" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} sx={{ p: { xs: 2, md: 3 }, boxShadow: theme.shadows[10] }}>
           <Grid container spacing={2}>
             <Grid item xs={12} md={5}>
               <TextField
@@ -243,33 +256,22 @@ const FindMahal = () => {
               </Button>
             </Grid>
           </Grid>
-          <Stack direction="row" spacing={1} sx={{ mt: 2, overflowX: 'auto', pb: 0.5 }} role="group" aria-label="Event type">
-            {EVENT_TYPES.filter((e) => e.key !== 'Other').map((e) => {
-              const on = eventType === e.key;
-              return (
-                <Chip
-                  key={e.key}
-                  component={motion.div}
-                  whileTap={{ scale: 0.94 }}
-                  icon={e.icon}
-                  label={tx(e.key)}
-                  clickable
-                  onClick={() => setEventType(on ? '' : e.key)}
-                  aria-pressed={on}
-                  variant={on ? 'filled' : 'outlined'}
-                  sx={{
-                    flexShrink: 0,
-                    fontWeight: 600,
-                    ...(on ? { bgcolor: e.color, color: '#fff', '& .MuiChip-icon': { color: '#fff' }, '&:hover': { bgcolor: e.color } } : { '& .MuiChip-icon': { color: e.color } }),
-                  }}
-                />
-              );
-            })}
-          </Stack>
+          <Typography variant="subtitle2" sx={{ mt: 2.5, mb: 1, fontWeight: 800 }}>🎉 {tx('What are you celebrating?')}</Typography>
+          <OccasionTiles value={eventType} onPick={setEventType} />
         </Card>
       </Container>
 
-      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 5 }, flex: 1 }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 5 }, flex: 1 }} id="find-hall-results">
+        {!loading && mahals.length > 0 && (
+          <Box component={motion.div} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} sx={{ mb: 3.5 }}>
+            <StatsStrip
+              halls={mahals.length}
+              places={new Set(mahals.map((m) => m.districtName).filter(Boolean)).size}
+              free={available}
+              biggest={Math.max(0, ...mahals.map((m) => m.capacity || 0))}
+            />
+          </Box>
+        )}
         <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={1.5} sx={{ mb: 2.5 }}>
           <Box>
             <Typography variant="h5" component="h2" fontWeight={700}>
@@ -340,7 +342,7 @@ const FindMahal = () => {
       </Container>
 
       {/* How booking works */}
-      <Box component="section" sx={{ py: { xs: 6, md: 9 }, bgcolor: 'background.paper', borderTop: 1, borderColor: 'divider' }}>
+      <Box component="section" className="mf-lazy" sx={{ py: { xs: 6, md: 9 }, bgcolor: 'background.paper', borderTop: 1, borderColor: 'divider' }}>
         <Container maxWidth="lg">
           <Box component={motion.div} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6 }} sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
             <Typography variant="overline" color="primary.main">{tx("How booking works")}</Typography>
@@ -382,6 +384,16 @@ const FindMahal = () => {
 
       <PublicFooter />
       <AiChat />
+      <Zoom in={scrolled}>
+        <Fab
+          size="medium"
+          aria-label={tx('Back to search')}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          sx={{ position: 'fixed', left: 16, bottom: 24, bgcolor: '#7f1d1d', color: '#fde68a', '&:hover': { bgcolor: '#991b1b' } }}
+        >
+          <KeyboardArrowUpIcon />
+        </Fab>
+      </Zoom>
     </Box>
   );
 };

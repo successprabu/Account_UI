@@ -1,28 +1,48 @@
-# Hostinger (mysuccessai.in) serves the built files as a static site. This file sends
-# app routes such as /login or /pricing to index.html so React Router can show the page,
-# instead of the host's "This Page Does Not Exist" 404.
+# Hostinger (mysuccessai.in) serves the built files as a static site.
+#  - Each public page has its own ready HTML file written at build time by scripts/seo-build.mjs
+#    (home.html for /, pricing.html for /pricing, mahals/12.html for /mahals/12 …) with its own title,
+#    description, canonical link and share card, so Google and WhatsApp see them without JavaScript.
+#  - Every other address is a React route and gets index.html.
 # Azure runs server.js instead, which does the same and ignores this file.
 
-Options -MultiViews
+Options -MultiViews -Indexes
+DirectorySlash Off
+DirectoryIndex home.html index.html
 RewriteEngine On
 
-# server.js and seo-pages.json are only for the Azure Node server; don't serve them here.
-RewriteRule ^(server\.js|seo-pages\.json)$ - [F,L]
+# One address for search engines: www.mysuccessai.in -> mysuccessai.in
+RewriteCond %{HTTP_HOST} ^www\.mysuccessai\.in$ [NC]
+RewriteRule ^ https://mysuccessai.in%{REQUEST_URI} [R=301,L]
 
-# Serve real files and folders as they are.
-RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
+# Files only for the Azure Node server; don't serve them here.
+RewriteRule ^(server\.js|seo-pages\.json|seo-head\.js)$ - [F,L]
+
+# Home page.
+RewriteRule ^$ home.html [L]
+
+# A page written at build time: /pricing -> pricing.html, /mahals/12 -> mahals/12.html
+RewriteCond %{REQUEST_URI} !\.html$
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# Real files (pictures, scripts, the APK…) as they are.
+RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]
 
 # Everything else is a React route.
 RewriteRule ^ index.html [L]
 
 <IfModule mod_headers.c>
-  # index.html must always be fresh so a new deploy shows up at once; hashed assets can be cached for a year.
-  <FilesMatch "^index\.html$">
+  # Pages must always be fresh so a new deploy shows up at once; hashed assets can be cached for a year.
+  <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   <If "%{REQUEST_URI} =~ m#^/assets/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml text/plain
 </IfModule>
