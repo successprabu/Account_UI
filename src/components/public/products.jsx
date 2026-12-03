@@ -22,6 +22,7 @@ export const linkProps = (link) =>
 export const PRODUCTS = [
   {
     id: 'mahal',
+    who: 'For marriage hall and party hall owners',
     titleKey: 'mahalManagement',
     title: 'Mahal Management',
     descriptionKey: 'mahalDescription',
@@ -57,6 +58,7 @@ export const PRODUCTS = [
   },
   {
     id: 'school',
+    who: 'For school admins, staff and parents',
     titleKey: 'schoolWebsiteERP',
     title: 'School Website with ERP',
     descriptionKey: 'schoolDescription',
@@ -79,6 +81,7 @@ export const PRODUCTS = [
   },
   {
     id: 'moitech',
+    who: 'For families recording moi (gifts) at their function',
     titleKey: 'moitech',
     title: 'DigiMoi',
     descriptionKey: 'moitechDescription',
@@ -111,6 +114,7 @@ export const PRODUCTS = [
   },
   {
     id: 'construction',
+    who: 'For builders, contractors and their site staff',
     titleKey: 'constructionApp',
     title: 'Construction App',
     descriptionKey: 'constructionDescription',
@@ -146,6 +150,7 @@ export const PRODUCTS = [
   },
   {
     id: 'custom',
+    who: 'For any business that needs its own software',
     titleKey: 'customSoftware',
     title: 'Custom Software',
     descriptionKey: 'customSoftwareDescription',
@@ -174,6 +179,7 @@ export const PRODUCTS = [
   },
   {
     id: 'healthcare',
+    who: 'For clinics and small hospitals',
     titleKey: 'healthcareSoftware',
     title: 'Healthcare Software',
     descriptionKey: 'healthcareDescription',

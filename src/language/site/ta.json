@@ -339,7 +339,7 @@
   "Improve with AI": "AI மூலம் மேம்படுத்து",
   "In English and Indian languages, on any device": "ஆங்கிலம் மற்றும் இந்திய மொழிகளில், எந்தச் சாதனத்திலும்",
   "Inactive": "செயலற்றது",
-  "Included with every product": "ஒவ்வொரு தயாரிப்புடனும் சேர்ந்தவை",
+  "Included with every product": "ஒவ்வொரு தயாரிப்பிலும் உள்ளவை",
   "Income": "வருமானம்",
   "Income and expenses, last 6 months": "வருமானம் மற்றும் செலவுகள், கடந்த 6 மாதங்கள்",
   "Income, expense and village-wise reports as PDF or Excel": "வரவு, செலவு, ஊர் வாரியான அறிக்கைகள் PDF அல்லது Excel ஆக",
@@ -1630,5 +1630,8 @@
   "Free on your date": "உங்கள் தேதியில் காலியாக உள்ளவை",
   "Guests in the biggest hall": "பெரிய மண்டபத்தில் விருந்தினர்கள்",
   "Booking requests, any time": "எந்த நேரத்திலும் முன்பதிவு கோரிக்கை",
-  "Back to search": "தேடலுக்குத் திரும்பு"
+  "Back to search": "தேடலுக்குத் திரும்பு",
+  "Which one is for you?": "உங்களுக்கு எது பொருந்தும்?",
+  "For any business that needs its own software": "தனக்கென மென்பொருள் தேவைப்படும் எந்தத் தொழிலுக்கும்",
+  "For clinics and small hospitals": "கிளினிக்குகள் மற்றும் சிறிய மருத்துவமனைகளுக்கு"
 }
