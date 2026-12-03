@@ -17,7 +17,6 @@ import { payOnline } from '../../mahal/payOnline';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { effectiveStatus, fmtRange, rupees } from '../../mahal/shared';
-import { withSkyBackground } from '../../mahal/skyBackground';
 
 const LOOK = {
   Pending: { icon: <HourglassTopIcon />, color: 'warning.main', title: 'Waiting for the hall', text: 'The hall has your request and will call you to confirm.' },
@@ -167,4 +166,4 @@ const BookingStatus = () => {
   );
 };
 
-export default withSkyBackground(BookingStatus);
+export default BookingStatus;
