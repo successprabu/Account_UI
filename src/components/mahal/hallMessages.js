@@ -3,6 +3,7 @@
  * and Tamil, plus a printable invoice. Messages go out with click-to-send links: free, from the hall's own WhatsApp.
  */
 import { fmtRange, rupees } from './shared';
+import { SITE_HOST, SITE_URL } from '../../config/site';
 
 export const waDigits = (phone) => {
   const d = String(phone || '').replace(/\D/g, '');
@@ -10,9 +11,9 @@ export const waDigits = (phone) => {
 };
 export const waLink = (phone, text) => `https://wa.me/${waDigits(phone)}?text=${encodeURIComponent(text)}`;
 
-export const MOITECH_LINK = 'https://mysuccess.azurewebsites.net/purchase';
-const STATUS_LINK = 'https://mysuccess.azurewebsites.net/mahals/status';
-const REVIEW_LINK = 'https://mysuccess.azurewebsites.net/mahals/review';
+export const MOITECH_LINK = `${SITE_URL}/purchase`;
+const STATUS_LINK = `${SITE_URL}/mahals/status`;
+const REVIEW_LINK = `${SITE_URL}/mahals/review`;
 
 const TEXT = {
   en: {
@@ -97,7 +98,7 @@ ${cancelled
     ? `<tr class="total"><td colspan="2">Booking cancelled${inv.booking.cancelReason ? ` (${esc(inv.booking.cancelReason)})` : ''}. Kept as cancellation charge</td><td class="right">${esc(rupees(Math.max(0, a.paid - (a.refunded || 0))))}</td></tr>`
     : `<tr class="total"><td colspan="2">Balance due</td><td class="right">${esc(rupees(a.balance))}</td></tr>`}</table>
 ${h.terms ? `<div class="terms"><b>Terms and conditions</b><div>${esc(h.terms).replace(/\n/g, '<br>')}</div>${inv.booking.termsAcceptedDt ? `<div class="muted">Accepted by the customer online on ${day(inv.booking.termsAcceptedDt)}.</div>` : ''}</div>` : ''}
-<div class="foot">This is a computer-generated invoice. Made with My Success · mysuccess.azurewebsites.net</div>
+<div class="foot">This is a computer-generated invoice. Made with My Success · ${SITE_HOST}</div>
 <script>window.onload = () => setTimeout(() => window.print(), 300);</script>
 </body></html>`;
   const w = window.open('', '_blank');
@@ -148,7 +149,7 @@ ${refund ? '' : `<tr><td class="muted">Total paid so far</td><td class="right">$
 <tr><td class="muted">Balance due</td><td class="right"><b>${esc(rupees(b.balance))}</b></td></tr>`}
 </table>
 ${hall?.terms ? `<div class="terms"><b>Terms:</b> ${esc(hall.terms).replace(/\n/g, '<br>')}</div>` : ''}
-<div class="foot">Computer-generated receipt. Made with My Success · mysuccess.azurewebsites.net</div>
+<div class="foot">Computer-generated receipt. Made with My Success · ${SITE_HOST}</div>
 <script>window.onload = () => setTimeout(() => window.print(), 300);</script>
 </body></html>`;
   return openPrint(html);

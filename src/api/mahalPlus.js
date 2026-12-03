@@ -1,4 +1,5 @@
 import { auth, call } from './mahal';
+import { SITE_URL } from '../config/site';
 
 /** Mahal Phase 2 (API: MahalPlusController): day prices, packages and add-ons, quotes and customer reviews. */
 const R = 'MahalPlus/';
@@ -27,7 +28,7 @@ export const getPublicQuote = ({ mahalId, from, lastDay, packageId, addonIds }) 
 export const checkReview = (bookingRef, phone) => call({ method: 'get', url: `${R}Public/Review`, params: { bookingRef, phone } });
 export const submitReview = (review) => call({ method: 'post', url: `${R}Public/Review`, data: review });
 
-export const REVIEW_LINK = 'https://mysuccess.azurewebsites.net/mahals/review';
+export const REVIEW_LINK = `${SITE_URL}/mahals/review`;
 
 /** Price kind of a day in a quote → short label. */
 export const DAY_KIND = { muhurtham: 'Muhurtham day', weekend: 'Weekend', weekday: 'Weekday' };

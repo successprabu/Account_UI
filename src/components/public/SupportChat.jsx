@@ -11,6 +11,7 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { supportChat, supportStatus } from '../../api/supportAi';
 import { SITE, WHATSAPP_URL, faqAnswer } from './supportFaq';
 import { useTx } from '../../language/site';
+import { OWN_SITES } from '../../config/site';
 
 const STORE = 'supportChat';
 /** Messages sent back to the server as history with each question. */
@@ -59,8 +60,9 @@ export const Linkified = ({ text }) => (
       .split(URL_RE)
       .map((part, i) => {
         if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
-        if (part.startsWith(SITE)) {
-          const to = part.slice(SITE.length) || '/';
+        const own = [SITE, ...OWN_SITES].find((s) => part.startsWith(s));
+        if (own) {
+          const to = part.slice(own.length) || '/';
           return <Link key={i} component={RouterLink} to={to} sx={{ wordBreak: 'break-all', fontWeight: 600 }}>{to}</Link>;
         }
         return <Link key={i} href={part} target="_blank" rel="noopener noreferrer" sx={{ wordBreak: 'break-all', fontWeight: 600 }}>{part.replace(/^https?:\/\//, '')}</Link>;

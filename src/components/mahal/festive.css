@@ -1,0 +1,217 @@
+/*
+ * Festive decorations for the public hall-booking page (/mahals).
+ * Only transform and opacity are animated (the browser does them on the GPU, no layout work),
+ * everything pauses when the hero is off screen (.mf-paused) and nothing moves for people who ask
+ * their phone for reduced motion.
+ */
+
+/* ---------- marigold toran (garland) across the top of the hero ---------- */
+.mf-toran {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 64px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 1;
+}
+.mf-toran::before {
+  /* the string */
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 6px;
+  height: 3px;
+  background: linear-gradient(90deg, #16a34a, #65a30d, #16a34a);
+  opacity: 0.85;
+}
+.mf-strand {
+  position: relative;
+  width: 14px;
+  transform-origin: 50% 0;
+  animation: mf-sway 4.5s ease-in-out infinite alternate;
+}
+.mf-strand i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fde047 0 20%, #f59e0b 45%, #ea580c 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.mf-strand i:nth-child(even) {
+  background: radial-gradient(circle at 35% 35%, #fef08a 0 20%, #facc15 45%, #d97706 100%);
+}
+.mf-strand b {
+  /* mango leaf at the end */
+  display: block;
+  width: 10px;
+  height: 16px;
+  margin: -2px auto 0;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  transform: rotate(45deg);
+}
+@keyframes mf-sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+/* ---------- petals drifting down ---------- */
+.mf-petal {
+  position: absolute;
+  top: -24px;
+  width: 12px;
+  height: 16px;
+  border-radius: 80% 0 80% 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: mf-fall linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes mf-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  85% { opacity: 0.8; }
+  100% { transform: translate3d(60px, 560px, 0) rotate(320deg); opacity: 0; }
+}
+
+/* ---------- twinkling sparkles ---------- */
+.mf-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fde68a;
+  box-shadow: 0 0 10px 3px rgba(253, 230, 138, 0.7);
+  pointer-events: none;
+  animation: mf-twinkle ease-in-out infinite;
+}
+@keyframes mf-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ---------- slowly turning kolam behind the hall picture ---------- */
+.mf-kolam {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  opacity: 0.35;
+  animation: mf-spin 60s linear infinite;
+}
+@keyframes mf-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- golden shimmer on a few words ---------- */
+.mf-gold {
+  background: linear-gradient(100deg, #fde68a 20%, #fff7d6 40%, #f59e0b 60%, #fde68a 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: mf-shimmer 5s linear infinite;
+}
+@keyframes mf-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+
+/* ---------- search card with a gold edge ---------- */
+.mf-glass {
+  position: relative;
+  border-radius: 20px !important;
+}
+.mf-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #f59e0b, #e11d48, #7c3aed, #f59e0b);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ---------- hall cards: a light sweep across on hover ---------- */
+.mahal-card {
+  position: relative;
+}
+.mahal-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+}
+.mahal-card:hover::after {
+  transition: transform 0.9s ease;
+  transform: translateX(260%) skewX(-18deg);
+}
+.mf-free-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  margin-right: 6px;
+  animation: mf-pulse 1.8s ease-out infinite;
+}
+@keyframes mf-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  100% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
+}
+
+/* ---------- occasion tiles ---------- */
+.mf-occasion {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.mf-occasion:hover {
+  transform: translateY(-4px);
+}
+.mf-occasion .mf-emoji {
+  display: inline-block;
+  font-size: 34px;
+  line-height: 1;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mf-occasion:hover .mf-emoji,
+.mf-occasion:focus-visible .mf-emoji {
+  transform: scale(1.25) rotate(-8deg);
+}
+
+/* Sections far down the page are laid out only when they come near the screen. */
+.mf-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Off screen: stop the hero's animations. */
+.mf-paused .mf-strand,
+.mf-paused .mf-petal,
+.mf-paused .mf-spark,
+.mf-paused .mf-kolam,
+.mf-paused .mf-gold {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-strand,
+  .mf-spark,
+  .mf-kolam,
+  .mf-gold,
+  .mf-free-dot { animation: none; }
+  .mf-petal { display: none; }
+  .mahal-card::after { display: none; }
+  .mf-occasion:hover,
+  .mf-occasion:hover .mf-emoji { transform: none; }
+}

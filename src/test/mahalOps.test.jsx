@@ -31,7 +31,7 @@ describe('hall messages', () => {
   it('builds English and Tamil reminders with the amount and reference', () => {
     expect(hallMessage('balance', row, 'en')).toMatch(/Ravi.*Lakshmi Mahal.*₹25,000.*MB7K3Q9P/);
     expect(hallMessage('balance', row, 'ta')).toMatch(/வணக்கம் Ravi/);
-    expect(hallMessage('moitech', row, 'en')).toMatch(/mysuccess\.azurewebsites\.net\/purchase/);
+    expect(hallMessage('moitech', row, 'en')).toMatch(/mysuccessai\.in\/purchase/);
   });
   it('adds India code to 10 digit numbers for WhatsApp', () => {
     expect(waDigits('98765 43210')).toBe('919876543210');

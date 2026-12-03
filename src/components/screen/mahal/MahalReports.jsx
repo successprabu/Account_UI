@@ -18,6 +18,7 @@ import { rupees } from '../../mahal/shared';
 import { waLink } from '../../mahal/hallMessages';
 import { notify } from '../../ui';
 import { useTx } from '../../../language/site';
+import { SITE_HOST } from '../../../config/site';
 
 const short = (ym) => new Date(`${ym}-01T00:00:00`).toLocaleDateString('en-IN', { month: 'short' });
 const day = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -119,7 +120,7 @@ const MahalReports = () => {
       <h2>${esc(tx('Balances due'))}</h2>
       <table><tr><th>${esc(tx('Date'))}</th><th>${esc(tx('Customer'))}</th><th>${esc(tx('Hall'))}</th><th>${esc(tx('Balance'))}</th></tr>
       ${data.dues.map((d) => row([day(d.fromDate), `${d.customerName} (${d.phone})`, d.mahalName || '', rupees(d.balance)])).join('')}</table>
-      <p class="muted" style="margin-top:24px">My Success · mysuccess.azurewebsites.net</p>
+      <p class="muted" style="margin-top:24px">My Success · ${SITE_HOST}</p>
       <script>window.onload = () => setTimeout(() => window.print(), 300);</script></body></html>`;
     const w = window.open('', '_blank');
     if (!w) {

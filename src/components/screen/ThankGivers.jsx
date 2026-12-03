@@ -11,8 +11,9 @@ import { listThanks, markThanked } from '../../api/family';
 import { rupees } from '../moitech/shared';
 import { EmptyState, notify } from '../ui';
 import { useTx } from '../../language/site';
+import { SITE_URL } from '../../config/site';
 
-const SITE = 'https://mysuccess.azurewebsites.net';
+const SITE = SITE_URL;
 const TEMPLATES = {
   ta: 'வணக்கம் {name}, {function} விழாவில் நீங்கள் வழங்கிய ₹{amount} மொய்க்கு மனமார்ந்த நன்றி. உங்கள் வருகையும் வாழ்த்தும் எங்களுக்கு பெரும் மகிழ்ச்சி.\n- {family}',
   en: 'Dear {name}, thank you for your moi of ₹{amount} at {function}. Your presence and blessings meant a lot to us.\n- {family}',

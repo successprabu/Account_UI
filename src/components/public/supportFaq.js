@@ -1,9 +1,10 @@
+import { SITE_URL } from '../../config/site';
 /**
  * Built-in answers for the "Ask us" chat box. Used when AI is switched off on the server, or when the AI call fails,
  * so visitors still get a useful reply with the right link. Keep prices and links in step with the pricing pages.
  */
 
-export const SITE = 'https://mysuccess.azurewebsites.net';
+export const SITE = SITE_URL;
 export const SCHOOL_SITE = 'https://myschool-d5f9fueuajgvdkaj.westus3-01.azurewebsites.net';
 export const PHONE = '+91 80503 86769';
 export const WHATSAPP_URL = 'https://wa.me/918050386769?text=' + encodeURIComponent('Hi MySuccess, I have a question about your apps.');
