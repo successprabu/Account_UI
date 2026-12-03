@@ -30,7 +30,6 @@ import {
   Link,
 } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
-import { withSkyBackground } from '../../mahal/skyBackground';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
@@ -637,4 +636,4 @@ const MahalDetails = () => {
   );
 };
 
-export default withSkyBackground(MahalDetails);
+export default MahalDetails;

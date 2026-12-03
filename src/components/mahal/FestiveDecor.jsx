@@ -101,7 +101,22 @@ export const OCCASIONS = [
 export const OccasionTiles = ({ value, onPick }) => {
   const tx = useTx();
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(4, 1fr)', md: 'repeat(8, 1fr)' }, gap: { xs: 1, md: 1.5 } }} role="group" aria-label={tx('Occasion')}>
+    <Box
+      sx={{
+        // Phones: one row that scrolls sideways (saves two rows of height). Wide screens: all eight in a row.
+        display: { xs: 'flex', md: 'grid' },
+        gridTemplateColumns: { md: 'repeat(8, 1fr)' },
+        gap: { xs: 1, md: 1.25 },
+        overflowX: { xs: 'auto', md: 'visible' },
+        mx: { xs: -2, md: 0 },
+        px: { xs: 2, md: 0 },
+        pb: { xs: 0.5, md: 0 },
+        scrollbarWidth: 'none',
+        '&::-webkit-scrollbar': { display: 'none' },
+      }}
+      role="group"
+      aria-label={tx('Occasion')}
+    >
       {OCCASIONS.map((o) => {
         const on = value === o.key;
         return (
@@ -112,9 +127,11 @@ export const OccasionTiles = ({ value, onPick }) => {
             aria-pressed={on}
             sx={{
               flexDirection: 'column',
-              gap: 0.75,
-              py: { xs: 1.25, md: 1.75 },
-              px: 0.5,
+              gap: 0.5,
+              flexShrink: 0,
+              minWidth: { xs: 78, md: 0 },
+              py: { xs: 1, md: 1.25 },
+              px: 0.75,
               borderRadius: 3,
               border: 2,
               borderColor: on ? o.color : 'divider',

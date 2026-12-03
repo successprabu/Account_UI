@@ -20,7 +20,6 @@ import {
   Zoom,
 } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
-import { withSkyBackground } from '../../mahal/skyBackground';
 import SearchIcon from '@mui/icons-material/Search';
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
@@ -40,7 +39,11 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import '../../public/home/home.css';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-import { Kolam, OccasionTiles, Petals, Sparkles, StatsStrip, Toran, usePauseOffscreen, useScrolledPast } from '../../mahal/FestiveDecor';
+import { OccasionTiles, useScrolledPast } from '../../mahal/FestiveDecor';
+
+// Sky-blue hero colours (dark text on light sky keeps every line readable: 5.7:1 or better).
+const SKY = { top: '#e0f2fe', bottom: '#bae6fd', ink: '#0c4a6e', text: '#075985', accent: '#0369a1' };
+const EASE_OUT = [0.23, 1, 0.32, 1];
 
 const MotionCard = motion(Card);
 
@@ -57,9 +60,9 @@ const MahalCard = ({ mahal, index, date }) => {
       animate="show"
       exit={{ opacity: 0, scale: 0.97 }}
       layout
-      whileHover={{ y: -6 }}
+      whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-      sx={{ height: '100%', overflow: 'hidden', borderRadius: 4, '& img': { transition: 'transform .6s ease' }, '&:hover img': { transform: 'scale(1.08)' }, '&:hover': { boxShadow: theme.shadows[8] } }}
+      sx={{ height: '100%', overflow: 'hidden', borderRadius: 4, '& img': { transition: 'transform 400ms cubic-bezier(0.23, 1, 0.32, 1)' }, '@media (hover: hover) and (pointer: fine)': { '&:hover img': { transform: 'scale(1.05)' }, '&:hover': { boxShadow: theme.shadows[8] } } }}
     >
       <CardActionArea component={RouterLink} to={to} sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
         <MahalImage mahal={mahal} height={180}>
@@ -110,7 +113,6 @@ const MahalCard = ({ mahal, index, date }) => {
 /** Public: search halls that take online bookings, filter by event, date, guests and place. */
 const FindMahal = () => {
   const tx = useTx();
-  const theme = useTheme();
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState(params.get('q') || '');
   const [eventType, setEventType] = useState(params.get('event') || '');
@@ -121,7 +123,6 @@ const FindMahal = () => {
   const [error, setError] = useState('');
   const [mahals, setMahals] = useState([]);
   const [places, setPlaces] = useState([]);
-  const heroRef = usePauseOffscreen();
   const scrolled = useScrolledPast(700);
 
   const run = useCallback(async (f) => {
@@ -182,35 +183,40 @@ const FindMahal = () => {
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', display: 'flex', flexDirection: 'column' }}>
       <AppHeader />
 
-      {/* Hero: festive night colours, rotating occasions and an animated hall */}
-      <Box id="find-hall-top" ref={heroRef} sx={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #3b0764 0%, #7f1d1d 55%, #b45309 100%)', color: '#fff', pt: { xs: 8, md: 10 }, pb: { xs: 12, md: 14 } }}>
-        <Toran />
-        <Petals />
-        <Sparkles />
-        <Box aria-hidden className="ms-home-blob" sx={{ width: 380, height: 380, top: -140, left: -100, background: '#e11d48', opacity: 0.35 }} />
-        <Box aria-hidden className="ms-home-blob" sx={{ width: 320, height: 320, bottom: -160, right: '30%', background: '#f59e0b', opacity: 0.3, animationDelay: '-6s' }} />
+      {/* Hero: light sky blue, short, so the search sits near the top of the screen */}
+      <Box
+        id="find-hall-top"
+        sx={{
+          position: 'relative',
+          overflow: 'hidden',
+          color: SKY.ink,
+          background: `radial-gradient(ellipse 60% 70% at 12% 0%, rgba(255,255,255,.75), transparent 70%), radial-gradient(ellipse 40% 50% at 92% 18%, rgba(255,255,255,.55), transparent 70%), linear-gradient(180deg, ${SKY.top} 0%, ${SKY.bottom} 100%)`,
+          pt: { xs: 3.5, md: 5 },
+          pb: { xs: 9, md: 10 },
+        }}
+      >
         <Container maxWidth="lg" sx={{ position: 'relative' }}>
-          <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center">
+          <Grid container spacing={{ xs: 0, md: 5 }} alignItems="center">
             <Grid item xs={12} md={7}>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-                <Chip label={<span className="mf-gold">✨ {tx("Online mahal booking")}</span>} sx={{ bgcolor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(253,230,138,0.45)', fontWeight: 800, letterSpacing: 1, backdropFilter: 'blur(4px)' }} />
-                <Typography variant="h2" component="h1" sx={{ mt: 2, color: '#fff', fontWeight: 800, fontSize: { xs: 32, md: 48 }, maxWidth: 640, lineHeight: 1.1 }}>
+              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE_OUT }}>
+                <Chip label={`✨ ${tx("Online mahal booking")}`} size="small" sx={{ bgcolor: 'rgba(255,255,255,0.8)', color: SKY.accent, fontWeight: 800, border: '1px solid rgba(3,105,161,0.15)' }} />
+                <Typography variant="h2" component="h1" sx={{ mt: 1.5, color: SKY.ink, fontWeight: 800, fontSize: { xs: 28, sm: 34, md: 44 }, maxWidth: 640, lineHeight: 1.12, letterSpacing: '-0.02em', textWrap: 'balance' }}>
                   {tx("Find the perfect hall for your celebration")}
                 </Typography>
-                <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 2, fontSize: { xs: 18, md: 22 }, fontWeight: 700 }}>
-                  <Typography component="span" sx={{ fontSize: 'inherit', fontWeight: 500, opacity: 0.85, color: '#fff' }}>
+                <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1.25, fontSize: { xs: 17, md: 20 }, fontWeight: 700 }}>
+                  <Typography component="span" sx={{ fontSize: 'inherit', fontWeight: 500, color: SKY.text }}>
                     {tx("Perfect for")}
                   </Typography>
-                  <RotatingWord words={EVENT_TYPES.filter((e) => e.key !== 'Other').map((e) => tx(e.key))} sx={{ color: '#fde68a' }} />
+                  <RotatingWord words={EVENT_TYPES.filter((e) => e.key !== 'Other').map((e) => tx(e.key))} sx={{ color: SKY.accent }} />
                 </Stack>
-                <Typography sx={{ mt: 1.5, opacity: 0.9, fontSize: { xs: 16, md: 18 }, maxWidth: 580 }}>
+                <Typography sx={{ mt: 1, color: SKY.text, fontSize: { xs: 15, md: 17 }, maxWidth: 580, display: { xs: 'none', sm: 'block' } }}>
                   {tx("Marriages, receptions, birthdays and more. Check free dates, compare halls and send a booking request in minutes.")}
                 </Typography>
-                <Stack direction="row" spacing={2} flexWrap="wrap" useFlexGap sx={{ mt: 2.5 }}>
-                  {['See free dates', 'Compare price and capacity', 'Request in minutes'].map((x, i) => (
-                    <Stack key={x} component={motion.div} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.12 }} direction="row" spacing={0.75} alignItems="center">
-                      <CheckCircleIcon sx={{ fontSize: 18, color: '#fde68a' }} />
-                      <Typography variant="body2" sx={{ color: '#fff', fontWeight: 600 }}>
+                <Stack direction="row" columnGap={2} rowGap={0.75} flexWrap="wrap" useFlexGap sx={{ mt: 1.75 }}>
+                  {['See free dates', 'Compare price and capacity', 'Request in minutes'].map((x) => (
+                    <Stack key={x} direction="row" spacing={0.75} alignItems="center">
+                      <CheckCircleIcon sx={{ fontSize: 18, color: SKY.accent }} />
+                      <Typography variant="body2" sx={{ color: SKY.ink, fontWeight: 600 }}>
                         {tx(x)}
                       </Typography>
                     </Stack>
@@ -218,13 +224,11 @@ const FindMahal = () => {
                 </Stack>
               </motion.div>
             </Grid>
-            <Grid item xs={12} md={5}>
-              <motion.div initial={{ opacity: 0, scale: 0.9, rotate: 2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
-                <Box sx={{ position: 'relative' }}>
-                  <Kolam />
-                  <Box sx={{ position: 'relative' }}>
-                    <HallScene />
-                  </Box>
+            {/* The hall picture only on wide screens; on phones it would push the search below the fold. */}
+            <Grid item md={5} sx={{ display: { xs: 'none', md: 'block' } }}>
+              <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, delay: 0.05, ease: EASE_OUT }}>
+                <Box sx={{ maxWidth: 360, ml: 'auto' }}>
+                  <HallScene />
                 </Box>
               </motion.div>
             </Grid>
@@ -233,8 +237,8 @@ const FindMahal = () => {
       </Box>
 
       {/* Search panel floating over the hero */}
-      <Container maxWidth="lg" sx={{ mt: { xs: -9, md: -10 }, position: 'relative', zIndex: 1 }}>
-        <Card component={motion.div} className="mf-glass" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} sx={{ p: { xs: 2, md: 3 }, boxShadow: theme.shadows[10] }}>
+      <Container maxWidth="lg" sx={{ mt: { xs: -7, md: -7 }, position: 'relative', zIndex: 1 }}>
+        <Card component={motion.div} className="mf-glass" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05, ease: EASE_OUT }} sx={{ p: { xs: 2, md: 2.5 }, boxShadow: '0 20px 48px -16px rgba(12,74,110,.35)' }}>
           <Grid container spacing={2}>
             <Grid item xs={12} md={5}>
               <TextField
@@ -252,28 +256,18 @@ const FindMahal = () => {
               <TextField fullWidth type="number" label={tx("Guests")} value={guests} onChange={(e) => setGuests(e.target.value.replace(/\D/g, '').slice(0, 6))} inputProps={{ min: 1, inputMode: 'numeric' }} />
             </Grid>
             <Grid item xs={12} md={2}>
-              <Button fullWidth variant="contained" size="large" sx={{ height: '100%', minHeight: 56 }} onClick={() => run(filters)} startIcon={<SearchIcon />}>
+              <Button fullWidth variant="contained" size="large" sx={{ height: '100%', minHeight: 56, transition: 'transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease', '&:active': { transform: 'scale(0.97)' } }} onClick={() => run(filters)} startIcon={<SearchIcon />}>
                 {tx("Search")}
               </Button>
             </Grid>
           </Grid>
-          <Typography variant="subtitle2" sx={{ mt: 2.5, mb: 1, fontWeight: 800 }}>🎉 {tx('What are you celebrating?')}</Typography>
+          <Typography variant="subtitle2" sx={{ mt: 2, mb: 1, fontWeight: 800 }}>🎉 {tx('What are you celebrating?')}</Typography>
           <OccasionTiles value={eventType} onPick={setEventType} />
         </Card>
       </Container>
 
-      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 5 }, flex: 1 }} id="find-hall-results">
-        {!loading && mahals.length > 0 && (
-          <Box component={motion.div} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} sx={{ mb: 3.5 }}>
-            <StatsStrip
-              halls={mahals.length}
-              places={new Set(mahals.map((m) => m.districtName).filter(Boolean)).size}
-              free={available}
-              biggest={Math.max(0, ...mahals.map((m) => m.capacity || 0))}
-            />
-          </Box>
-        )}
-        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={1.5} sx={{ mb: 2.5 }}>
+      <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4 }, pb: { xs: 4, md: 5 }, flex: 1 }} id="find-hall-results">
+        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={1.5} sx={{ mb: 2 }}>
           <Box>
             <Typography variant="h5" component="h2" fontWeight={700}>
               {loading ? tx('Searching…') : tx(mahals.length === 1 ? '{{n}} hall' : '{{n}} halls', { n: mahals.length })}
@@ -291,7 +285,7 @@ const FindMahal = () => {
         </Stack>
 
         {places.length > 1 && (
-          <Stack direction="row" spacing={1} sx={{ mb: 3, overflowX: 'auto', pb: 0.5 }} role="group" aria-label="District">
+          <Stack direction="row" spacing={1} sx={{ mb: 2.5, overflowX: 'auto', pb: 0.5 }} role="group" aria-label="District">
             <Chip label={tx("All places")} onClick={() => setDistrict('')} color={!district ? 'primary' : 'default'} variant={!district ? 'filled' : 'outlined'} />
             {places.map(([id, name]) => (
               <Chip key={id} icon={<PlaceOutlinedIcon />} label={name} onClick={() => setDistrict(district === id ? '' : id)} color={district === id ? 'primary' : 'default'} variant={district === id ? 'filled' : 'outlined'} sx={{ flexShrink: 0 }} />
@@ -343,40 +337,39 @@ const FindMahal = () => {
       </Container>
 
       {/* How booking works */}
-      <Box component="section" className="mf-lazy" sx={{ py: { xs: 6, md: 9 }, bgcolor: 'background.paper', borderTop: 1, borderColor: 'divider' }}>
+      <Box component="section" className="mf-lazy" sx={{ py: { xs: 4, md: 6 }, bgcolor: 'background.paper', borderTop: 1, borderColor: 'divider' }}>
         <Container maxWidth="lg">
-          <Box component={motion.div} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6 }} sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
+          <Box component={motion.div} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.4, ease: EASE_OUT }} sx={{ textAlign: 'center', mb: { xs: 3, md: 4 } }}>
             <Typography variant="overline" color="primary.main">{tx("How booking works")}</Typography>
-            <Typography variant="h3" component="h2" sx={{ fontWeight: 800 }}>{tx("Your hall booked in four easy steps")}</Typography>
+            <Typography variant="h3" component="h2" sx={{ fontWeight: 800, fontSize: { xs: 22, md: 28 } }}>{tx("Your hall booked in four easy steps")}</Typography>
           </Box>
           <BookingSteps />
         </Container>
       </Box>
 
       {/* For hall owners */}
-      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 5 } }}>
         <Box
           component={motion.div}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          sx={{ position: 'relative', overflow: 'hidden', borderRadius: 5, px: { xs: 3, md: 6 }, py: { xs: 4, md: 5 }, color: '#fff', background: 'linear-gradient(135deg, #b45309 0%, #e11d48 100%)' }}
+          transition={{ duration: 0.4, ease: EASE_OUT }}
+          sx={{ position: 'relative', overflow: 'hidden', borderRadius: 4, px: { xs: 2.5, md: 5 }, py: { xs: 3, md: 3.5 }, color: '#fff', background: 'linear-gradient(135deg, #075985 0%, #0369a1 100%)' }}
         >
-          <Box aria-hidden component={motion.div} animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: 'linear' }} sx={{ position: 'absolute', right: -60, top: -60, width: 220, height: 220, borderRadius: '50%', border: '18px dashed rgba(255,255,255,0.15)' }} />
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} alignItems={{ md: 'center' }} justifyContent="space-between" sx={{ position: 'relative' }}>
             <Stack direction="row" spacing={2} alignItems="center">
-              <Box component={motion.div} animate={{ y: [0, -6, 0] }} transition={{ duration: 2.5, repeat: Infinity }} sx={{ width: 64, height: 64, borderRadius: 3, display: 'grid', placeItems: 'center', bgcolor: 'rgba(255,255,255,0.18)', flexShrink: 0 }}>
-                <StorefrontOutlinedIcon sx={{ fontSize: 34 }} />
+              <Box sx={{ width: 56, height: 56, borderRadius: 3, display: 'grid', placeItems: 'center', bgcolor: 'rgba(255,255,255,0.18)', flexShrink: 0 }}>
+                <StorefrontOutlinedIcon sx={{ fontSize: 30 }} />
               </Box>
               <Box>
-                <Typography variant="h4" component="h2" sx={{ color: '#fff', fontWeight: 800 }}>{tx("Own a mahal?")}</Typography>
+                <Typography variant="h4" component="h2" sx={{ color: '#fff', fontWeight: 800, fontSize: { xs: 20, md: 24 } }}>{tx("Own a mahal?")}</Typography>
                 <Typography sx={{ mt: 0.5, opacity: 0.92, maxWidth: 560 }}>
                   {tx("List your hall here and take bookings online, with a calendar that stops double bookings. The first month is free.")}
                 </Typography>
               </Box>
             </Stack>
-            <Button component={RouterLink} to="/mahal-reg" size="large" variant="contained" endIcon={<ArrowForwardIcon />} sx={{ bgcolor: '#fff', color: '#b45309', fontWeight: 700, flexShrink: 0, '&:hover': { bgcolor: '#fff7ed' } }}>
+            <Button component={RouterLink} to="/mahal-reg" size="large" variant="contained" endIcon={<ArrowForwardIcon />} sx={{ bgcolor: '#fff', color: '#075985', fontWeight: 700, flexShrink: 0, transition: 'transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease', '&:active': { transform: 'scale(0.97)' }, '&:hover': { bgcolor: '#f0f9ff' } }}>
               {tx("Register your mahal")}
             </Button>
           </Stack>
@@ -390,7 +383,7 @@ const FindMahal = () => {
           size="medium"
           aria-label={tx('Back to search')}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          sx={{ position: 'fixed', left: 16, bottom: 24, bgcolor: '#7f1d1d', color: '#fde68a', '&:hover': { bgcolor: '#991b1b' } }}
+          sx={{ position: 'fixed', left: 16, bottom: 24, bgcolor: '#0369a1', color: '#fff', '&:hover': { bgcolor: '#075985' } }}
         >
           <KeyboardArrowUpIcon />
         </Fab>
@@ -399,4 +392,4 @@ const FindMahal = () => {
   );
 };
 
-export default withSkyBackground(FindMahal);
+export default FindMahal;
