@@ -35,17 +35,17 @@ jobs:
         # A missing APK never blocks a website deploy; the download page then links to GitHub instead.
         continue-on-error: true
         run: |
-          mkdir -p build/downloads
-          curl -fsSL --retry 3 -o build/downloads/MySuccess.apk \
+          mkdir -p dist/downloads
+          curl -fsSL --retry 3 -o dist/downloads/MySuccess.apk \
             https://github.com/successprabu/AIMobileApp/releases/latest/download/MySuccess.apk
-          ls -lh build/downloads
+          ls -lh dist/downloads
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: node-app
           # Only the compiled React app; the App Service serves /home/site/wwwroot with pm2
-          path: build
+          path: dist
 
   deploy:
     runs-on: ubuntu-latest

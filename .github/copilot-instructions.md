@@ -1,13 +1,13 @@
 ## Quick project overview
 
-- This is a Create React App (CRA) single-page app for account/transaction management. Primary source is under `src/` and static output is `build/`.
+- This is a Create React App (CRA) single-page app for account/transaction management. Primary source is under `src/` and static output is `dist/`.
 - Key runtime pieces: React Router v6 (`src/Router.js`) with lazy-loaded routes, a global `LanguageProvider` (`src/language/LanguageContext`), and a `Rootlayout` wrapper for authenticated app UI.
 
 ## How to run / build / test
 
 - Install: `npm install`
 - Dev server: `npm start` (CRA default)
-- Production build: `npm run build` (outputs `build/`)
+- Production build: `npm run build` (outputs `dist/`)
 - Tests: `npm test` (uses react-scripts / React Testing Library)
 
 ## Important files & integration points
