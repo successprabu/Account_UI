@@ -1,0 +1,28 @@
+# Hostinger (mysuccessai.in) serves the built files as a static site. This file sends
+# app routes such as /login or /pricing to index.html so React Router can show the page,
+# instead of the host's "This Page Does Not Exist" 404.
+# Azure runs server.js instead, which does the same and ignores this file.
+
+Options -MultiViews
+RewriteEngine On
+
+# server.js and seo-pages.json are only for the Azure Node server; don't serve them here.
+RewriteRule ^(server\.js|seo-pages\.json)$ - [F,L]
+
+# Serve real files and folders as they are.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Everything else is a React route.
+RewriteRule ^ index.html [L]
+
+<IfModule mod_headers.c>
+  # index.html must always be fresh so a new deploy shows up at once; hashed assets can be cached for a year.
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

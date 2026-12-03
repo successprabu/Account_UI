@@ -44,7 +44,7 @@ const TYPES = {
   ".mp4": "video/mp4",
 };
 const COMPRESSIBLE = new Set([".html", ".js", ".mjs", ".css", ".json", ".map", ".txt", ".xml", ".svg", ".ttf", ".eot", ".ico"]);
-const HIDDEN = new Set(["server.js"]);
+const HIDDEN = new Set(["server.js", ".htaccess"]);
 
 const cache = new Map(); // key: file|encoding|mtime -> Buffer
 
