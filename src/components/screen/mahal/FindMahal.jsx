@@ -20,6 +20,7 @@ import {
   Zoom,
 } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
+import { withSkyBackground } from '../../mahal/skyBackground';
 import SearchIcon from '@mui/icons-material/Search';
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
@@ -398,4 +399,4 @@ const FindMahal = () => {
   );
 };
 
-export default FindMahal;
+export default withSkyBackground(FindMahal);
