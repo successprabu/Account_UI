@@ -18,6 +18,7 @@ export const CONTACT = {
 export const PRODUCTS = [
   {
     id: 'mahal',
+    who: 'For marriage hall and party hall owners',
     icon: 'mahal',
     color: '#d4a64a',
     title: 'Mahal Management',
@@ -29,6 +30,8 @@ export const PRODUCTS = [
       'Booking calendar with real-time availability and no double bookings',
       'Approve requests, take direct bookings for marriages, birthdays and more',
       'Advance, balance and payment records',
+      'Hall expense tracking',
+      'Booking and payment reports',
     ],
     cta: { label: 'Register your mahal', href: '/mahal-reg' },
     demo: { label: 'Register your mahal, 1 month free', href: '/mahal-reg' },
@@ -37,6 +40,7 @@ export const PRODUCTS = [
   },
   {
     id: 'school',
+    who: 'For school admins, staff and parents',
     icon: 'school',
     color: '#1f8a64',
     title: 'School Website with ERP',
@@ -48,6 +52,7 @@ export const PRODUCTS = [
       'Attendance and exam results',
       'Fee collection and receipts',
       'Portal for teachers, students and parents',
+      'School website with news and updates',
     ],
     cta: { label: 'Open School ERP', href: SCHOOL_ERP_URL, external: true },
     demo: { label: 'Open the School ERP demo', href: SCHOOL_ERP_URL, external: true },
@@ -56,6 +61,7 @@ export const PRODUCTS = [
   },
   {
     id: 'moitech',
+    who: 'For families recording moi (gifts) at their function',
     icon: 'moi',
     color: '#6b1328',
     title: 'DigiMoi',
@@ -65,6 +71,7 @@ export const PRODUCTS = [
     features: [
       'Record moi entries by name, village and amount',
       'Type names in Tamil from an English keyboard',
+      'Track function expenses and other receipts',
       'Income, expense and village-wise reports as PDF or Excel',
       'Handover summary for the family at the end',
     ],
@@ -75,6 +82,7 @@ export const PRODUCTS = [
   },
   {
     id: 'construction',
+    who: 'For builders, contractors and their site staff',
     icon: 'construction',
     color: '#b5651d',
     title: 'Construction App',
@@ -84,8 +92,12 @@ export const PRODUCTS = [
       'An Android app for builders and contractors: attendance, daily reports with photos, materials, tasks and wages for every site, even where there is no signal.',
     features: [
       'Attendance in seconds: Present, Half day or Absent, overtime, or "Same as yesterday" in one tap',
+      'Projects with their own site team: logins for supervisors and engineers',
       'Daily report with weather, voice typing and site photos; send for approval or share as PDF on WhatsApp',
       'Materials received, used, wasted and returned, with stock on site',
+      'Tasks with due dates, and site issues that flag what is holding up the work',
+      'Wages worked out from attendance; record wages and advances paid by cash, UPI or bank',
+      'Week or month report and site timeline to share with your client',
       'Works offline at the site and sends everything when the signal is back',
     ],
     cta: { label: 'Get the Android app', href: '/download-app?app=construction' },
@@ -95,16 +107,25 @@ export const PRODUCTS = [
   },
   {
     id: 'custom',
+    who: 'For any business that needs its own software',
     icon: 'custom',
     color: '#2b3a7a',
     title: 'Custom Software',
     tagline: 'Software built around your business',
     summary:
       'Tell us how your business works. We design and build software made for your process and deliver it within a month.',
+    features: [
+      'Free consultation to understand your business',
+      'Web and mobile apps designed around how you work',
+      'Billing, stock, bookings, customers, staff and reports',
+      'In English and Indian languages, on any device',
+      'Ready within a month, with training and ongoing support',
+    ],
     cta: { label: 'Tell us your requirement', href: '/contactus?topic=Custom%20Software' },
   },
   {
     id: 'healthcare',
+    who: 'For clinics and small hospitals',
     icon: 'health',
     color: '#9b2c2c',
     title: 'Healthcare Software',
@@ -112,6 +133,13 @@ export const PRODUCTS = [
     tagline: 'Clinic and hospital management, coming soon',
     summary:
       'Appointments, patient records, billing and pharmacy stock for clinics and small hospitals, with reminders for patients and reports for doctors.',
+    features: [
+      'Appointment booking and queue display',
+      'Patient records, prescriptions and visit history',
+      'Billing, receipts and insurance details',
+      'Pharmacy and consumables stock',
+      'SMS and WhatsApp reminders for patients',
+    ],
     cta: { label: 'Register interest', href: '/contactus?topic=Healthcare%20Software' },
   },
 ];

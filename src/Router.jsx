@@ -477,7 +477,7 @@ const Router = () => {
               </ProtectedRoute>
             }
           />
-          <Route path="services" element={<ServicePage />} />
+          <Route path="services" element={<PublicPage fallback={<ServicePage />} />} />
           <Route path="pricing" element={<Pricing/>} />
           <Route path="settings" element={<ThemeSettings/>} />
           <Route path="antony-resume" element={<Resume />} />
