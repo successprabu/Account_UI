@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <img src="/logo-full.webp" alt="MySuccess Technologies" width="210" height="98" loading="lazy" />
+            <img src="/logo-full.webp" alt="MySuccess Technologies" width="210" height="98" />
             <p>{t('We help businesses modernize, go digital and grow with AI, in English and five Indian languages.')}</p>
           </div>
           <div className="footer-col">

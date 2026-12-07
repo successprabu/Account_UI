@@ -222,7 +222,7 @@ export default function HomePage() {
       </section>
 
       {/* Included with every product */}
-      <section className="section section-cream" style={{ paddingTop: 0 }}>
+      <section className="section section-cream">
         <div className="container">
           <SectionHead eyebrow={t('Included with every product')} title={t('Built for the way you work')} />
           <div className="grid grid-3">

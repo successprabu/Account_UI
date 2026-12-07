@@ -20,7 +20,8 @@ const URL_RE = /(https?:\/\/[^\s)]+[^\s).,;:!?'"])/g;
 
 const api = async (path, init) => {
   try {
-    const res = await fetch(API + path, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) } });
+    // Content-Type only when sending JSON, so the status check is a simple request (no CORS preflight).
+    const res = await fetch(API + path, init?.body ? { ...init, headers: { 'Content-Type': 'application/json' } } : init);
     const body = await res.json().catch(() => ({}));
     return { ok: res.ok && body.result !== false, data: body.data };
   } catch {
