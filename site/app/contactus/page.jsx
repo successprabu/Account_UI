@@ -120,8 +120,8 @@ export default function ContactPage() {
         title={t('How can we help?')}
         intro={t('Questions about a product, pricing or your account. Call, WhatsApp or send us a message below.')}
       />
-      <section className="section section-ivory contact-section">
-        <div className="container contact-grid">
+      <section className="section section-ivory section-lifted contact-section">
+        <div className="container contact-grid lift">
           <div className="contact-cards">
             {cards.map((c) => (
               <div key={c.label} className="royal-card contact-tile">

@@ -231,8 +231,8 @@ export default function PricingPage() {
     <>
       <PageHero eyebrow={t('Simple Pricing')} title={t('Plans that grow with you')} intro={t('Start free. Pay by UPI, card or net banking when you are ready.')} />
 
-      <section className="section section-ivory pricing-section">
-        <div className="container">
+      <section className="section section-ivory section-lifted pricing-section">
+        <div className="container lift">
           <div className="product-tabs" role="tablist" aria-label={t('Products')}>
             {TABS.map((x) =>
               x.href ? (

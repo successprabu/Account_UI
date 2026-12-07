@@ -10,6 +10,13 @@ import { Rosette } from '../components/Ornaments';
 import { SectionHead } from '../components/Sections';
 import { useT } from '../components/i18n';
 
+const ASSURE = [
+  { icon: 'handshake', title: 'Free consultation', text: 'Reach us by phone, email or WhatsApp' },
+  { icon: 'sparkles', title: 'Free trial', text: 'Try any product free. No card needed.' },
+  { icon: 'wallet', title: 'Plans from ₹99/month', text: 'Pay by UPI, card or net banking' },
+  { icon: 'language', title: 'Your language', text: 'English, Tamil, Hindi, Telugu, Kannada and Malayalam.' },
+];
+
 const AUDIENCE = ['Marriage halls', 'Families & functions', 'Schools', 'Every business'];
 
 const AIM = [
@@ -108,19 +115,28 @@ export default function HomePage() {
                   {t('Get the app')}
                 </SmartLink>
               </div>
-              <ul className="hero-checks">
-                {['Free consultation', '7-day free trial', 'Plans from ₹99/month'].map((x) => (
-                  <li key={x}>
-                    <Icon name="checkCircle" />
-                    {t(x)}
-                  </li>
-                ))}
-              </ul>
             </div>
             <PaperToAi />
           </div>
         </div>
       </section>
+
+      {/* Promise strip, rising over the hero's lower edge */}
+      <div className="container lift">
+        <ul className="lift-panel assure">
+          {ASSURE.map((a) => (
+            <li key={a.title}>
+              <span className="medallion sm">
+                <Icon name={a.icon} />
+              </span>
+              <span>
+                <b>{t(a.title)}</b>
+                <small>{t(a.text)}</small>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {/* Aim, vision, promise */}
       <section className="section section-ivory">

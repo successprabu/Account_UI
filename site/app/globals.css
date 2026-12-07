@@ -30,6 +30,8 @@
   --font-body: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Kannada',
     'Noto Sans Malayalam', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --header-h: 76px;
+  /* How far the first content of a page rises over the dark top band. */
+  --lift-by: clamp(56px, 7vw, 96px);
 }
 
 *,
@@ -690,7 +692,7 @@ p {
   position: relative;
   overflow: hidden;
   margin-top: calc(-1 * var(--header-h));
-  padding: calc(var(--header-h) + clamp(48px, 7vw, 96px)) 0 clamp(90px, 11vw, 150px);
+  padding: calc(var(--header-h) + clamp(48px, 7vw, 96px)) 0 calc(clamp(72px, 9vw, 120px) + var(--lift-by));
   color: var(--ivory);
   background: radial-gradient(900px 520px at 85% 15%, rgba(212, 166, 74, 0.2), transparent 60%),
     radial-gradient(700px 520px at 5% 95%, rgba(107, 19, 40, 0.5), transparent 60%),
@@ -791,17 +793,7 @@ p {
     transform: rotate(360deg);
   }
 }
-/* Dark bands end in a soft, wide curve with a gentle shadow: no line and no grey haze. */
-.hero,
-.section-navy {
-  border-bottom-left-radius: 50% clamp(28px, 5vw, 72px);
-  border-bottom-right-radius: 50% clamp(28px, 5vw, 72px);
-  box-shadow: 0 34px 60px -34px rgba(10, 17, 40, 0.45);
-  z-index: 1;
-}
-.section-navy {
-  border-radius: 50% / clamp(18px, 2.6vw, 38px);
-}
+/* Dark bands end on a clean straight edge; the first content below rises over it (class "lift"). */
 .hero > .container,
 .section-navy > .container {
   position: relative;
@@ -2085,7 +2077,7 @@ html:not([lang^='en']) .footer-col h3 {
 /* ------------------------------------------------------------------ inner pages */
 
 .page-hero {
-  padding-bottom: clamp(84px, 10vw, 130px);
+  padding-bottom: calc(clamp(64px, 7vw, 96px) + var(--lift-by));
   text-align: center;
 }
 .page-hero-inner {
@@ -2628,8 +2620,76 @@ html:not([lang^='en']) .showcase-copy .who {
   color: var(--muted);
 }
 
-/* A little extra room at the curved ends of dark sections. */
-.section-navy {
-  padding-top: clamp(96px, 11vw, 150px);
-  padding-bottom: clamp(96px, 11vw, 150px);
+
+/* ------------------------------------------------------------------ content rising over the dark band */
+
+.lift {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--lift-by));
+}
+.section-lifted {
+  padding-top: 0;
+  /* Keeps the lifted content's negative margin inside this section, so it overlaps the band above. */
+  display: flow-root;
+}
+.lift-panel {
+  border-radius: 22px;
+  background: var(--paper);
+  border: 1px solid var(--line-gold);
+  box-shadow: 0 30px 60px -30px rgba(10, 17, 40, 0.45);
+}
+/* Home: the promise strip that sits across the hero's lower edge */
+.assure {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 8px;
+}
+.assure li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 18px 20px;
+}
+.assure li + li {
+  border-left: 1px solid #efe4c8;
+}
+.assure b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.assure small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.assure ul {
+  display: contents;
+}
+@media (max-width: 900px) {
+  .assure {
+    grid-template-columns: 1fr 1fr;
+  }
+  .assure li:nth-child(3) {
+    border-left: 0;
+  }
+  .assure li:nth-child(n + 3) {
+    border-top: 1px solid #efe4c8;
+  }
+}
+@media (max-width: 600px) {
+  .assure li {
+    padding: 14px 12px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .assure b {
+    font-size: 16px;
+  }
 }

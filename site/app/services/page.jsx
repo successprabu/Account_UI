@@ -6,7 +6,7 @@ import SmartLink from '../../components/SmartLink';
 import { DemoMenu } from '../../components/Header';
 import { Crown, Rosette } from '../../components/Ornaments';
 import { DEMOS } from '../../components/Demos';
-import { PageHero, SectionHead } from '../../components/Sections';
+import { PageHero } from '../../components/Sections';
 import { useT } from '../../components/i18n';
 import { PRODUCTS } from '../../lib/products';
 
@@ -154,23 +154,11 @@ export default function ServicesPage() {
         </ul>
       </PageHero>
 
-      <nav className="product-bar" aria-label={t('Our products')}>
+      <section className="section section-ivory section-lifted" style={{ paddingBottom: 48 }}>
         <div className="container">
-          {PRODUCTS.map((p) => (
-            <a key={p.id} href={`#${p.id}`} aria-current={active === p.id ? 'true' : undefined}>
-              <Icon name={p.icon} />
-              {t(p.title)}
-            </a>
-          ))}
-        </div>
-      </nav>
-
-      <section className="section section-ivory" style={{ paddingBottom: 40 }}>
-        <div className="container">
-          <SectionHead eyebrow={t('Which one is for you?')} title={t('Pick your product')} />
-          <div className="grid grid-3 picker">
+          <div className="grid grid-3 picker lift">
             {PRODUCTS.map((p, i) => (
-              <a key={p.id} href={`#${p.id}`} className="royal-card picker-card reveal" style={{ '--d': `${(i % 3) * 0.08}s` }}>
+              <a key={p.id} href={`#${p.id}`} className="royal-card picker-card">
                 <span className="medallion sm">
                   <Icon name={p.icon} />
                 </span>
@@ -187,6 +175,17 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <nav className="product-bar" aria-label={t('Our products')}>
+        <div className="container">
+          {PRODUCTS.map((p) => (
+            <a key={p.id} href={`#${p.id}`} aria-current={active === p.id ? 'true' : undefined}>
+              <Icon name={p.icon} />
+              {t(p.title)}
+            </a>
+          ))}
+        </div>
+      </nav>
 
       {PRODUCTS.map((p, i) => (
         <ProductSection key={p.id} p={p} index={i} />
