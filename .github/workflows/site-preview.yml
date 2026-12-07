@@ -51,7 +51,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Screenshots
         env:
-          PAGES: ${{ github.event.inputs.pages || '/,/services,/about,/contactus' }}
+          PAGES: ${{ github.event.inputs.pages || '/,/services,/pricing,/about,/contactus' }}
         run: |
           (cd dist && node server.js &) 
           npx --yes wait-on@8 http://localhost:8080 --timeout 60000

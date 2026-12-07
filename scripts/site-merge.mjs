@@ -32,6 +32,12 @@ const walk = (dir) =>
 let count = 0;
 for (const file of walk(OUT)) {
   const rel = relative(OUT, file).split(sep).join('/');
+  // Data Next.js fetches when moving between its pages without a reload (index.txt, about.txt…).
+  if (rel.endsWith('.txt')) {
+    mkdirSync(dirname(join(DIST, rel)), { recursive: true });
+    cpSync(file, join(DIST, rel));
+    continue;
+  }
   if (!rel.endsWith('.html') || rel === '404.html' || rel.startsWith('_')) continue;
   const path = rel === 'index.html' ? '/' : `/${rel.replace(/\.html$/, '')}`;
   const target = join(DIST, path === '/' ? 'home.html' : rel);

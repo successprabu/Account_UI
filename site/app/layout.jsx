@@ -1,14 +1,13 @@
 import Script from 'next/script';
 import './globals.css';
 import Providers from '../components/Providers';
+import { metaFor } from '../lib/seo';
 
 const GA_ID = 'G-XSPBHR3HSZ';
 
 // scripts/site-merge.mjs adds the full SEO head per page (canonical link, share card, structured data).
 export const metadata = {
-  title: 'MySuccess Technologies | Mahal Management, School ERP, DigiMoi & Construction App',
-  description:
-    'MySuccess helps businesses modernize, go digital and grow with AI. DigiMoi, Mahal Management, School ERP and the Construction App in six languages.',
+  ...metaFor('/'),
   icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/logo.png', type: 'image/png' }], apple: '/logo.png' },
   manifest: '/manifest.json',
 };

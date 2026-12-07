@@ -478,7 +478,9 @@ const Router = () => {
             }
           />
           <Route path="services" element={<PublicPage fallback={<ServicePage />} />} />
-          <Route path="pricing" element={<Pricing/>} />
+          <Route path="pricing" element={<PublicPage fallback={<Pricing />} />} />
+          {/* Paying for a plan (Razorpay, AutoPay). The public /pricing page sends each plan here. */}
+          <Route path="checkout" element={<Pricing />} />
           <Route path="settings" element={<ThemeSettings/>} />
           <Route path="antony-resume" element={<Resume />} />
           <Route path="*" element={<PageNotFound />} />
