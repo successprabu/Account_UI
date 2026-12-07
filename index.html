@@ -2,9 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/logo.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/logo.png" type="image/png" />
+    <link rel="preload" href="/logo-full.webp" as="image" type="image/webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#6366f1" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="MySuccess helps businesses modernize, go digital and grow with AI. DigiMoi, Mahal Management, School ERP and the Construction App in six languages." />
     <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="manifest" href="/manifest.json" />
@@ -31,6 +33,26 @@
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
+    <!-- Loading screen shown until the app starts (src/index.jsx removes it). It covers the plain text that search
+         engines read inside #root, so visitors see the logo instead of unstyled words. -->
+    <style>
+      #boot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#fff;transition:opacity .25s ease}
+      #boot.dark{background:#0f1117}
+      #boot.gone{opacity:0;pointer-events:none}
+      #boot img{width:240px;max-width:62vw;height:auto;animation:boot-in .5s ease both}
+      #boot .bar{width:160px;height:4px;border-radius:4px;background:rgba(230,178,93,.22);overflow:hidden}
+      #boot .bar::after{content:"";display:block;width:40%;height:100%;border-radius:4px;background:#e6b25d;animation:boot-bar 1.1s ease-in-out infinite}
+      @keyframes boot-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+      @keyframes boot-bar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+      @media (prefers-reduced-motion:reduce){#boot img,#boot .bar::after{animation:none}}
+    </style>
+    <div id="boot" role="status" aria-label="Loading MySuccess">
+      <img src="/logo-full.webp" width="360" height="197" alt="MySuccess Technologies" fetchpriority="high" />
+      <div class="bar"></div>
+    </div>
+    <script>
+      try { if ((JSON.parse(localStorage.getItem('ms-theme') || '{}').mode) === 'dark') document.getElementById('boot').className = 'dark'; } catch (e) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/index.jsx"></script>
   </body>
