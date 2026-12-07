@@ -57,6 +57,9 @@ export default function Footer() {
                 <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>
               </li>
               <li>
+                <a href={`mailto:${CONTACT.supportEmail}`}>{CONTACT.supportEmail}</a>
+              </li>
+              <li>
                 <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
               </li>
               <li>{t(CONTACT.city)}</li>

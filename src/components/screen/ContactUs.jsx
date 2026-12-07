@@ -79,7 +79,7 @@ const ContactUs = () => {
   // Fallbacks: hand the message to the visitor's email app or WhatsApp.
   const sendEmail = () => {
     if (!validate()) return;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`[MySuccess] ${form.topic}`)}&body=${encodeURIComponent(body())}`;
+    window.location.href = `mailto:${CONTACT.supportEmail}?cc=${CONTACT.email}&subject=${encodeURIComponent(`[MySuccess] ${form.topic}`)}&body=${encodeURIComponent(body())}`;
     setSentVia('email');
   };
 
@@ -92,7 +92,7 @@ const ContactUs = () => {
   const cards = [
     { icon: <PhoneOutlinedIcon />, color: '#10b981', label: 'Call us', value: CONTACT.phoneDisplay, href: `tel:${CONTACT.phoneTel}` },
     { icon: <WhatsAppIcon />, color: '#22c55e', label: 'WhatsApp', value: CONTACT.phoneDisplay, href: `https://wa.me/${CONTACT.whatsapp}` },
-    { icon: <MailOutlineIcon />, color: '#6366f1', label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+    { icon: <MailOutlineIcon />, color: '#6366f1', label: 'Email', value: CONTACT.supportEmail, href: `mailto:${CONTACT.supportEmail}` },
     { icon: <PlaceOutlinedIcon />, color: '#f59e0b', label: 'Office', value: CONTACT.city },
     { icon: <ScheduleOutlinedIcon />, color: '#8b5cf6', label: 'Hours', value: CONTACT.hours },
   ];

@@ -9,7 +9,7 @@ export const SCHOOL_SITE = 'https://myschool-d5f9fueuajgvdkaj.westus3-01.azurewe
 export const PHONE = '+91 80503 86769';
 export const WHATSAPP_URL = 'https://wa.me/918050386769?text=' + encodeURIComponent('Hi MySuccess, I have a question about your apps.');
 
-const CONTACT = `For anything else, WhatsApp or call us on ${PHONE} (Mon–Sat, 9 AM–8 PM), or email mysuccesstechnologies@gmail.com.`;
+const CONTACT = `For anything else, WhatsApp or call us on ${PHONE} (Mon–Sat, 9 AM–8 PM), or email support@mysuccessai.in or mysuccesstechnologies@gmail.com.`;
 
 export const FAQ = [
   {
@@ -88,7 +88,7 @@ export const FAQ = [
   {
     id: 'contact',
     keys: ['contact', 'call', 'phone', 'whatsapp', 'email', 'talk', 'demo', 'meeting', 'number', 'address'],
-    answer: `WhatsApp or call ${PHONE} (Mon–Sat, 9 AM–8 PM IST), or email mysuccesstechnologies@gmail.com. Contact form: ${SITE}/contactus`,
+    answer: `WhatsApp or call ${PHONE} (Mon–Sat, 9 AM–8 PM IST), or email support@mysuccessai.in or mysuccesstechnologies@gmail.com. Contact form: ${SITE}/contactus`,
   },
 ];
 

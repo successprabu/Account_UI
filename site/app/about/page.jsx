@@ -78,7 +78,7 @@ export default function AboutPage() {
           <SectionHead eyebrow={t('Get in touch')} title={t('Talk to us')} />
           <div className="grid grid-3">
             {[
-              { icon: 'mail', label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+              { icon: 'mail', label: 'Email', value: CONTACT.supportEmail, href: `mailto:${CONTACT.supportEmail}` },
               { icon: 'phone', label: 'Phone', value: CONTACT.phoneDisplay, href: `tel:${CONTACT.phoneTel}` },
               { icon: 'pin', label: 'Office', value: t(CONTACT.city) },
             ].map((c, i) => (

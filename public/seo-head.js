@@ -10,7 +10,7 @@
 const SITE = (process.env.SITE_URL || "https://mysuccessai.in").replace(/\/+$/, "");
 const OG_IMAGE = `${SITE}/og-image.jpg`;
 const PHONE = "+91-80503-86769";
-const EMAIL = "mysuccesstechnologies@gmail.com";
+const EMAIL = "support@mysuccessai.in";
 
 const ORGANIZATION = {
   "@type": "Organization",

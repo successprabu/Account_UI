@@ -93,7 +93,7 @@ const AboutUs = () => {
       <Section tinted eyebrow={tx("Get in touch")} title={tx("Talk to us")}>
         <Grid container spacing={3}>
           {[
-            { icon: <MailOutlineIcon />, color: '#6366f1', label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+            { icon: <MailOutlineIcon />, color: '#6366f1', label: 'Email', value: CONTACT.supportEmail, href: `mailto:${CONTACT.supportEmail}` },
             { icon: <PhoneOutlinedIcon />, color: '#10b981', label: 'Phone', value: CONTACT.phoneDisplay, href: `tel:${CONTACT.phoneTel}` },
             { icon: <PlaceOutlinedIcon />, color: '#f59e0b', label: 'Office', value: CONTACT.city },
           ].map((c) => (
