@@ -11,13 +11,24 @@ const walk = (dir) =>
     return /\.jsx?$/.test(f) ? [p] : [];
   });
 
+// The Next.js public site (site/) uses the same files through t('…').
+const walkSite = (dir) =>
+  readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) return ['.next', 'out', 'node_modules'].includes(f) ? [] : walkSite(p);
+    return /\.jsx?$/.test(f) ? [p] : [];
+  });
+
 const literals = () => {
   const out = new Set();
-  const re = /\btx\(\s*(['"])((?:\\.|(?!\1).)*?)\1/g;
-  for (const file of walk(join(__dirname, '..'))) {
-    const src = readFileSync(file, 'utf8');
-    for (const m of src.matchAll(re)) out.add(m[2].replace(/\\(['"])/g, '$1').trim());
-  }
+  const add = (files, re) => {
+    for (const file of files) {
+      const src = readFileSync(file, 'utf8');
+      for (const m of src.matchAll(re)) out.add(m[2].replace(/\\(['"])/g, '$1').trim());
+    }
+  };
+  add(walk(join(__dirname, '..')), /\btx\(\s*(['"])((?:\\.|(?!\1).)*?)\1/g);
+  add(walkSite(join(__dirname, '..', '..', 'site')), /\bt\(\s*(['"])((?:\\.|(?!\1).)*?)\1/g);
   return [...out].filter(Boolean);
 };
 

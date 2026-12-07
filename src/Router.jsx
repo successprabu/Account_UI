@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Rootlayout from "./components/common/Rootlayout";
 import Home from "./components/screen/Home";
 import PageLoader from "./components/common/PageLoader";
+import PublicPage from "./components/common/PublicPage";
 import SupportChat from "./components/public/SupportChat";
 import { PageTracker } from "./utils/analytics";
 // import Registration from "./components/screen/Registration";
@@ -168,16 +169,16 @@ const Router = () => {
         <Route path="mahals/status" element={<MahalBookingStatus />} />
         <Route path="mahals/review" element={<MahalReview />} />
         <Route path="mahals/:id" element={<MahalDetails />} />
-        <Route path="contactus" element={<ContactUs />} />
+        <Route path="contactus" element={<PublicPage fallback={<ContactUs />} />} />
         <Route path="inprogress" element={<InProgress />} />
         <Route path="services/purchase" element={<Registration />} />
         <Route path="services/mahal-reg" element={<MahalRegistration />} />
         <Route path="services/inprogress" element={<InProgress />} />
         <Route path="services/contactus" element={<ContactUs />} />
         <Route path="try-translation" element={<TranslationDemo />} />
-        <Route index element={<Home />} />
+        <Route index element={<PublicPage fallback={<Home />} />} />
         <Route path="unauthorized" element={<Unauthorized />} />
-        <Route path="about" element={<AboutUs />} />
+        <Route path="about" element={<PublicPage fallback={<AboutUs />} />} />
         <Route path="privacy" element={<PrivacyPolicy />} />
         <Route path="design-system" element={<DesignSystem />} />
         <Route path="*" element={<PageNotFound />} />
@@ -476,8 +477,10 @@ const Router = () => {
               </ProtectedRoute>
             }
           />
-          <Route path="services" element={<ServicePage />} />
-          <Route path="pricing" element={<Pricing/>} />
+          <Route path="services" element={<PublicPage fallback={<ServicePage />} />} />
+          <Route path="pricing" element={<PublicPage fallback={<Pricing />} />} />
+          {/* Paying for a plan (Razorpay, AutoPay). The public /pricing page sends each plan here. */}
+          <Route path="checkout" element={<Pricing />} />
           <Route path="settings" element={<ThemeSettings/>} />
           <Route path="antony-resume" element={<Resume />} />
           <Route path="*" element={<PageNotFound />} />

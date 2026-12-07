@@ -16,7 +16,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
-import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
@@ -70,6 +70,7 @@ const inr = (v) => Number(v).toLocaleString('en-IN');
 const PricingPage = () => {
   const tx = useTx();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [loading, setLoading] = useState(false);
   const [params, setParams] = useSearchParams();
   const wanted = params.get('product');
@@ -90,7 +91,7 @@ const PricingPage = () => {
 
   // Signed out: send to login with the chosen plan in ?next=, so payment opens as soon as they are back.
   const goSignIn = (plan) => {
-    const back = `/pricing?product=${product}&plan=${plan.id}&cycle=${plan.cycle}&way=${payWay}`;
+    const back = `${pathname}?product=${product}&plan=${plan.id}&cycle=${plan.cycle}&way=${payWay}`;
     navigate(`/login?next=${encodeURIComponent(back)}`);
   };
 

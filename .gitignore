@@ -22,3 +22,7 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Next.js public site (site/)
+/site/.next
+/site/out

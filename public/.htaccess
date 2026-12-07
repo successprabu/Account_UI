@@ -37,7 +37,7 @@ RewriteRule ^ index.html [L]
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <If "%{REQUEST_URI} =~ m#^/assets/#">
+  <If "%{REQUEST_URI} =~ m#^/(assets|_next/static)/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
   Header set X-Content-Type-Options "nosniff"

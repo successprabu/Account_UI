@@ -35,7 +35,8 @@ export const renewLink = (product, sub, way = 'once') => {
   } else if (plan !== 'standard' && plan !== 'premium') {
     plan = 'standard';
   }
-  return `/pricing?product=${product}&plan=${plan}&cycle=${cycle}&way=${way}`;
+  // The app's checkout (Razorpay); the public /pricing page only shows the plans.
+  return `/checkout?product=${product}&plan=${plan}&cycle=${cycle}&way=${way}`;
 };
 
 /** The signed-in owner's plan: { loading, sub, autoPay, days, reload }. */

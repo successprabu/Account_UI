@@ -1,0 +1,71 @@
+# Builds the site for every pull request that touches the public pages (site/) and takes screenshots of them
+# on desktop and phone, in English and Tamil. The screenshots are attached to the run as "site-preview".
+name: Site preview
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/site-*.mjs'
+      - 'src/language/site/**'
+      - 'package.json'
+      - '.github/workflows/site-preview.yml'
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: 'Pages to photograph, comma-separated'
+        default: '/'
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - run: npm install --no-audit --no-fund
+      - name: Keep package-lock.json in step with package.json
+        if: github.event_name == 'pull_request'
+        run: |
+          if ! git diff --quiet package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "Update package-lock.json"
+            git push
+          fi
+      - run: npm run build
+      - name: List the public pages
+        run: ls -la dist/*.html dist/_next | head -40
+      - name: Install Chromium
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Screenshots
+        env:
+          PAGES: ${{ github.event.inputs.pages || '/,/services,/pricing,/about,/contactus' }}
+        run: |
+          (cd dist && node server.js &) 
+          npx --yes wait-on@8 http://localhost:8080 --timeout 60000
+          node scripts/site-shots.mjs
+      - name: Put the screenshots on the site-previews branch (shots/<branch>/)
+        if: always()
+        run: |
+          BR="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"; DIR="shots-out/${BR//\//-}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin site-previews >/dev/null; then
+            git fetch -q origin site-previews && git worktree add -q prev origin/site-previews && (cd prev && git checkout -q -B site-previews)
+          else
+            git worktree add -q --orphan -b site-previews prev
+          fi
+          rm -rf "prev/${DIR#shots-out/}" && mkdir -p "prev/${DIR#shots-out/}" && cp shots/* "prev/${DIR#shots-out/}/"
+          cd prev && git add -A && git commit -qm "Screenshots for $BR (${GITHUB_SHA::7})" && git push -q origin site-previews

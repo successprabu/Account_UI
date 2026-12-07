@@ -10,9 +10,9 @@ describe('plan info', () => {
   });
   it('builds renew links for each product', () => {
     expect(renewLink('moitech', { plan: 'premium', billingCycle: 'yearly' }, 'auto'))
-      .toBe('/pricing?product=moitech&plan=premium&cycle=yearly&way=auto');
-    expect(renewLink('moitech', { plan: 'free' })).toBe('/pricing?product=moitech&plan=standard&cycle=monthly&way=once');
-    expect(renewLink('mahal', { plan: 'mahal-free', billingCycle: 'yearly' })).toBe('/pricing?product=mahal&plan=mahal-yearly&cycle=yearly&way=once');
+      .toBe('/checkout?product=moitech&plan=premium&cycle=yearly&way=auto');
+    expect(renewLink('moitech', { plan: 'free' })).toBe('/checkout?product=moitech&plan=standard&cycle=monthly&way=once');
+    expect(renewLink('mahal', { plan: 'mahal-free', billingCycle: 'yearly' })).toBe('/checkout?product=mahal&plan=mahal-yearly&cycle=yearly&way=once');
   });
   it('knows the product and AutoPay state', () => {
     expect(productFor('MU')).toBe('mahal');
