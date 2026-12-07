@@ -6,7 +6,8 @@ import SmartLink from '../components/SmartLink';
 import PaperToAi from '../components/PaperToAi';
 import Showcase from '../components/Showcase';
 import { DemoMenu } from '../components/Header';
-import { Flourish, Rosette, ScallopEdge } from '../components/Ornaments';
+import { Rosette, ScallopEdge } from '../components/Ornaments';
+import { SectionHead } from '../components/Sections';
 import { useT } from '../components/i18n';
 
 const AUDIENCE = ['Marriage halls', 'Families & functions', 'Schools', 'Every business'];
@@ -73,17 +74,6 @@ function RotatingWord({ words }) {
         </span>
       ))}
     </span>
-  );
-}
-
-function SectionHead({ eyebrow, title, intro }) {
-  return (
-    <div className="section-head reveal">
-      <span className="eyebrow">{eyebrow}</span>
-      <h2>{title}</h2>
-      <Flourish />
-      {intro && <p className="lead">{intro}</p>}
-    </div>
   );
 }
 

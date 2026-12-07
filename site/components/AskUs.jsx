@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon, { WhatsAppIcon } from './Icon';
 import { useT } from './i18n';
+import { call } from '../lib/api';
 // Same built-in answers and WhatsApp link as the chat in the app.
 import { WHATSAPP_URL, faqAnswer } from '../../src/components/public/supportFaq';
 
-const API = (process.env.NEXT_PUBLIC_API_BASE_URL || 'https://successapi.azurewebsites.net/api/').replace(/\/?$/, '/');
 const STORE = 'supportChat';
 const HISTORY = 12;
 const GREETING = {
@@ -18,12 +18,7 @@ const CHIPS = ['What is DigiMoi?', 'Mahal booking software', 'School ERP price',
 const OWN = /^https:\/\/(www\.)?(mysuccessai\.in|mysuccess\.azurewebsites\.net)/;
 const URL_RE = /(https?:\/\/[^\s)]+[^\s).,;:!?'"])/g;
 
-const api = async (path, init) => {
-  try {
-    // Content-Type only when sending JSON, so the status check is a simple request (no CORS preflight).
-    const res = await fetch(API + path, init?.body ? { ...init, headers: { 'Content-Type': 'application/json' } } : init);
-    const body = await res.json().catch(() => ({}));
-    return { ok: res.ok && body.result !== false, data: body.data };
+const api = (path, init) => call(path, init?.body ? { method: 'POST', body: JSON.parse(init.body), timeout: 60000 } : {});
   } catch {
     return { ok: false };
   }

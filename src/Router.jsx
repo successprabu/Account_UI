@@ -169,7 +169,7 @@ const Router = () => {
         <Route path="mahals/status" element={<MahalBookingStatus />} />
         <Route path="mahals/review" element={<MahalReview />} />
         <Route path="mahals/:id" element={<MahalDetails />} />
-        <Route path="contactus" element={<ContactUs />} />
+        <Route path="contactus" element={<PublicPage fallback={<ContactUs />} />} />
         <Route path="inprogress" element={<InProgress />} />
         <Route path="services/purchase" element={<Registration />} />
         <Route path="services/mahal-reg" element={<MahalRegistration />} />
@@ -178,7 +178,7 @@ const Router = () => {
         <Route path="try-translation" element={<TranslationDemo />} />
         <Route index element={<PublicPage fallback={<Home />} />} />
         <Route path="unauthorized" element={<Unauthorized />} />
-        <Route path="about" element={<AboutUs />} />
+        <Route path="about" element={<PublicPage fallback={<AboutUs />} />} />
         <Route path="privacy" element={<PrivacyPolicy />} />
         <Route path="design-system" element={<DesignSystem />} />
         <Route path="*" element={<PageNotFound />} />
