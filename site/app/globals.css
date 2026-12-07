@@ -1558,7 +1558,8 @@ p {
 
 .cta {
   position: relative;
-  overflow: hidden;
+  /* Not hidden: the Try Demo menu must be able to open past the box. The rosettes are clipped by .cta-art. */
+  z-index: 3;
   padding: clamp(48px, 6vw, 72px) clamp(24px, 5vw, 72px);
   border-radius: 30px;
   text-align: center;
@@ -2692,4 +2693,12 @@ html:not([lang^='en']) .showcase-copy .who {
   .assure b {
     font-size: 16px;
   }
+}
+
+.cta-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
 }

@@ -194,8 +194,10 @@ export default function ServicesPage() {
       <section className="section section-cream">
         <div className="container">
           <div className="cta reveal">
-            <Rosette className="cta-rosette" />
-            <Rosette className="cta-rosette right" />
+            <div className="cta-art" aria-hidden="true">
+              <Rosette className="cta-rosette" />
+              <Rosette className="cta-rosette right" />
+            </div>
             <h2>{t('Not sure which one fits?')}</h2>
             <p>{t('Call or message us and we will set it up with you, in Tamil or English.')}</p>
             <div className="hero-actions">

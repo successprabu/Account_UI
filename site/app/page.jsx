@@ -250,8 +250,10 @@ export default function HomePage() {
       <section className="section section-cream" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="cta reveal">
-            <Rosette className="cta-rosette" />
-            <Rosette className="cta-rosette right" />
+            <div className="cta-art" aria-hidden="true">
+              <Rosette className="cta-rosette" />
+              <Rosette className="cta-rosette right" />
+            </div>
             <span className="eyebrow">{t('Free consultation')}</span>
             <h2 style={{ marginTop: 16 }}>{t('Ready to modernize your business?')}</h2>
             <p>{t('Tell us how you work today. We will show you what to digitize first and where AI can save you time.')}</p>
