@@ -690,7 +690,7 @@ p {
   position: relative;
   overflow: hidden;
   margin-top: calc(-1 * var(--header-h));
-  padding: calc(var(--header-h) + clamp(48px, 7vw, 96px)) 0 clamp(72px, 9vw, 120px);
+  padding: calc(var(--header-h) + clamp(48px, 7vw, 96px)) 0 clamp(120px, 14vw, 200px);
   color: var(--ivory);
   background: radial-gradient(900px 520px at 85% 15%, rgba(212, 166, 74, 0.2), transparent 60%),
     radial-gradient(700px 520px at 5% 95%, rgba(107, 19, 40, 0.5), transparent 60%),
@@ -791,13 +791,30 @@ p {
     transform: rotate(360deg);
   }
 }
-.hero-bottom-edge {
+/* Dark bands melt into the ivory page instead of ending on a hard line. */
+.hero::after,
+.section-navy::before,
+.section-navy::after {
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
-  height: 46px;
-  color: var(--ivory);
+  height: clamp(90px, 12vw, 170px);
+  pointer-events: none;
+}
+.hero::after,
+.section-navy::after {
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(251, 247, 238, 0) 0%, rgba(251, 247, 238, 0.55) 60%, var(--ivory) 100%);
+}
+.section-navy::before {
+  top: 0;
+  background: linear-gradient(0deg, rgba(251, 247, 238, 0) 0%, rgba(251, 247, 238, 0.55) 60%, var(--ivory) 100%);
+}
+.hero > .container,
+.section-navy > .container {
+  position: relative;
+  z-index: 1;
 }
 
 /* ------------------------------------------------------------------ paper -> digital -> AI */
@@ -2077,7 +2094,7 @@ html:not([lang^='en']) .footer-col h3 {
 /* ------------------------------------------------------------------ inner pages */
 
 .page-hero {
-  padding-bottom: clamp(80px, 9vw, 120px);
+  padding-bottom: clamp(110px, 12vw, 170px);
   text-align: center;
 }
 .page-hero-inner {
@@ -2618,4 +2635,10 @@ html:not([lang^='en']) .showcase-copy .who {
   margin: 0;
   padding: 0 24px 22px;
   color: var(--muted);
+}
+
+/* Dark sections get extra room so the soft top and bottom fades never cover their content. */
+.section-navy {
+  padding-top: clamp(130px, 15vw, 210px);
+  padding-bottom: clamp(130px, 15vw, 210px);
 }

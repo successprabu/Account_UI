@@ -6,7 +6,7 @@ import SmartLink from '../components/SmartLink';
 import PaperToAi from '../components/PaperToAi';
 import Showcase from '../components/Showcase';
 import { DemoMenu } from '../components/Header';
-import { Rosette, ScallopEdge } from '../components/Ornaments';
+import { Rosette } from '../components/Ornaments';
 import { SectionHead } from '../components/Sections';
 import { useT } from '../components/i18n';
 
@@ -120,7 +120,6 @@ export default function HomePage() {
             <PaperToAi />
           </div>
         </div>
-        <ScallopEdge className="hero-bottom-edge" />
       </section>
 
       {/* Aim, vision, promise */}

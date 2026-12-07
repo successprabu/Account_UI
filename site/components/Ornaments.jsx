@@ -44,21 +44,6 @@ export function Crown({ className }) {
   );
 }
 
-/** Scalloped lower edge of the hero, so the dark hero melts into the ivory page. */
-export function ScallopEdge({ className }) {
-  const w = 1440;
-  const n = 36;
-  const step = w / n;
-  let d = `M0 46 L0 26`;
-  for (let i = 0; i < n; i += 1) d += ` Q ${i * step + step / 2} 6 ${(i + 1) * step} 26`;
-  d += ` L${w} 46 Z`;
-  return (
-    <svg className={className} viewBox={`0 0 ${w} 46`} preserveAspectRatio="none" aria-hidden="true">
-      <path d={d} fill="currentColor" />
-    </svg>
-  );
-}
-
 /** Thin gold rule with a diamond in the middle. */
 export const Flourish = () => (
   <div className="flourish" aria-hidden="true">
