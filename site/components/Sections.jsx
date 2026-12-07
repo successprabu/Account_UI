@@ -1,6 +1,6 @@
 'use client';
 
-import { Flourish, Rosette, ScallopEdge } from './Ornaments';
+import { Flourish, Rosette } from './Ornaments';
 
 /** Eyebrow, serif title with a gold flourish, and an intro line. */
 export function SectionHead({ eyebrow, title, intro }) {
@@ -25,7 +25,6 @@ export function PageHero({ eyebrow, title, intro, children }) {
         {intro && <p className="lead">{intro}</p>}
         {children}
       </div>
-      <ScallopEdge className="hero-bottom-edge" />
     </section>
   );
 }
