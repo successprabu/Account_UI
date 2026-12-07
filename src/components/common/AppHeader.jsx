@@ -100,7 +100,7 @@ export const BrandLink = () => {
   const { t } = useTranslation();
   return (
     <Box component={RouterLink} to="/" sx={{ display: 'flex', alignItems: 'center', gap: 1.25, textDecoration: 'none', color: 'text.primary' }}>
-      <Box component="img" src="/logo-mark.webp" alt="" width={40} height={36} sx={{ display: 'block', objectFit: 'contain' }} />
+      <Box component="img" src="/logo-mark.webp" alt="" width={33} height={36} sx={{ display: 'block', objectFit: 'contain' }} />
       <Typography component="span" sx={{ fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
         {t('my_accounts', { defaultValue: 'My Success' })}
       </Typography>

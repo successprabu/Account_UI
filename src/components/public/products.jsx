@@ -215,6 +215,7 @@ export const LIVE_PRODUCTS = PRODUCTS.filter((p) => !p.comingSoon);
 export const DEMO_PRODUCTS = LIVE_PRODUCTS.filter((p) => p.demo);
 
 export const CONTACT = {
+  supportEmail: 'support@mysuccessai.in',
   email: 'mysuccesstechnologies@gmail.com',
   phoneDisplay: '+91 80503 86769',
   phoneTel: '+918050386769',

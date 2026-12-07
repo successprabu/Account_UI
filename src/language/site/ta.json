@@ -1648,5 +1648,6 @@
   "/month": "/மாதம்",
   "/year": "/ஆண்டு",
   "Try any product free. No card needed.": "எந்தத் தயாரிப்பையும் இலவசமாக முயலுங்கள். கார்டு தேவையில்லை.",
-  "Pay by UPI, card or net banking": "UPI, கார்டு அல்லது நெட் பேங்கிங் மூலம் செலுத்துங்கள்"
+  "Pay by UPI, card or net banking": "UPI, கார்டு அல்லது நெட் பேங்கிங் மூலம் செலுத்துங்கள்",
+  "Up to {{n}} guests": "{{n}} விருந்தினர்கள் வரை"
 }

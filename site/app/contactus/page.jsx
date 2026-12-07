@@ -101,12 +101,13 @@ export default function ContactPage() {
   };
   const sendEmail = () => {
     if (!validate()) return;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`[MySuccess] ${form.topic}`)}&body=${encodeURIComponent(body())}`;
+    window.location.href = `mailto:${CONTACT.supportEmail}?cc=${CONTACT.email}&subject=${encodeURIComponent(`[MySuccess] ${form.topic}`)}&body=${encodeURIComponent(body())}`;
   };
 
   const cards = [
     { icon: 'phone', label: 'Call us', value: CONTACT.phoneDisplay, href: `tel:${CONTACT.phoneTel}` },
     { icon: 'wa', label: 'WhatsApp', value: CONTACT.phoneDisplay, href: `https://wa.me/${CONTACT.whatsapp}` },
+    { icon: 'mail', label: 'Email', value: CONTACT.supportEmail, href: `mailto:${CONTACT.supportEmail}` },
     { icon: 'mail', label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
     { icon: 'pin', label: 'Office', value: t(CONTACT.city) },
     { icon: 'calendar', label: 'Hours', value: t(CONTACT.hours) },
@@ -124,7 +125,7 @@ export default function ContactPage() {
         <div className="container contact-grid lift">
           <div className="contact-cards">
             {cards.map((c) => (
-              <div key={c.label} className="royal-card contact-tile">
+              <div key={c.value} className="royal-card contact-tile">
                 <span className="medallion sm">{c.icon === 'wa' ? <WhatsAppIcon /> : <Icon name={c.icon} />}</span>
                 <span>
                   <small>{t(c.label)}</small>

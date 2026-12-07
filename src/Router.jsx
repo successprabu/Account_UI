@@ -162,7 +162,7 @@ const Router = () => {
         <Route path="download-app" element={<DownloadApp />} />
         <Route path="user-guide" element={<UserGuides />} />
         <Route path="user-guide/:id" element={<UserGuidePage />} />
-        <Route path="mahals" element={<FindMahal />} />
+        <Route path="mahals" element={<PublicPage fallback={<FindMahal />} />} />
         <Route path="moi/:token" element={<GuestMoi />} />
         <Route path="live/:token" element={<LiveTotals />} />
         <Route path="invite/:token" element={<InviteCard />} />

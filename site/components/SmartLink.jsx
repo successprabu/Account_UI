@@ -4,7 +4,7 @@ import Link from 'next/link';
  * Pages built with Next.js (this site). Links between them move instantly; every other address (login,
  * registration, Book a mahal for now…) is the main app and loads as a normal page.
  */
-export const NEXT_PAGES = new Set(['/', '/services', '/pricing', '/about', '/contactus']);
+export const NEXT_PAGES = new Set(['/', '/services', '/mahals', '/pricing', '/about', '/contactus']);
 
 const pathOf = (href) => href.split(/[?#]/)[0] || '/';
 

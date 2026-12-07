@@ -11,7 +11,13 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <img src="/logo-full.webp" alt="MySuccess Technologies" width="210" height="98" />
+            <span className="brand footer-logo">
+              <img src="/logo-mark.webp" alt="" width="44" height="48" />
+              <span className="brand-name">
+                <b className="gold-text">MySuccess</b>
+                <small>TECHNOLOGIES</small>
+              </span>
+            </span>
             <p>{t('We help businesses modernize, go digital and grow with AI, in English and five Indian languages.')}</p>
           </div>
           <div className="footer-col">
@@ -55,6 +61,9 @@ export default function Footer() {
             <ul>
               <li>
                 <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>
+              </li>
+              <li>
+                <a href={`mailto:${CONTACT.supportEmail}`}>{CONTACT.supportEmail}</a>
               </li>
               <li>
                 <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>

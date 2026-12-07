@@ -86,6 +86,7 @@ const PublicFooter = () => {
           </Grid>
           <Grid item xs={12} md={3}>
             <Column title={tx("Contact")}>
+              <FooterLink href={`mailto:${CONTACT.supportEmail}`}>{CONTACT.supportEmail}</FooterLink>
               <FooterLink href={`mailto:${CONTACT.email}`}>{CONTACT.email}</FooterLink>
               <FooterLink href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</FooterLink>
               <Typography variant="body2" color="text.secondary">

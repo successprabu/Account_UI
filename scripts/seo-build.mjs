@@ -101,7 +101,7 @@ ${NAV.map(([href, text]) => `- [${text}](${SITE}${href === '/' ? '/' : href})`).
 ## Contact
 
 - Phone / WhatsApp: +91 80503 86769 (Mon-Sat, 9 AM-8 PM IST)
-- Email: mysuccesstechnologies@gmail.com
+- Email: support@mysuccessai.in or mysuccesstechnologies@gmail.com
 `;
 writeFileSync(join(DIST, 'llms.txt'), llms);
 

@@ -7,6 +7,7 @@ export const SCHOOL_ERP_URL = 'https://myschool-d5f9fueuajgvdkaj.westus3-01.azur
 export const SCHOOL_PRICING_URL = 'https://myschool-d5f9fueuajgvdkaj.westus3-01.azurewebsites.net/pricing';
 
 export const CONTACT = {
+  supportEmail: 'support@mysuccessai.in',
   email: 'mysuccesstechnologies@gmail.com',
   phoneDisplay: '+91 80503 86769',
   phoneTel: '+918050386769',

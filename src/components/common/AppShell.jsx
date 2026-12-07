@@ -179,7 +179,7 @@ const SidebarContent = ({ items, mini, onNavigate }) => {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <Box component={RouterLink} to="/dashboard" onClick={onNavigate} sx={{ display: 'flex', alignItems: 'center', gap: 1.25, px: mini ? 0 : 2.5, justifyContent: mini ? 'center' : 'flex-start', height: 64, textDecoration: 'none', color: 'text.primary', flexShrink: 0 }}>
-        <Box component="img" src="/logo-mark.webp" alt="" width={mini ? 32 : 38} height={mini ? 29 : 34} sx={{ display: 'block', objectFit: 'contain' }} />
+        <Box component="img" src="/logo-mark.webp" alt="" width={mini ? 27 : 31} height={mini ? 29 : 34} sx={{ display: 'block', objectFit: 'contain' }} />
         {!mini && (
           <Typography sx={{ fontWeight: 700, fontSize: 18 }} noWrap>
             {t('my_accounts', { defaultValue: 'My Success' })}
