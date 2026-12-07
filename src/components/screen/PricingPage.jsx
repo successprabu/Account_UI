@@ -437,7 +437,7 @@ const PricingPage = () => {
         currency: 'INR',
         name: 'MySuccess.Com',
         description: `${product === 'mahal' ? 'Mahal Management' : 'DigiMoi'} ${plan.name} - ${cycle === 'monthly' ? 'Monthly' : 'Yearly'}`,
-        image: 'logo.png',
+        image: 'logo-badge.png',
         order_id: orderId,
         handler: async function (response) {
           try {

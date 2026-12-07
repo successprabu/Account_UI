@@ -198,7 +198,7 @@ const SupportChat = () => {
             }}
           >
             <Stack direction="row" alignItems="center" spacing={1.25} sx={{ px: 2, py: 1.5, color: '#fff', background: 'linear-gradient(135deg, #6366F1, #8B5CF6)' }}>
-              <Avatar src="/logo.png" alt="MySuccess" sx={{ bgcolor: '#fff', width: 38, height: 38, p: 0.4 }} />
+              <Avatar src="/logo-badge.png" alt="MySuccess" sx={{ bgcolor: '#fff', width: 38, height: 38, p: 0.4 }} />
               <Box sx={{ flex: 1, minWidth: 0 }}>
                 <Typography fontWeight={800} lineHeight={1.2}>{tx('MySuccess assistant')}</Typography>
                 <Typography variant="caption" sx={{ opacity: 0.9 }} noWrap>

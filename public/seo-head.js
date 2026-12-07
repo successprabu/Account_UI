@@ -18,7 +18,7 @@ const ORGANIZATION = {
   name: "MySuccess Technologies",
   alternateName: ["My Success", "MySuccess AI"],
   url: `${SITE}/`,
-  logo: `${SITE}/logo.png`,
+  logo: `${SITE}/logo-badge.png`,
   image: OG_IMAGE,
   email: EMAIL,
   telephone: PHONE,
