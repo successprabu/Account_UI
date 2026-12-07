@@ -800,8 +800,7 @@ p {
   z-index: 1;
 }
 .section-navy {
-  border-top-left-radius: 50% clamp(28px, 5vw, 72px);
-  border-top-right-radius: 50% clamp(28px, 5vw, 72px);
+  border-radius: 50% / clamp(18px, 2.6vw, 38px);
 }
 .hero > .container,
 .section-navy > .container {
