@@ -19,10 +19,6 @@ const OWN = /^https:\/\/(www\.)?(mysuccessai\.in|mysuccess\.azurewebsites\.net)/
 const URL_RE = /(https?:\/\/[^\s)]+[^\s).,;:!?'"])/g;
 
 const api = (path, init) => call(path, init?.body ? { method: 'POST', body: JSON.parse(init.body), timeout: 60000 } : {});
-  } catch {
-    return { ok: false };
-  }
-};
 
 const load = () => {
   try {
