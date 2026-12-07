@@ -2630,6 +2630,8 @@ html:not([lang^='en']) .showcase-copy .who {
 }
 .section-lifted {
   padding-top: 0;
+  /* Keeps the lifted content's negative margin inside this section, so it overlaps the band above. */
+  display: flow-root;
 }
 .lift-panel {
   border-radius: 22px;

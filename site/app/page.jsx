@@ -11,7 +11,7 @@ import { SectionHead } from '../components/Sections';
 import { useT } from '../components/i18n';
 
 const ASSURE = [
-  { icon: 'handshake', title: 'Free consultation', text: 'A free call to understand how you work today and where time and money are lost.' },
+  { icon: 'handshake', title: 'Free consultation', text: 'Reach us by phone, email or WhatsApp' },
   { icon: 'sparkles', title: 'Free trial', text: 'Try any product free. No card needed.' },
   { icon: 'wallet', title: 'Plans from ₹99/month', text: 'Pay by UPI, card or net banking' },
   { icon: 'language', title: 'Your language', text: 'English, Tamil, Hindi, Telugu, Kannada and Malayalam.' },
