@@ -107,13 +107,9 @@ const PrintGuide = ({ guide }) => {
   return (
     <Box sx={{ bgcolor: '#fff', color: '#0f172a', '@page': { size: 'A4', margin: '14mm' } }}>
       <Box sx={{ minHeight: '250mm', display: 'flex', flexDirection: 'column', justifyContent: 'center', pageBreakAfter: 'always', breakAfter: 'page' }}>
-        <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 6 }}>
-          <Box component="img" src="/logo.png" alt="" sx={{ width: 56, height: 56 }} />
-          <Box>
-            <Typography sx={{ fontWeight: 800, fontSize: 24 }}>MySuccess</Typography>
-            <Typography sx={{ color: '#64748b', fontSize: 14, mt: -0.5 }}>Technologies</Typography>
-          </Box>
-        </Stack>
+        <Box sx={{ mb: 6 }}>
+          <Box component="img" src="/logo-full.png" alt="MySuccess Technologies" sx={{ display: 'block', width: 220, height: 'auto' }} />
+        </Box>
         <Box sx={{ width: 80, height: 8, borderRadius: 4, bgcolor: guide.color, mb: 3 }} />
         <Typography sx={{ fontWeight: 900, fontSize: 44, lineHeight: 1.1 }}>{guide.heading}</Typography>
         <Typography sx={{ fontSize: 18, color: '#475569', mt: 2, maxWidth: 560, lineHeight: 1.5 }}>{tx(guide.summary)}</Typography>

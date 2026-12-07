@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 import "react-toastify/dist/ReactToastify.css";
@@ -18,7 +19,18 @@ watchSession(axios);
 // A partner's signup link (?ref=CODE) is remembered for registration.
 capturePartnerRef();
 
+/** Fades out the loading screen from index.html once the app has drawn its first screen. */
+const useHideBootScreen = () =>
+  useEffect(() => {
+    const boot = document.getElementById("boot");
+    if (!boot) return;
+    boot.classList.add("gone");
+    const timer = setTimeout(() => boot.remove(), 300);
+    return () => clearTimeout(timer);
+  }, []);
+
 function App() {
+  useHideBootScreen();
   return (
     <ThemeProvider>
       <ThemeMui>
