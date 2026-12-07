@@ -26,10 +26,9 @@ export default function AboutPage() {
         )}
       />
 
-      <section className="section section-ivory">
+      <section className="section section-ivory section-lifted">
         <div className="container">
-          <SectionHead eyebrow={t('What we build')} title={t('Our products')} />
-          <div className="grid grid-3">
+          <div className="grid grid-3 lift">
             {PRODUCTS.map((p, i) => (
               <div key={p.id} className="reveal" style={{ '--d': `${(i % 3) * 0.1}s` }}>
                 <article className="royal-card">
