@@ -141,7 +141,7 @@ export default function ServicesPage() {
         eyebrow={t('Our products')}
         title={t('Software for the work you already do')}
         intro={t(
-          'Moi accounting for functions, bookings for marriage halls, office tools for schools, custom software for any business, and healthcare software on the way. Each one works in your language, on any phone or computer.',
+          'Moi accounting for functions, bookings for marriage halls, office tools for schools, custom software for any business, and healthcare software on the way. Each one works in six languages and on any device.',
         )}
       >
         <ul className="included">

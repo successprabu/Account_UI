@@ -13,7 +13,8 @@ const FIRST_PATH = typeof window !== 'undefined' ? window.location.pathname.repl
 const PublicPage = ({ fallback }) => {
   const { pathname, search, hash } = useLocation();
   const here = pathname.replace(/\/+$/, '') || '/';
-  const servedByApp = here === FIRST_PATH;
+  // In tests (no server) the old screen is always shown.
+  const servedByApp = here === FIRST_PATH || import.meta.env.MODE === 'test';
   useEffect(() => {
     if (!servedByApp) window.location.assign(`${pathname}${search}${hash}`);
   }, [servedByApp, pathname, search, hash]);
