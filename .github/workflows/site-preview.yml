@@ -56,9 +56,16 @@ jobs:
           (cd dist && node server.js &) 
           npx --yes wait-on@8 http://localhost:8080 --timeout 60000
           node scripts/site-shots.mjs
-      - uses: actions/upload-artifact@v4
+      - name: Put the screenshots on the site-previews branch (shots/<branch>/)
         if: always()
-        with:
-          name: site-preview
-          path: shots
-          retention-days: 7
+        run: |
+          BR="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"; DIR="shots-out/${BR//\//-}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin site-previews >/dev/null; then
+            git fetch -q origin site-previews && git worktree add -q prev origin/site-previews && (cd prev && git checkout -q -B site-previews)
+          else
+            git worktree add -q --orphan -b site-previews prev
+          fi
+          rm -rf "prev/${DIR#shots-out/}" && mkdir -p "prev/${DIR#shots-out/}" && cp shots/* "prev/${DIR#shots-out/}/"
+          cd prev && git add -A && git commit -qm "Screenshots for $BR (${GITHUB_SHA::7})" && git push -q origin site-previews

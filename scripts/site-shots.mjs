@@ -27,10 +27,10 @@ for (const lang of ['en', 'ta']) {
       await page.goto(BASE + path, { waitUntil: 'networkidle' });
       log.push(`[${lang} ${name}] ${path} loaded in ${Date.now() - t0} ms, title: ${await page.title()}`);
       await page.waitForTimeout(1200);
-      await page.screenshot({ path: `shots/${slug}-${name}-${lang}-top.png` });
+      await page.screenshot({ path: `shots/${slug}-${name}-${lang}-top.jpg`, type: 'jpeg', quality: 72 });
       await page.evaluate(() => document.querySelectorAll('.reveal, .steps').forEach((e) => e.classList.add('in-view')));
       await page.waitForTimeout(1000);
-      await page.screenshot({ path: `shots/${slug}-${name}-${lang}-full.png`, fullPage: true });
+      await page.screenshot({ path: `shots/${slug}-${name}-${lang}-full.jpg`, type: 'jpeg', quality: 72, fullPage: true });
     }
     await ctx.close();
   }
@@ -42,11 +42,11 @@ for (const lang of ['en', 'ta']) {
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await page.locator('.site-header .btn-gold').first().click();
   await page.waitForTimeout(400);
-  await page.screenshot({ path: 'shots/menu-demo.png' });
+  await page.screenshot({ path: 'shots/menu-demo.jpg', type: 'jpeg', quality: 72 });
   await page.keyboard.press('Escape');
   await page.locator('.ask-btn').click();
   await page.waitForTimeout(600);
-  await page.screenshot({ path: 'shots/chat.png' });
+  await page.screenshot({ path: 'shots/chat.jpg', type: 'jpeg', quality: 72 });
   await ctx.close();
 }
 await browser.close();

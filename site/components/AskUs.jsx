@@ -112,7 +112,7 @@ export default function AskUs() {
       {open && (
         <section className="chat" aria-label="MySuccess help chat">
           <div className="chat-head">
-            <img src="/logo-mark.webp" alt="" width="48" height="28" />
+            <img src="/logo-mark.webp" alt="" width="32" height="29" />
             <div>
               <b>MySuccess</b>
               <small>{ai ? t('Ask us anything') : t('Quick answers')}</small>
