@@ -130,7 +130,7 @@ function Chat({ hall }) {
       {open && (
         <section className="chat" aria-label="MySuccess help chat">
           <div className="chat-head">
-            <img src="/logo-mark.webp" alt="" width="32" height="29" />
+            <img src="/logo-mark.webp" alt="" width="27" height="29" />
             <div>
               <b>MySuccess</b>
               <small>{hall ? `${t('Find and book a hall')} · AI` : ai ? t('Ask us anything') : t('Quick answers')}</small>

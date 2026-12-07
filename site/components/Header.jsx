@@ -127,7 +127,7 @@ export default function Header() {
       <header className={`site-header${scrolled || open ? ' scrolled' : ''}`}>
         <div className="container">
           <SmartLink href="/" className="brand" aria-label="MySuccess Technologies, home">
-            <img src="/logo-mark.webp" alt="" width="40" height="37" />
+            <img src="/logo-mark.webp" alt="" width="34" height="37" />
             <span className="brand-name">
               <b className="gold-text">MySuccess</b>
               <small>TECHNOLOGIES</small>

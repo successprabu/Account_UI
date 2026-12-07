@@ -283,7 +283,7 @@ p {
   flex-shrink: 0;
 }
 .brand img {
-  width: 40px;
+  width: 34px;
   height: 37px;
   object-fit: contain;
 }
@@ -1629,9 +1629,12 @@ p {
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 40px;
 }
-.footer-brand img {
-  width: 210px;
-  height: auto;
+.footer-logo img {
+  width: 44px !important;
+  height: 48px !important;
+}
+.footer-logo .brand-name b {
+  font-size: 26px;
 }
 .footer-brand p {
   max-width: 320px;
@@ -1788,7 +1791,7 @@ html:not(.js) .reveal {
     display: none;
   }
   .brand img {
-    width: 34px;
+    width: 29px;
     height: 31px;
   }
   .header-actions .hide-sm {
@@ -1878,7 +1881,7 @@ html:not(.js) .reveal {
   border-bottom: 1px solid rgba(243, 210, 122, 0.3);
 }
 .chat-head img {
-  width: 32px;
+  width: 27px;
   height: 29px;
   object-fit: contain;
 }
