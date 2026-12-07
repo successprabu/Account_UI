@@ -8,7 +8,7 @@ const GA_ID = 'G-XSPBHR3HSZ';
 // scripts/site-merge.mjs adds the full SEO head per page (canonical link, share card, structured data).
 export const metadata = {
   ...metaFor('/'),
-  icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/logo.png', type: 'image/png' }], apple: '/logo.png' },
+  icons: { icon: [{ url: '/favicon-badge.ico', sizes: 'any' }, { url: '/logo-badge.png', type: 'image/png' }], apple: '/logo-badge.png' },
   manifest: '/manifest.json',
 };
 

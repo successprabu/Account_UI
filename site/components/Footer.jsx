@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <span className="brand footer-logo">
-              <img src="/logo-mark.webp" alt="" width="44" height="48" />
+              <img src="/logo-badge.webp" alt="" width="44" height="48" />
               <span className="brand-name">
                 <b className="gold-text">MySuccess</b>
                 <small>TECHNOLOGIES</small>
