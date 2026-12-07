@@ -5,12 +5,13 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "vite build",
-    "postbuild": "node scripts/seo-build.mjs && node scripts/copy-build.mjs",
+    "build": "vite build && next build site",
+    "postbuild": "node scripts/seo-build.mjs && node scripts/site-merge.mjs && node scripts/copy-build.mjs",
     "preview": "vite preview",
     "lint": "eslint src",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "dev:site": "next dev site -p 3001"
   },
   "dependencies": {
     "@emotion/react": "^11.12.0",
@@ -31,6 +32,7 @@
     "i18next": "^23.11.5",
     "jspdf": "^2.5.1",
     "jwt-decode": "^4.0.0",
+    "next": "^14.2.25",
     "qrcode.react": "^4.1.0",
     "react": "^18.3.1",
     "react-bootstrap": "^2.10.2",

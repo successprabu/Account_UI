@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Rootlayout from "./components/common/Rootlayout";
 import Home from "./components/screen/Home";
 import PageLoader from "./components/common/PageLoader";
+import PublicPage from "./components/common/PublicPage";
 import SupportChat from "./components/public/SupportChat";
 import { PageTracker } from "./utils/analytics";
 // import Registration from "./components/screen/Registration";
@@ -175,7 +176,7 @@ const Router = () => {
         <Route path="services/inprogress" element={<InProgress />} />
         <Route path="services/contactus" element={<ContactUs />} />
         <Route path="try-translation" element={<TranslationDemo />} />
-        <Route index element={<Home />} />
+        <Route index element={<PublicPage fallback={<Home />} />} />
         <Route path="unauthorized" element={<Unauthorized />} />
         <Route path="about" element={<AboutUs />} />
         <Route path="privacy" element={<PrivacyPolicy />} />
