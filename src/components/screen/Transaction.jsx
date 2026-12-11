@@ -46,6 +46,8 @@ import { SlipPrinterCard, useSlipPrinter } from "../moitech/SlipPrinter";
 import PrintOutlinedIcon from "@mui/icons-material/PrintOutlined";
 
 const TEXT_FIELDS = ["villageName", "name", "initial", "remarks"];
+// Counter mode: one tap for the usual moi amounts.
+const QUICK_AMOUNTS = [101, 201, 501, 1001, 2001, 5001];
 const SUGGEST_LANGS = new Set(["ta", "hi", "ml", "te", "kn"]);
 
 const readUser = () => {
@@ -111,6 +113,23 @@ const Transaction = () => {
   const { sides, side, setSide } = useSide(currentFunction);
   const [dup, setDup] = useState(null);
   const slip = useSlipPrinter(currentFunction);
+  // Counter mode: big type, only the fields needed at the counter, quick amount buttons. Kept on this device.
+  const [counter, setCounterState] = useState(() => {
+    try {
+      return localStorage.getItem("digimoi-counter") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const setCounter = (on) => {
+    setCounterState(on);
+    try {
+      localStorage.setItem("digimoi-counter", on ? "1" : "0");
+    } catch {
+      /* ignore */
+    }
+  };
+  const bigSx = counter ? { "& .MuiInputBase-input": { fontSize: 22, py: 1.6 }, "& .MuiInputLabel-root": { fontSize: 17 } } : undefined;
 
   const villageNameRef = useRef(null);
   const nameRef = useRef(null);
@@ -361,6 +380,11 @@ const Transaction = () => {
         breadcrumbs={[{ label: t("dashboard"), to: "/dashboard" }, { label: t("addTransaction") }]}
         actions={
           <>
+            <FormControlLabel
+              control={<Switch checked={counter} onChange={(e) => setCounter(e.target.checked)} />}
+              label={<Typography fontWeight={700}>{tx("Counter mode")}</Typography>}
+              sx={{ mr: 1 }}
+            />
             <VoiceEntryButton
               language={i18n.language}
               onFill={(v) =>
@@ -402,26 +426,52 @@ const Transaction = () => {
           <Card component={motion.div} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} sx={{ p: { xs: 2, md: 3 } }}>
             <Grid container spacing={2}>
               <Grid item xs={12} md={6}>
-                <EntryField label={t("village")} placeholder={t("enter_village")} required autoFocus {...fieldProps("villageName", villageNameRef, nameRef)} />
+                <EntryField label={t("village")} placeholder={t("enter_village")} required autoFocus sx={bigSx} {...fieldProps("villageName", villageNameRef, nameRef)} />
               </Grid>
               <Grid item xs={12} md={6}>
-                <EntryField label={t("name")} placeholder={t("enter_name")} required {...fieldProps("name", nameRef, initialRef)} />
+                <EntryField label={t("name")} placeholder={t("enter_name")} required sx={bigSx} {...fieldProps("name", nameRef, initialRef)} />
               </Grid>
               <Grid item xs={12} sm={4}>
-                <EntryField label={t("initial")} placeholder={t("enter_initial")} {...fieldProps("initial", initialRef, oldAmountRef)} />
+                <EntryField label={t("initial")} placeholder={t("enter_initial")} sx={bigSx} {...fieldProps("initial", initialRef, counter ? newAmountRef : oldAmountRef)} />
               </Grid>
-              <Grid item xs={6} sm={4}>
-                <EntryField label={t("oldAmount")} placeholder={t("enter_amount")} {...amountProps("oldAmount", oldAmountRef, newAmountRef)} />
+              {!counter && (
+                <Grid item xs={6} sm={4}>
+                  <EntryField label={t("oldAmount")} placeholder={t("enter_amount")} {...amountProps("oldAmount", oldAmountRef, newAmountRef)} />
+                </Grid>
+              )}
+              <Grid item xs={counter ? 12 : 6} sm={counter ? 8 : 4}>
+                <EntryField label={counter ? t("amount", { defaultValue: "Amount" }) : t("newAmount")} placeholder={t("enter_amount")} sx={bigSx} {...amountProps("newAmount", newAmountRef, counter ? saveRef : phoneNoRef)} />
               </Grid>
-              <Grid item xs={6} sm={4}>
-                <EntryField label={t("newAmount")} placeholder={t("enter_amount")} {...amountProps("newAmount", newAmountRef, phoneNoRef)} />
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                <EntryField label={t("mobile")} placeholder={t("enter_mobile")} type="tel" inputProps={{ inputMode: "numeric" }} {...fieldProps("phoneNo", phoneNoRef, remarksRef)} />
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                <EntryField label={t("remarks")} placeholder={t("enter_remarks")} {...fieldProps("remarks", remarksRef, saveRef)} />
-              </Grid>
+              {counter && (
+                <Grid item xs={12}>
+                  <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap aria-label={tx("Quick amounts")}>
+                    {QUICK_AMOUNTS.map((a) => (
+                      <Button
+                        key={a}
+                        variant={Number(formData.newAmount) === a ? "contained" : "outlined"}
+                        onClick={() => {
+                          setFormData((f) => ({ ...f, newAmount: a }));
+                          setErrors((er) => ({ ...er, newAmount: undefined, amount: undefined }));
+                          setTimeout(() => saveRef.current?.focus(), 30);
+                        }}
+                        sx={{ minWidth: 88, fontSize: 18, fontWeight: 800, py: 1 }}
+                      >
+                        ₹{a.toLocaleString("en-IN")}
+                      </Button>
+                    ))}
+                  </Stack>
+                </Grid>
+              )}
+              {!counter && (
+                <>
+                  <Grid item xs={12} sm={6}>
+                    <EntryField label={t("mobile")} placeholder={t("enter_mobile")} type="tel" inputProps={{ inputMode: "numeric" }} {...fieldProps("phoneNo", phoneNoRef, remarksRef)} />
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <EntryField label={t("remarks")} placeholder={t("enter_remarks")} {...fieldProps("remarks", remarksRef, saveRef)} />
+                  </Grid>
+                </>
+              )}
             </Grid>
 
             {errors.amount && !errors.oldAmount && !errors.newAmount && (
@@ -461,7 +511,7 @@ const Transaction = () => {
                   component={motion.button}
                   whileTap={{ scale: 0.97 }}
                   startIcon={isSaving ? <CircularProgress size={18} color="inherit" /> : <SaveOutlinedIcon />}
-                  sx={{ px: 4 }}
+                  sx={counter ? { px: 6, py: 1.6, fontSize: 20 } : { px: 4 }}
                 >
                   {isSaving ? t("processing_your_request") : t("save")}
                 </Button>

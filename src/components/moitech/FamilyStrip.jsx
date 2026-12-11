@@ -11,6 +11,16 @@ import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import DiamondOutlinedIcon from '@mui/icons-material/DiamondOutlined';
 import { useTx } from '../../language/site';
+import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
+import SummaryCardDialog from './SummaryCardDialog';
+
+const readFunctionId = () => {
+  try {
+    return JSON.parse(localStorage.getItem('user'))?.functionId || 0;
+  } catch (e) {
+    return 0;
+  }
+};
 
 /** Moitech dashboard: thank givers, family live link, and a reminder of functions to attend this week (owner). */
 const FamilyStrip = ({ role }) => {
@@ -18,6 +28,7 @@ const FamilyStrip = ({ role }) => {
   const [link, setLink] = useState(false);
   const [gold, setGold] = useState(false);
   const [due, setDue] = useState(0);
+  const [card, setCard] = useState(false);
 
   useEffect(() => {
     if (role === 'NU') return;
@@ -39,9 +50,11 @@ const FamilyStrip = ({ role }) => {
         <Button variant="outlined" startIcon={<MenuBookOutlinedIcon />} component={RouterLink} to="/moi-book">{tx('Moi book')}</Button>
         <Button variant="outlined" color="warning" startIcon={<DiamondOutlinedIcon />} onClick={() => setGold(true)}>{tx('Gold value')}</Button>
         {role !== 'NU' && <Button variant="outlined" color="inherit" startIcon={<EventOutlinedIcon />} component={RouterLink} to="/moi-return">{tx('Moi to return')}</Button>}
+        {role !== 'NU' && <Button variant="outlined" color="secondary" startIcon={<ImageOutlinedIcon />} onClick={() => setCard(true)}>{tx('Summary card')}</Button>}
       </Stack>
       <FamilyLinkDialog open={link} onClose={() => setLink(false)} />
       <GoldValueDialog open={gold} onClose={() => setGold(false)} />
+      <SummaryCardDialog open={card} onClose={() => setCard(false)} functionId={readFunctionId()} />
     </>
   );
 };
