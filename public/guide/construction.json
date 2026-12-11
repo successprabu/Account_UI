@@ -266,6 +266,22 @@
         {
           "title": "Plans and support",
           "text": "The first month is free. After that the Construction App is ₹399 a month or ₹3,990 a year (you save ₹798). Message us on WhatsApp at +91 80503 86769 and we send you a UPI payment link. We are happy to help you set up your sites, Monday to Saturday, 9 AM to 8 PM."
+        },
+        {
+          "title": "Help & support",
+          "text": "Open Help & support in the app menu. Choose what it is about, write a short subject and what happened, and tap Send request. Our team replies on the same screen and you get a notification.",
+          "points": [
+            "For something urgent, the same screen has our phone, WhatsApp and email."
+          ]
+        },
+        {
+          "title": "Community",
+          "text": "Open Community in the app menu to see posts from everyone using the MySuccess app. Tap + to post: write something and add up to 4 photos from the camera or gallery. Share progress photos of your sites.",
+          "points": [
+            "Tap the heart to like a post and open it to comment. The person who posted gets a notification.",
+            "Use ⋮ on a post to report it or block a person; you will not see their posts or comments again.",
+            "Be kind and share only photos you are allowed to share. Posts reported by several people are hidden and reviewed by our team."
+          ]
         }
       ]
     }

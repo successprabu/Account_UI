@@ -104,7 +104,9 @@ export const drawSummary = (canvas, d, L, showAmounts = true) => {
     y += 180;
   }
 
-  const top = (d.topVillages || []).slice(0, H - y > 330 ? 5 : 3);
+  // As many top villages as fit above the thank-you line (the header takes 50px, each row 46px).
+  const room = Math.floor((H - 200 - (y + 80)) / 46) + 1;
+  const top = room > 0 ? (d.topVillages || []).slice(0, Math.min(5, room)) : [];
   if (top.length) {
     ctx.textAlign = 'left';
     ctx.fillStyle = GOLD;

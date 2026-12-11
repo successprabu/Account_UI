@@ -2,7 +2,7 @@
   "id": "moitech",
   "title": "DigiMoi",
   "heading": "DigiMoi user guide",
-  "summary": "Record every moi (gift) at your function: helpers record from their own phones or guests write their own by QR, thank every giver on WhatsApp, share live totals with family, and keep track of the moi you have to return.",
+  "summary": "Record every moi (gift) at your function: helpers record from their own phones or guests write their own by QR, print a slip for each giver, thank every giver on WhatsApp with their own receipt, share live totals and a summary card with family, and keep track of the moi you have to return.",
   "color": "#6366f1",
   "sections": [
     {
@@ -13,7 +13,8 @@
           "img": "01-register.jpg",
           "text": "Open the website, click Try Demo and choose DigiMoi. Your account is free for 7 days.",
           "points": [
-            "Fill in your name and mobile number, tap Send OTP and enter the code you receive. Choose a password and tap Register."
+            "Fill in your name and mobile number, tap Send OTP and enter the code you receive. Choose a password and tap Register.",
+            "The free trial is for the admin login only (no helper logins), one function and up to 300 entries. See Terms and conditions on the website for details."
           ]
         },
         {
@@ -85,6 +86,24 @@
             "Their name. Add the surname, mobile and remarks if you have them.",
             "New Amount is the moi given today. Old Amount is for a moi you are returning from an earlier function.",
             "Tap Save. The entry appears under Recently Saved Transaction with the running total."
+          ]
+        },
+        {
+          "title": "Counter mode for a busy counter",
+          "text": "On New Receipt, switch on Counter mode at the top. The screen shows only village, name and amount in large letters, with one-tap buttons for ₹101, ₹201, ₹501, ₹1,001, ₹2,001 and ₹5,001 and a big Save button.",
+          "points": [
+            "On the website, press Enter after the amount to save.",
+            "Old amount, mobile and remarks are hidden; switch Counter mode off to use them. Each phone or computer remembers the setting."
+          ]
+        },
+        {
+          "title": "Print a receipt slip",
+          "img": "36-receipt-slip.jpg",
+          "text": "Give each giver a printed slip with the function, their name and village, the moi and a thank-you. After saving, tap Print slip on the last entry, or switch on Print a slip after each save.",
+          "points": [
+            "Choose 58 mm or 80 mm paper and use Test print once to pick the printer.",
+            "On a computer, use any USB receipt printer. On an Android phone with a Bluetooth printer, install RawBT or the printer maker's print app, then choose that printer in the print window.",
+            "Tamil and the other languages print correctly."
           ]
         },
         {
@@ -209,7 +228,11 @@
         {
           "title": "Invitations and RSVP",
           "text": "Open Transactions → Invitations. Share the invitation on WhatsApp or print its QR. Guests reply coming or not, with how many people, so you know how many to cook for.",
-          "img": "28-invitations.jpg"
+          "img": "28-invitations.jpg",
+          "points": [
+            "Invite from your contacts: tap Pick contacts, choose people, then tap Send next to each name. WhatsApp opens with Dear name and the invitation. Sent people are ticked.",
+            "On a computer without a contact picker, choose a contacts file (.vcf) exported from your phone or Google Contacts."
+          ]
         }
       ]
     },
@@ -247,6 +270,7 @@
           "text": "Open Transactions → Thank givers. Tap Send next: WhatsApp opens with the giver's name and amount filled in. Send, come back, and tap Send next again.",
           "points": [
             "Choose Tamil or English and edit the message once; it is used for everyone.",
+            "Each message ends with the giver's own digital moi receipt: a page with your function, their name, amount, receipt number and time, which they can save or print.",
             "Only givers with a mobile number are listed."
           ],
           "img": "24-thank.jpg"
@@ -254,7 +278,29 @@
         {
           "title": "Print the moi book and thank-you cards",
           "text": "Open Transactions → Moi book. Print the list village by village with old and new moi and totals, like the family notebook. Print thank-you cards for every giver, with or without the amount.",
-          "img": "25-moi-book.jpg"
+          "img": "25-moi-book.jpg",
+          "points": [
+            "The printed moi book now starts with a decorated front page; see the next step."
+          ]
+        },
+        {
+          "title": "Front page of the moi book",
+          "img": "38-moi-book-cover.jpg",
+          "text": "On the Moi book screen, fill in Front page: the function, groom and bride, date, venue and 'with best compliments from'. Choose the symbol at the top (உ Pillaiyar suzhi, lamp, ஓம், cross, crescent or none) and add a couple photo if you like.",
+          "points": [
+            "Names, date and venue are filled in from your function; change anything you like. The preview shows the page as it will print.",
+            "Show totals adds the number of givers, villages and the total moi.",
+            "In the app, tap Preview to see it; it prints as the first page of the moi book PDF."
+          ]
+        },
+        {
+          "title": "Share the function summary card",
+          "img": "37-summary-card.jpg",
+          "text": "On the dashboard tap Summary card (in the app: Family tools → Summary card). It makes a picture of your function with the total moi, guests, villages, cash and online, gold and the top villages, to share on WhatsApp or Status.",
+          "points": [
+            "Switch off Show amounts to share the guest count without the money.",
+            "Tap Share, or Download on a computer."
+          ]
         },
         {
           "title": "Gold value",
@@ -270,17 +316,25 @@
           "title": "Plan the moi you will give",
           "text": "When you get an invitation, open Moi to return and tap Add invitation. As you type the name, DigiMoi shows what that person gave at your functions and what you gave them before.",
           "points": [
+            "Tap From contacts to fill in the name and mobile from your phone.",
             "Tap Remind me to add the date to your Google Calendar.",
             "After the function tap Mark given; it is added to Moi we gave."
           ],
           "img": "29-moi-return.jpg"
         },
         {
+          "title": "Reminders on your phone",
+          "text": "With the Android app, you get a notification at about 8 AM the day before and 3 days before each function in Moi to return, with the moi you planned to give. Tap it to open Moi to return.",
+          "points": [
+            "In Moi we gave, From contacts fills in a person from your phone too."
+          ]
+        },
+        {
           "title": "Import old moi notebooks",
           "text": "Open Old moi notebooks, add a past function, then add photos of its notebook pages. AI reads the entries; check them and tap Save entries. Moi to return then knows who gave what, even years ago.",
           "points": [
             "Comes with the Standard and Premium plans.",
-            "These entries do not count toward the free plan's 100 entries."
+            "These entries do not count toward the free trial's 300 entries."
           ],
           "img": "30-old-notebooks.jpg"
         }
@@ -316,15 +370,51 @@
         {
           "title": "Choose a plan",
           "img": "19-pricing.jpg",
-          "text": "The first 7 days are free with up to 100 entries. Then choose Standard (₹99 a month) or Premium (₹199 a month) on the Pricing page, DigiMoi tab. Pay once, or use AutoPay.",
+          "text": "The first 7 days are free: admin only, one function and up to 300 entries. Then choose Standard (₹99 a month) or Premium (₹199 a month) on the Pricing page, DigiMoi tab, for unlimited functions, helpers and entries. Pay once, or use AutoPay.",
           "points": [
             "Only one function this year? When the free limit is reached you can pay ₹299 once for that function instead: unlimited entries until 60 days after the function."
+          ]
+        },
+        {
+          "title": "After you pay",
+          "text": "Your plan switches on as soon as the payment goes through. Open My plan & billing to see the plan and the date it ends.",
+          "points": [
+            "If money was taken but the plan did not change, open My plan & billing: it checks with Razorpay and switches the plan on by itself.",
+            "If it still shows a message with a payment id, send that id to us through Help & support."
           ]
         },
         {
           "title": "Earn as a DigiMoi partner",
           "text": "Printers, function organisers, halls and shops can open Partner dashboard and apply. Once approved you get a code, a link and a QR. Families who sign up from it are counted for you, and you earn a share of what they pay.",
           "img": "31-partner.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Help, community and free tools",
+      "steps": [
+        {
+          "title": "Help & support",
+          "text": "Open Help & support in the menu. Choose what it is about, write a short subject and what happened, and tap Send request. Our team replies on the same screen, usually within one working day, and you get a notification in the app.",
+          "points": [
+            "Your requests and our replies are listed below the form. Tap Close request when it is solved.",
+            "For something urgent, the same screen has our phone, WhatsApp and email."
+          ]
+        },
+        {
+          "title": "Community",
+          "text": "Open Community in the app menu to see posts from everyone using the MySuccess app. Tap + to post: write something and add up to 4 photos from the camera or gallery.",
+          "points": [
+            "Tap the heart to like a post and open it to comment. The person who posted gets a notification.",
+            "Use ⋮ on a post to report it or block a person; you will not see their posts or comments again.",
+            "Be kind and share only photos you are allowed to share. Posts reported by several people are hidden and reviewed by our team.",
+            "Community is in the Android app only."
+          ]
+        },
+        {
+          "title": "Free moi calculator",
+          "img": "39-moi-calculator.jpg",
+          "text": "Share mysuccessai.in/moi-calculator with friends and family. It suggests how much moi to return for what someone gave years ago, in the usual amounts ending in 1, and adds up a page of a moi notebook. No sign-in needed."
         }
       ]
     }
