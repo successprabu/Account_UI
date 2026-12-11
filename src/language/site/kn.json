@@ -1656,5 +1656,18 @@
   "/year": "/ವರ್ಷ",
   "Try any product free. No card needed.": "ಯಾವುದೇ ಪ್ರಾಡಕ್ಟ್ ಅನ್ನು ಉಚಿತವಾಗಿ ಪ್ರಯತ್ನಿಸಿ. ಕಾರ್ಡ್ ಬೇಕಿಲ್ಲ.",
   "Pay by UPI, card or net banking": "UPI, ಕಾರ್ಡ್ ಅಥವಾ ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್ ಮೂಲಕ ಪಾವತಿಸಿ",
-  "Up to {{n}} guests": "{{n}} ಅತಿಥಿಗಳವರೆಗೆ"
+  "Up to {{n}} guests": "{{n}} ಅತಿಥಿಗಳವರೆಗೆ",
+  "Admin only (1 user)": "ಅಡ್ಮಿನ್ ಮಾತ್ರ (1 ಬಳಕೆದಾರ)",
+  "1 function": "1 ಕಾರ್ಯಕ್ರಮ",
+  "Up to 300 entries": "300 ಎಂಟ್ರಿಗಳವರೆಗೆ",
+  "Helper users": "ಸಹಾಯಕ ಬಳಕೆದಾರರು",
+  "Unlimited functions and helper users": "ಅನಿಯಮಿತ ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಸಹಾಯಕ ಬಳಕೆದಾರರು",
+  "Free trial: 7 days, admin only (1 user), 1 function and up to 300 entries.": "ಉಚಿತ ಟ್ರಯಲ್: 7 ದಿನಗಳು, ಅಡ್ಮಿನ್ ಮಾತ್ರ (1 ಬಳಕೆದಾರ), 1 ಕಾರ್ಯಕ್ರಮ ಮತ್ತು 300 ಎಂಟ್ರಿಗಳವರೆಗೆ.",
+  "The free trial is for one function": "ಉಚಿತ ಟ್ರಯಲ್ ಒಂದು ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಮಾತ್ರ",
+  "The free trial is for the admin only": "ಉಚಿತ ಟ್ರಯಲ್ ಅಡ್ಮಿನ್‌ಗೆ ಮಾತ್ರ",
+  "Use DigiMoi free for 7 days: the admin login only, one function and up to 300 entries. No card needed. Choose a plan anytime for more functions, helper users and unlimited entries.": "DigiMoi ಅನ್ನು 7 ದಿನಗಳು ಉಚಿತವಾಗಿ ಬಳಸಿ: ಅಡ್ಮಿನ್ ಲಾಗಿನ್ ಮಾತ್ರ, ಒಂದು ಕಾರ್ಯಕ್ರಮ, 300 ಎಂಟ್ರಿಗಳವರೆಗೆ. ಕಾರ್ಡ್ ಬೇಕಿಲ್ಲ. ಹೆಚ್ಚಿನ ಕಾರ್ಯಕ್ರಮಗಳು, ಸಹಾಯಕ ಬಳಕೆದಾರರು, ಅನಿಯಮಿತ ಎಂಟ್ರಿಗಳಿಗಾಗಿ ಯಾವಾಗ ಬೇಕಾದರೂ ಪ್ಲಾನ್ ಆಯ್ಕೆಮಾಡಿ.",
+  "The free trial is for one function. Choose a plan to add more functions. Your saved function and its receipts stay as they are.": "ಉಚಿತ ಟ್ರಯಲ್ ಒಂದು ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಮಾತ್ರ. ಹೆಚ್ಚಿನ ಕಾರ್ಯಕ್ರಮ ಸೇರಿಸಲು ಪ್ಲಾನ್ ಆಯ್ಕೆಮಾಡಿ. ಉಳಿಸಿದ ಕಾರ್ಯಕ್ರಮ ಮತ್ತು ಅದರ ರಸೀದಿಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ.",
+  "The free trial is for the admin only. Choose a plan to add helper users.": "ಉಚಿತ ಟ್ರಯಲ್ ಅಡ್ಮಿನ್‌ಗೆ ಮಾತ್ರ. ಸಹಾಯಕ ಬಳಕೆದಾರರನ್ನು ಸೇರಿಸಲು ಪ್ಲಾನ್ ಆಯ್ಕೆಮಾಡಿ.",
+  "Last updated": "ಕೊನೆಯ ನವೀಕರಣ",
+  "MySuccess Technologies": "MySuccess Technologies"
 }

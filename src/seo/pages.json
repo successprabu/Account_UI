@@ -46,5 +46,9 @@
   "/privacy": {
     "title": "Privacy Policy | MySuccess Technologies",
     "description": "How MySuccess collects, uses and protects your data."
+  },
+  "/terms": {
+    "title": "Terms and Conditions | MySuccess Technologies",
+    "description": "Terms for using DigiMoi, Mahal Management, the Construction App and other MySuccess products, including free trial limits, payments and refunds."
   }
 }

@@ -25,12 +25,12 @@ const moitechPlans = (cycle) => [
     period: cycle === 'monthly' ? '7 days free trial' : 'year free',
     description: 'Perfect for getting started',
     features: [
-      [true, 'Basic features access'],
-      [true, 'Up to 100 transactions'],
+      [true, 'Admin only (1 user)'],
+      [true, '1 function'],
+      [true, 'Up to 300 entries'],
       [true, 'Standard support'],
+      [false, 'Helper users'],
       [false, 'Advanced analytics'],
-      [false, 'Priority support'],
-      [false, 'Custom integrations'],
     ],
     buttonText: 'Start Free Trial',
   },
@@ -43,7 +43,7 @@ const moitechPlans = (cycle) => [
     popular: true,
     description: 'Most popular for growing businesses',
     features: [
-      [true, 'All Free features'],
+      [true, 'Unlimited functions and helper users'],
       [true, 'Unlimited transactions'],
       [true, 'Advanced analytics'],
       [true, 'Email support'],
@@ -176,7 +176,7 @@ const faqs = (product) => [
         ? 'Register your mahal and use every feature free for one month. No card needed. Choose monthly or yearly when you are ready.'
         : product === 'construction'
         ? 'Install the app, pick Construction and tap Sign up. Every feature is free for one month. No card needed. Then choose monthly or yearly.'
-        : 'Start with 7 days free access to all features. No credit card required. Upgrade anytime during or after trial.',
+        : 'Use DigiMoi free for 7 days: the admin login only, one function and up to 300 entries. No card needed. Choose a plan anytime for more functions, helper users and unlimited entries.',
   },
   { q: 'Can I change plans later?', a: 'Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately.' },
   { q: 'What payment methods do you accept?', a: 'We accept all major credit/debit cards, UPI, Net Banking, and mobile wallets through Razorpay.' },
@@ -322,6 +322,12 @@ export default function PricingPage() {
               </article>
             ))}
           </div>
+          {product === 'moitech' && (
+            <p className="center plan-terms">
+              {t('Free trial: 7 days, admin only (1 user), 1 function and up to 300 entries.')}{' '}
+              <SmartLink href="/terms#digimoi">{t('Terms and conditions')}</SmartLink>
+            </p>
+          )}
           {me && (
             <p className="center manage">
               <a className="btn btn-text" href="/checkout">

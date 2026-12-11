@@ -158,12 +158,12 @@ const PricingPage = () => {
       icon: <WbSunnyIcon />,
       popular: false,
       features: [
-        { included: true, text: 'Basic features access' },
-        { included: true, text: 'Up to 100 transactions' },
+        { included: true, text: 'Admin only (1 user)' },
+        { included: true, text: '1 function' },
+        { included: true, text: 'Up to 300 entries' },
         { included: true, text: 'Standard support' },
-        { included: false, text: 'Advanced analytics' },
-        { included: false, text: 'Priority support' },
-        { included: false, text: 'Custom integrations' }
+        { included: false, text: 'Helper users' },
+        { included: false, text: 'Advanced analytics' }
       ],
       buttonText: 'Start Free Trial',
       description: 'Perfect for getting started'
@@ -178,7 +178,7 @@ const PricingPage = () => {
       icon: <StarIcon />,
       popular: true,
       features: [
-        { included: true, text: 'All Free features' },
+        { included: true, text: 'Unlimited functions and helper users' },
         { included: true, text: 'Unlimited transactions' },
         { included: true, text: 'Advanced analytics' },
         { included: true, text: 'Email support' },
@@ -353,7 +353,7 @@ const PricingPage = () => {
         ? 'Register your mahal and use every feature free for one month. No card needed. Choose monthly or yearly when you are ready.'
         : product === 'construction'
         ? 'Install the app, pick Construction and tap Sign up. Every feature is free for one month. No card needed. Then choose monthly or yearly.'
-        : 'Start with 7 days free access to all features. No credit card required. Upgrade anytime during or after trial.'
+        : 'Use DigiMoi free for 7 days: the admin login only, one function and up to 300 entries. No card needed. Choose a plan anytime for more functions, helper users and unlimited entries.'
     },
     {
       question: 'Can I change plans later?',

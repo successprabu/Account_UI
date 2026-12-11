@@ -52,6 +52,9 @@ export default function Footer() {
                 <SmartLink href="/download-app">{t('Get the Android app')}</SmartLink>
               </li>
               <li>
+                <SmartLink href="/terms">{t('Terms and conditions')}</SmartLink>
+              </li>
+              <li>
                 <SmartLink href="/privacy">Privacy policy</SmartLink>
               </li>
             </ul>

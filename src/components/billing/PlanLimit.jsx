@@ -51,7 +51,12 @@ export const PlanLimitDialog = () => {
     <Dialog open={!!info} onClose={() => setInfo(null)} maxWidth="xs" fullWidth>
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <WorkspacePremiumOutlinedIcon color="primary" />
-        {tx(d.reason === 'receipt_limit' ? 'Free receipts used up' : d.reason === 'plan_ended' ? 'Your plan has ended' : 'Your free trial has ended')}
+        {tx(
+          d.reason === 'receipt_limit' ? 'Free receipts used up'
+            : d.reason === 'function_limit' ? 'The free trial is for one function'
+            : d.reason === 'user_limit' ? 'The free trial is for the admin only'
+            : d.reason === 'plan_ended' ? 'Your plan has ended' : 'Your free trial has ended',
+        )}
       </DialogTitle>
       <DialogContent>
         <Typography>{tx(info?.message || '')}</Typography>
@@ -59,6 +64,7 @@ export const PlanLimitDialog = () => {
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{tx('{{n}} of {{limit}} free receipts used', { n: d.receipts, limit: d.receiptLimit })}</Typography>
         )}
         <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>{tx('Standard ₹99/month or Premium ₹199/month: unlimited receipts for all your functions.')}</Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{tx('Free trial: 7 days, admin only (1 user), 1 function and up to 300 entries.')}</Typography>
         {canPass && (
           <Alert severity="info" icon={false} sx={{ mt: 2 }}
             action={<Button color="inherit" size="small" variant="outlined" disabled={buying} onClick={buyPass}>{tx('Pay ₹{{n}}', { n: d.passPrice })}</Button>}>
