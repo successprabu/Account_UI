@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { Alert, Box, Button, Card, Chip, Container, Grid, Skeleton, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { Alert, Box, Button, Card, Chip, Container, Grid, IconButton, Skeleton, Stack, Tab, Tabs, Typography } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
+import CheckIcon from '@mui/icons-material/Check';
+import { ContactPickButton } from '../moitech/contacts';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import RefreshIcon from '@mui/icons-material/Refresh';
@@ -16,6 +19,83 @@ const readUser = () => {
     return {};
   }
 };
+const waNumber = (phone) => {
+  const d = String(phone || '').replace(/\D/g, '');
+  return d.length === 10 ? `91${d}` : d;
+};
+
+// People picked to invite, kept on this device per function: [{ name, phone, sent }].
+const sendKey = (fnId) => `inviteSend:${fnId}`;
+const readSend = (fnId) => {
+  try {
+    return JSON.parse(localStorage.getItem(sendKey(fnId))) || [];
+  } catch (e) {
+    return [];
+  }
+};
+
+/** Send the invitation to each picked contact on WhatsApp, one tap each, and tick who has been sent. */
+const SendList = ({ fnId, text }) => {
+  const tx = useTx();
+  const [people, setPeople] = useState(() => readSend(fnId));
+  const save = (list) => {
+    setPeople(list);
+    try {
+      localStorage.setItem(sendKey(fnId), JSON.stringify(list));
+    } catch (e) {
+      /* ignore */
+    }
+  };
+  const add = (picked) => {
+    const have = new Set(people.map((p) => p.phone || p.name));
+    save([...people, ...picked.filter((p) => p.phone && !have.has(p.phone)).map((p) => ({ name: p.name, phone: p.phone, sent: false }))]);
+  };
+  const sent = people.filter((p) => p.sent).length;
+  return (
+    <Card sx={{ p: 2, mb: 2 }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} justifyContent="space-between" alignItems={{ sm: 'center' }} sx={{ mb: people.length ? 1.5 : 0 }}>
+        <Box>
+          <Typography fontWeight={800}>{tx('Invite from your contacts')}</Typography>
+          <Typography variant="body2" color="text.secondary">
+            {people.length ? tx('{{sent}} of {{total}} sent', { sent, total: people.length }) : tx('Pick people from your phone contacts, then send each one the invitation on WhatsApp.')}
+          </Typography>
+        </Box>
+        <Stack direction="row" spacing={1}>
+          <ContactPickButton multiple variant="outlined" onPick={add} label={tx('Pick contacts')} />
+          {sent > 0 && <Button size="small" onClick={() => save(people.filter((p) => !p.sent))}>{tx('Clear sent')}</Button>}
+        </Stack>
+      </Stack>
+      {people.map((p, i) => (
+        <Stack key={`${p.phone}-${i}`} direction="row" spacing={1} alignItems="center" sx={{ py: 0.75, borderTop: 1, borderColor: 'divider' }}>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Typography fontWeight={600} noWrap>{p.name}</Typography>
+            <Typography variant="caption" color="text.secondary">{p.phone}</Typography>
+          </Box>
+          {p.sent ? (
+            <Chip size="small" color="success" icon={<CheckIcon />} label={tx('Sent')} />
+          ) : (
+            <Button
+              size="small"
+              variant="contained"
+              color="success"
+              startIcon={<WhatsAppIcon />}
+              href={`https://wa.me/${waNumber(p.phone)}?text=${encodeURIComponent(`${tx('Dear {{name}},', { name: p.name })}\n${text}`)}`}
+              target="_blank"
+              rel="noopener"
+              onClick={() => save(people.map((x, j) => (j === i ? { ...x, sent: true } : x)))}
+            >
+              {tx('Send')}
+            </Button>
+          )}
+          <IconButton size="small" aria-label={tx('Remove')} onClick={() => save(people.filter((_, j) => j !== i))}>
+            <CloseIcon fontSize="small" />
+          </IconButton>
+        </Stack>
+      ))}
+    </Card>
+  );
+};
+
 const day = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '');
 
 /** Invitations: a WhatsApp invitation with the function page, and who is coming (expected guests for catering). */
@@ -96,6 +176,7 @@ const Invitations = () => {
               </Card>
             </Grid>
           </Grid>
+          <SendList fnId={user.functionId} text={text} />
           <Grid container spacing={2} sx={{ mb: 2 }}>
             <Grid item xs={4}><StatCard label={tx('Families coming')} value={data.coming} color="success" /></Grid>
             <Grid item xs={4}><StatCard label={tx('Expected guests')} value={data.expectedGuests} color="primary" /></Grid>

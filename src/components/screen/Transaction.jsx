@@ -42,6 +42,8 @@ import ReceiptImportDialog from "../moitech/ReceiptImportDialog";
 import PayModeToggle, { useCurrentFunction } from "../moitech/PayModeToggle";
 import { DuplicateDialog, OfflineBanner, SidePicker, useSide } from "../moitech/FunctionDay";
 import { enqueue, isNetworkError, newClientRef, useOfflineQueue } from "../moitech/offlineQueue";
+import { SlipPrinterCard, useSlipPrinter } from "../moitech/SlipPrinter";
+import PrintOutlinedIcon from "@mui/icons-material/PrintOutlined";
 
 const TEXT_FIELDS = ["villageName", "name", "initial", "remarks"];
 const SUGGEST_LANGS = new Set(["ta", "hi", "ml", "te", "kn"]);
@@ -108,6 +110,7 @@ const Transaction = () => {
   const currentFunction = useCurrentFunction();
   const { sides, side, setSide } = useSide(currentFunction);
   const [dup, setDup] = useState(null);
+  const slip = useSlipPrinter(currentFunction);
 
   const villageNameRef = useRef(null);
   const nameRef = useRef(null);
@@ -294,6 +297,7 @@ const Transaction = () => {
       } else if (response?.data?.result) {
         setLastRecord(response.data.data);
         setSavedCount((c) => c + 1);
+        if (slip.settings.auto) slip.print(response.data.data?.transaction || payload);
         setFormData(emptyReceipt(userDetail));
         setErrors({});
         clearSuggestions();
@@ -309,6 +313,7 @@ const Transaction = () => {
         enqueue(payload);
         setLastRecord({ transaction: payload, offline: true });
         setSavedCount((c) => c + 1);
+        if (slip.settings.auto) slip.print(payload);
         toast.info(tx("No internet. Saved on this device; it will be sent automatically."));
         ready();
       } else {
@@ -493,6 +498,12 @@ const Transaction = () => {
               />
             </Card>
 
+            <SlipPrinterCard
+              settings={slip.settings}
+              setSettings={slip.setSettings}
+              onTest={() => slip.print({ id: 0, clientRef: "TEST01", initial: "K", name: "Kumar", villageName: "Madurai", oldAmount: 500, newAmount: 501, amount: 1001, payMode: "Cash" })}
+            />
+
             <AnimatePresence mode="wait">
               {lastRecord ? (
                 <Card
@@ -510,7 +521,12 @@ const Transaction = () => {
                   </Stack>
                   <Typography variant="h6" fontWeight={700}>{last?.name}</Typography>
                   <Typography color="text.secondary">{last?.villageName}</Typography>
-                  <Typography variant="h5" fontWeight={800} sx={{ mt: 1 }}>{rupees(last?.amount)}</Typography>
+                  <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mt: 1 }}>
+                    <Typography variant="h5" fontWeight={800}>{rupees(last?.amount)}</Typography>
+                    <Button size="small" startIcon={<PrintOutlinedIcon />} onClick={() => slip.print(last)}>
+                      {tx("Print slip")}
+                    </Button>
+                  </Stack>
                   <Divider sx={{ my: 2 }} />
                   <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 0.5 }}>
                     <Typography variant="overline" color="text.secondary">{t("runningTotals", { defaultValue: "Running totals" })}</Typography>
