@@ -66,7 +66,8 @@ describe('Digital moi receipt', () => {
     );
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
     await renderAt('/thank-givers');
-    const send = await screen.findAllByRole('button', { name: /send/i });
+    await screen.findByText(/Madurai · 9000000001/);
+    const send = screen.getAllByRole('button', { name: /^send$/i });
     fireEvent.click(send[send.length - 1]);
     await waitFor(() => expect(open).toHaveBeenCalled());
     const url = decodeURIComponent(open.mock.calls[0][0]);
