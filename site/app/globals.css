@@ -3114,3 +3114,22 @@ html:not([lang^='en']) .showcase-copy .who {
   border-top: 1px solid #efe4c8;
   color: var(--muted);
 }
+
+/* ---------- Moi calculator (/moi-calculator) */
+.calc-grid { display: grid; align-items: start; gap: 24px; }
+.calc-panel { display: grid; gap: 16px; }
+.calc-panel h2, .calc-cta h2 { margin: 0; font-family: 'Playfair Display', serif; color: var(--navy-800); }
+.calc-note { margin: 0; color: #5b6475; font-size: 14.5px; }
+.calc-label { font-size: 14px; font-weight: 600; color: var(--navy-800); }
+.chips button.on { background: var(--navy-800); color: #fff; border-color: var(--navy-800); }
+.calc-results { display: grid; gap: 10px; margin-top: 4px; }
+.calc-result { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line-gold); background: #fff; }
+.calc-result span { color: #5b6475; }
+.calc-result strong { font-size: 22px; color: var(--navy-800); font-variant-numeric: tabular-nums; }
+.calc-main { background: linear-gradient(135deg, #0a1128, #1c2a5c); border-color: transparent; }
+.calc-main span { color: rgba(251, 247, 238, 0.8); }
+.calc-main strong { color: var(--gold-light, #e8c872); font-size: 30px; }
+.calc-cta { margin-top: 24px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.calc-cta p { max-width: 640px; margin: 0; color: #5b6475; }
+.calc-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+@media (max-width: 760px) { .calc-grid { grid-template-columns: 1fr; } }

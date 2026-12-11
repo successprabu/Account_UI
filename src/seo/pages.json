@@ -50,5 +50,9 @@
   "/terms": {
     "title": "Terms and Conditions | MySuccess Technologies",
     "description": "Terms for using DigiMoi, Mahal Management, the Construction App and other MySuccess products, including free trial limits, payments and refunds."
+  },
+  "/moi-calculator": {
+    "title": "Moi Calculator: How Much Moi to Return | DigiMoi",
+    "description": "Free moi calculator: find how much moi to return for what a family gave you years ago, in the usual amounts ending in 1, and add up a moi notebook page. No sign-in."
   }
 }
