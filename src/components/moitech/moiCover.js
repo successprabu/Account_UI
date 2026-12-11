@@ -69,10 +69,11 @@ const symbolSvg = (symbol) => {
 // Gold corner ornament (a paisley-like flourish), turned for each corner.
 const corner = (rot, pos) => `<svg class="corner" style="${pos};transform:rotate(${rot}deg)" width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
   <g fill="none" stroke="${GOLD}" stroke-width="2">
-    <path d="M6 104V40C6 20 20 6 40 6h64"/>
-    <path d="M16 104V46c0-17 13-30 30-30h58" stroke-width="1"/>
-    <path d="M30 60c0-16 14-30 30-30c-2 9-9 16-18 18c-6 1-10 6-12 12z" fill="${GOLD}" fill-opacity="0.18"/>
-    <circle cx="40" cy="40" r="5" fill="${GOLD}"/>
+    <path d="M14 62c0-26 22-48 48-48" stroke-width="1.5"/>
+    <path d="M22 70c0-26 22-48 48-48" stroke-width="1"/>
+    <path d="M24 46c0-13 10-22 22-22c-2 8-8 13-15 14c-4 1-6 4-7 8z" fill="${GOLD}" fill-opacity="0.25"/>
+    <circle cx="20" cy="20" r="4" fill="${GOLD}"/>
+    <circle cx="34" cy="14" r="2" fill="${GOLD}"/><circle cx="14" cy="34" r="2" fill="${GOLD}"/>
   </g></svg>`;
 
 export const COVER_CSS = `
@@ -83,14 +84,14 @@ export const COVER_CSS = `
   .moi-cover .frame2{position:absolute;inset:9mm;border:1px solid ${GOLD};border-radius:2px}
   .moi-cover .corner{position:absolute}
   .moi-cover .sym-text{color:${GOLD};font-weight:700;line-height:1}
-  .moi-cover .kicker{letter-spacing:.35em;text-transform:uppercase;color:${GOLD};font-size:13px;margin-top:10px}
+  .moi-cover .kicker{color:${GOLD};font-size:15px;font-weight:700;margin-top:10px}
   .moi-cover .title{font-size:30px;font-weight:800;margin:6px 0 2px}
   .moi-cover .divider{width:60%;height:14px;margin:10px auto;background:
     linear-gradient(${GOLD},${GOLD}) center/100% 1px no-repeat}
   .moi-cover .divider span{display:inline-block;background:#fffaf0;padding:0 10px;color:${GOLD};font-size:14px;line-height:14px}
   .moi-cover .photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid ${GOLD};margin:8px auto 10px;display:block}
   .moi-cover .names{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px 0}
-  .moi-cover .role{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7a5a1a}
+  .moi-cover .role{font-size:13px;color:#7a5a1a}
   .moi-cover .name{font-size:34px;font-weight:800;color:#6b1d1d;line-height:1.15}
   .moi-cover .weds{font-size:22px;color:${GOLD};margin:2px 0}
   .moi-cover .when{font-size:17px;font-weight:700;margin-top:12px}
@@ -98,7 +99,7 @@ export const COVER_CSS = `
   .moi-cover .hosts{font-size:14px;margin-top:14px;color:#4b3a1a}
   .moi-cover .totals{display:flex;gap:10mm;justify-content:center;margin-top:16px;font-size:13px}
   .moi-cover .totals b{display:block;font-size:20px;color:#6b1d1d}
-  .moi-cover .brand{position:absolute;bottom:12mm;left:0;right:0;font-size:10px;color:#8a7650;letter-spacing:.08em}
+  .moi-cover .brand{position:absolute;bottom:13mm;left:0;right:0;font-size:10px;color:#8a7650}
 `;
 
 /**
@@ -112,7 +113,7 @@ export const coverHtml = (c, labels = {}, totals = null) => {
   const amount = totals ? `₹${Math.round(Number(totals.amount) || 0).toLocaleString('en-IN')}` : '';
   return `<section class="moi-cover">
     <div class="frame"></div><div class="frame2"></div>
-    ${corner(0, 'top:4mm;left:4mm')}${corner(90, 'top:4mm;right:4mm')}${corner(180, 'bottom:4mm;right:4mm')}${corner(270, 'bottom:4mm;left:4mm')}
+    ${corner(0, 'top:10mm;left:10mm')}${corner(90, 'top:10mm;right:10mm')}${corner(180, 'bottom:10mm;right:10mm')}${corner(270, 'bottom:10mm;left:10mm')}
     ${symbolSvg(c.symbol)}
     <div class="kicker">${esc(L.book)}</div>
     ${c.title ? `<div class="title">${esc(c.title)}</div>` : ''}
