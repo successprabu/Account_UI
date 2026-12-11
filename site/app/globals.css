@@ -3117,7 +3117,7 @@ html:not([lang^='en']) .showcase-copy .who {
 
 /* ---------- Moi calculator (/moi-calculator) */
 .calc-grid { display: grid; align-items: start; gap: 24px; }
-.calc-panel { display: grid; gap: 16px; }
+.calc-panel { display: grid; gap: 16px; padding: clamp(20px, 3vw, 32px); }
 .calc-panel h2, .calc-cta h2 { margin: 0; font-family: 'Playfair Display', serif; color: var(--navy-800); }
 .calc-note { margin: 0; color: #5b6475; font-size: 14.5px; }
 .calc-label { font-size: 14px; font-weight: 600; color: var(--navy-800); }
@@ -3129,7 +3129,7 @@ html:not([lang^='en']) .showcase-copy .who {
 .calc-main { background: linear-gradient(135deg, #0a1128, #1c2a5c); border-color: transparent; }
 .calc-main span { color: rgba(251, 247, 238, 0.8); }
 .calc-main strong { color: var(--gold-light, #e8c872); font-size: 30px; }
-.calc-cta { margin-top: 24px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.calc-cta { margin-top: 24px; padding: clamp(22px, 3vw, 36px); text-align: center; display: grid; gap: 12px; justify-items: center; }
 .calc-cta p { max-width: 640px; margin: 0; color: #5b6475; }
 .calc-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 @media (max-width: 760px) { .calc-grid { grid-template-columns: 1fr; } }
