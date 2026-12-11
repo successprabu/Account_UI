@@ -42,7 +42,7 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 
 import AutorenewIcon from '@mui/icons-material/Autorenew';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import { cancelAutoPay, myAutoPay, reconcilePayments, startAutoPay, verifyAutoPay } from '../../api/autoPay';
+import { cancelAutoPay, myAutoPay, reconcilePayments, reportPaymentFailure, startAutoPay, verifyAutoPay } from '../../api/autoPay';
 import { loadCheckout } from '../../api/mahalOps';
 import { REACT_APP_RAZORPAY_KEY_ID, SAVE_PAYMENT_ORDER_API, VERIFY_PAYMENT_API } from '../common/CommonApiURL';
 import { SCHOOL_PRICING_URL } from '../public/products';
@@ -430,6 +430,7 @@ const PricingPage = () => {
       }
 
       // Initialize Razorpay
+      let completed = false;
       const options = {
         // The key the server made the order with (Azure Razorpay__KeyId); the built-in one only as a fallback.
         key: nested.key || nested.Key || orderData.key || REACT_APP_RAZORPAY_KEY_ID,
@@ -440,6 +441,7 @@ const PricingPage = () => {
         image: 'logo-badge.png',
         order_id: orderId,
         handler: async function (response) {
+          completed = true;
           try {
             console.log('Razorpay handler response:', response);
 
@@ -497,11 +499,18 @@ const PricingPage = () => {
         modal: {
           ondismiss: function () {
             setLoading(false);
+            // Closed without paying: keep it in the payment trail (a later success still wins on the server).
+            if (!completed) reportPaymentFailure({ orderId, cancelled: true });
           }
         }
       };
 
       const rzp = new window.Razorpay(options);
+      // A failed attempt (declined, timed out…): the customer can retry in the same window; we keep the reason.
+      rzp.on('payment.failed', (resp) => {
+        const e = resp?.error || {};
+        reportPaymentFailure({ orderId, paymentId: e.metadata?.payment_id, reason: [e.description, e.reason].filter(Boolean).join(' · ') });
+      });
       rzp.open();
 
     } catch (error) {
