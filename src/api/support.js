@@ -59,6 +59,8 @@ export const createSupportRequest = (form) =>
     data: { typeId: Number(form.typeId), title: form.title, description: form.description, contactNumber: form.contactNumber },
   });
 
+export const supportOptions = () => call({ method: 'get', url: 'CustomerSupport/Options' });
+
 export const mySupportRequests = () => call({ method: 'get', url: 'CustomerSupport/Mine' });
 
 export const closeSupportRequest = (id) => call({ method: 'post', url: 'CustomerSupport/Close', data: { id } });
