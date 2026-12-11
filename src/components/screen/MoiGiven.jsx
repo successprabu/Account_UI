@@ -44,6 +44,7 @@ import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
 import RedeemOutlinedIcon from '@mui/icons-material/RedeemOutlined';
 import { ConfirmDialog, EmptyState, PageHeader, notify } from '../ui';
 import { compareGiven, deleteGiven, linkGiven, listGiven, saveGiven } from '../../api/moiGiven';
+import { ContactPickButton } from '../moitech/contacts';
 import { exportExcel } from '../moitech/reportExport';
 import { AnimatedNumber, rupees } from '../moitech/shared';
 
@@ -129,6 +130,9 @@ const EntryDialog = ({ open, entry, onClose, onSaved }) => {
           <Grid item xs={12} sm={6}><TextField label="Place / village" value={form.place} onChange={set('place')} fullWidth /></Grid>
           <Grid item xs={12} sm={6}>
             <TextField label="Mobile" value={form.phone} onChange={set('phone')} error={!!errors.phone} helperText={errors.phone || 'Best way to match them with what they give you'} fullWidth inputProps={{ inputMode: 'tel' }} />
+          </Grid>
+          <Grid item xs={12} sx={{ mt: -1 }}>
+            <ContactPickButton onPick={([c]) => setForm((f) => ({ ...f, name: f.name || c.name, phone: c.phone || f.phone }))} />
           </Grid>
           <Grid item xs={12} sm={6}>
             <TextField label="Amount we gave *" type="number" value={form.amount} onChange={set('amount')} error={!!errors.amount} helperText={errors.amount} fullWidth InputProps={{ startAdornment: <InputAdornment position="start">₹</InputAdornment> }} />

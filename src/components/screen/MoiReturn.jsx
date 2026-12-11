@@ -10,6 +10,7 @@ import CallReceivedIcon from '@mui/icons-material/CallReceived';
 import CallMadeIcon from '@mui/icons-material/CallMade';
 import CheckIcon from '@mui/icons-material/Check';
 import { deleteInvite, listInvites, saveInvite, setInviteStatus } from '../../api/family';
+import { ContactPickButton } from '../moitech/contacts';
 import { compareGiven } from '../../api/moiGiven';
 import { rupees } from '../moitech/shared';
 import { ConfirmDialog, EmptyState, notify } from '../ui';
@@ -79,6 +80,9 @@ const InviteDialog = ({ open, value, onClose, onSaved }) => {
           <Grid item xs={4}><TextField fullWidth size="small" label={tx('Initial')} value={f.initial} onChange={set('initial')} /></Grid>
           <Grid item xs={6}><TextField fullWidth size="small" label={tx('Place')} value={f.place} onChange={set('place')} /></Grid>
           <Grid item xs={6}><TextField fullWidth size="small" label={tx('Mobile')} value={f.phone} onChange={set('phone')} inputProps={{ inputMode: 'tel' }} /></Grid>
+          <Grid item xs={12} sx={{ mt: -0.5 }}>
+            <ContactPickButton onPick={([c]) => setF((x) => ({ ...x, name: x.name || c.name, phone: c.phone || x.phone }))} />
+          </Grid>
           {history && history.length > 0 && (
             <Grid item xs={12}>
               <Alert severity="info" icon={false}>
