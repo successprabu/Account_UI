@@ -138,6 +138,8 @@ const ThemeSettings = lazy(() => import("./components/screen/ThemeSettingsPage")
 
 
 const Enquiries = lazy(() => import("./components/screen/enquiries/Enquiries"));
+const Support = lazy(() => import("./components/screen/support/Support"));
+const SupportRequests = lazy(() => import("./components/screen/support/SupportRequests"));
 const RegisterClient = lazy(() => import("./components/screen/admin/RegisterClient"));
 const AdminPartners = lazy(() => import("./components/screen/admin/AdminPartners"));
 const PartnerDashboard = lazy(() => import("./components/screen/PartnerDashboard"));
@@ -222,6 +224,22 @@ const Router = () => {
             element={
               <ProtectedRoute allowedRoles={["SU"]}>
                 <Enquiries />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="support-requests"
+            element={
+              <ProtectedRoute allowedRoles={["SU"]}>
+                <SupportRequests />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="support"
+            element={
+              <ProtectedRoute allowedRoles={["SU", "AU", "NU", "MU", "MS"]}>
+                <Support />
               </ProtectedRoute>
             }
           />
