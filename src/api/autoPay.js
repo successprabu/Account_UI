@@ -16,3 +16,9 @@ export const verifyAutoPay = (r) => call({
 export const myAutoPay = () => call({ method: 'get', url: `${R}Mine`, headers: auth() });
 /** Stops renewal at the end of the paid period. */
 export const cancelAutoPay = () => call({ method: 'post', url: `${R}Cancel`, headers: auth() });
+
+/**
+ * Switches on plans whose payment Razorpay took but our server did not record (a closed browser or a failed check).
+ * data: { activated: [{ orderId, paymentId, plan, billingCycle }] }.
+ */
+export const reconcilePayments = () => call({ method: 'post', url: 'Payment/reconcile', headers: auth() });

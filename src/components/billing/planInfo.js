@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { myAutoPay } from '../../api/autoPay';
+import { myAutoPay, reconcilePayments } from '../../api/autoPay';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -40,9 +40,23 @@ export const renewLink = (product, sub, way = 'once') => {
 };
 
 /** The signed-in owner's plan: { loading, sub, autoPay, days, reload }. */
+// A paid plan that did not switch on (browser closed after paying) is found here; checked at most every 10 minutes.
+const RECONCILE_KEY = 'ms-reconcile-at';
+const reconcileOnce = async () => {
+  try {
+    const last = Number(sessionStorage.getItem(RECONCILE_KEY)) || 0;
+    if (Date.now() - last < 10 * 60 * 1000) return;
+    sessionStorage.setItem(RECONCILE_KEY, String(Date.now()));
+  } catch (e) {
+    /* private mode: check anyway */
+  }
+  await reconcilePayments();
+};
+
 export const usePlanInfo = () => {
   const [state, setState] = useState({ loading: true, sub: null, autoPay: null });
   const reload = useCallback(async () => {
+    await reconcileOnce();
     const r = await myAutoPay();
     setState({ loading: false, sub: r.ok ? r.data?.subscription || null : null, autoPay: r.ok ? r.data?.autoPay || null : null });
   }, []);

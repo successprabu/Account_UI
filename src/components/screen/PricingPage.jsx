@@ -42,7 +42,7 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 
 import AutorenewIcon from '@mui/icons-material/Autorenew';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import { cancelAutoPay, myAutoPay, startAutoPay, verifyAutoPay } from '../../api/autoPay';
+import { cancelAutoPay, myAutoPay, reconcilePayments, startAutoPay, verifyAutoPay } from '../../api/autoPay';
 import { loadCheckout } from '../../api/mahalOps';
 import { REACT_APP_RAZORPAY_KEY_ID, SAVE_PAYMENT_ORDER_API, VERIFY_PAYMENT_API } from '../common/CommonApiURL';
 import { SCHOOL_PRICING_URL } from '../public/products';
@@ -467,13 +467,20 @@ const PricingPage = () => {
 
             if (verificationData && verificationData.result) {
               alert('Payment successful! Your plan has been activated.');
-            } else {
-              console.error('Verification failed response:', verificationData);
-              alert('Payment verification failed. Please contact support.');
+              loadAutoPay();
+              return;
             }
+            console.error('Verification failed response:', verificationData);
           } catch (err) {
             console.error('Payment verification error:', err);
-            alert('Payment verification failed. Please contact support.');
+          }
+          // The money may still have been taken: ask Razorpay directly and switch the plan on if it was.
+          const again = await reconcilePayments();
+          if (again.ok && again.data?.activated?.length) {
+            alert('Payment successful! Your plan has been activated.');
+            loadAutoPay();
+          } else {
+            alert(`We could not confirm the payment yet. If money was taken, your plan switches on by itself when you open My plan or the dashboard; or contact support with payment id ${response.razorpay_payment_id || ''}.`);
           }
         },
         prefill: {
