@@ -61,6 +61,7 @@ const ClientList = lazy(() =>
 const GuestEntries = lazy(() => import("./components/screen/GuestEntries"));
 const GuestMoi = lazy(() => import("./components/screen/GuestMoi"));
 const LiveTotals = lazy(() => import("./components/screen/LiveTotals"));
+const MoiReceipt = lazy(() => import("./components/screen/MoiReceipt"));
 const ThankGivers = lazy(() => import("./components/screen/ThankGivers"));
 const MoiReturn = lazy(() => import("./components/screen/MoiReturn"));
 const MoiBook = lazy(() => import("./components/screen/MoiBook"));
@@ -167,6 +168,7 @@ const Router = () => {
         <Route path="mahals" element={<PublicPage fallback={<FindMahal />} />} />
         <Route path="moi/:token" element={<GuestMoi />} />
         <Route path="live/:token" element={<LiveTotals />} />
+        <Route path="receipt/:token" element={<MoiReceipt />} />
         <Route path="invite/:token" element={<InviteCard />} />
         <Route path="mahals/status" element={<MahalBookingStatus />} />
         <Route path="mahals/review" element={<MahalReview />} />

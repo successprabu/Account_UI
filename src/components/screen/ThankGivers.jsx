@@ -19,6 +19,9 @@ const TEMPLATES = {
   en: 'Dear {name}, thank you for your moi of ₹{amount} at {function}. Your presence and blessings meant a lot to us.\n- {family}',
 };
 const FOOTER = `\n\nRecorded with DigiMoi: ${SITE}`;
+// Each guest's own digital receipt (from the API), with the DigiMoi line under it.
+const RECEIPT_LINE = { ta: '🧾 உங்கள் மொய் ரசீது', en: '🧾 Your moi receipt' };
+const footerFor = (e, lang) => (e.receiptUrl ? `\n\n${RECEIPT_LINE[lang] || RECEIPT_LINE.en}: ${e.receiptUrl}\nRecorded with DigiMoi · ${SITE.replace(/^https?:\/\//, '')}` : FOOTER);
 const KEY = 'moitech.thanksTemplate';
 
 const readUser = () => {
@@ -83,7 +86,7 @@ const ThankGivers = () => {
       .replaceAll('{name}', [e.initial, e.name].filter(Boolean).join('. '))
       .replaceAll('{amount}', Number(e.amount || 0).toLocaleString('en-IN'))
       .replaceAll('{function}', fn.functionName || '')
-      .replaceAll('{family}', fn.funPersionNames || user.name || '') + FOOTER;
+      .replaceAll('{family}', fn.funPersionNames || user.name || '') + footerFor(e, lang);
   };
 
   const mark = async (e, undo = false) => {

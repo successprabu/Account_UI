@@ -7,6 +7,9 @@ import { auth, call } from './mahal';
 export const listThanks = (functionId) => call({ method: 'get', url: 'Family/Thanks', params: { functionId }, headers: auth() });
 export const markThanked = (id, undo = false) => call({ method: 'post', url: 'Family/Thanked', params: { id, undo }, headers: auth() });
 
+/** Public (no sign-in): a guest's own moi receipt from the thank-you link. */
+export const getReceipt = (token) => call({ method: 'get', url: 'Family/Receipt', params: { t: token } });
+
 // ---- live totals link
 export const getLiveShare = (functionId) => call({ method: 'get', url: 'Family/LiveShare', params: { functionId }, headers: auth() });
 /** { functionId, pin } sets the PIN (and makes the link); { functionId, off: true } turns it off. */
