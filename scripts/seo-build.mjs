@@ -119,6 +119,7 @@ User-agent: *
 Disallow: /moi/
 Disallow: /live/
 Disallow: /invite/
+Disallow: /receipt/
 Disallow: /dashboard
 Disallow: /login
 Disallow: /mahals/status
