@@ -1,7 +1,9 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Alert, Box } from '@mui/material';
+import { Alert, Box, Button } from '@mui/material';
+import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
+import PaymentCheckDialog from '../billing/PaymentCheckDialog';
 import { currentUser, endSession } from '../../utils/session';
 import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
 import MarkEmailUnreadOutlinedIcon from '@mui/icons-material/MarkEmailUnreadOutlined';
@@ -28,6 +30,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const user = useMemo(readUser, []);
+  const [payCheck, setPayCheck] = useState(false);
 
   useEffect(() => {
     if (!user?.token) return;
@@ -51,7 +54,11 @@ const Dashboard = () => {
     <DashboardPage title={t('dashboard')} subtitle={user?.name ? t('welcomeBackName', { defaultValue: 'Welcome back, {{name}}', name: user.name }) : undefined}>
       <Box sx={{ mb: 3 }}>
         <QuickActions actions={actions} />
+        <Button variant="outlined" startIcon={<PaymentsOutlinedIcon />} onClick={() => setPayCheck(true)} sx={{ mt: 2 }}>
+          Check a payment
+        </Button>
       </Box>
+      <PaymentCheckDialog open={payCheck} onClose={() => setPayCheck(false)} />
       <Alert severity="info" variant="outlined">
         {t('suDashboardNote', { defaultValue: 'Live totals for clients, bookings and users will appear here once the summary API for this role is available.' })}
       </Alert>

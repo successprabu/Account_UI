@@ -20,7 +20,7 @@ const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'nume
 const MyPlan = () => {
   const tx = useTx();
   const product = productFor(readUser().userType);
-  const { loading, sub, autoPay, days, reload } = usePlanInfo();
+  const { loading, sub, autoPay, days, reload, payIssue } = usePlanInfo({ force: true });
   const [stopping, setStopping] = useState(false);
   const auto = autoPayIsOn(autoPay);
   const ended = days !== null && days < 0;
@@ -51,6 +51,11 @@ const MyPlan = () => {
     <Box sx={{ maxWidth: 640, mx: 'auto' }}>
       <Typography variant="h5" fontWeight={800}>{tx('My plan & billing')}</Typography>
       <Typography color="text.secondary" sx={{ mb: 3 }}>{tx('See your plan, renew it, or turn on AutoPay so it renews by itself.')}</Typography>
+      {payIssue && (
+        <Alert severity="warning" sx={{ mb: 2, wordBreak: 'break-word' }}>
+          {tx('We received your payment but could not switch your plan on yet. Please contact support with this payment id:')} <b>{payIssue.paymentId}</b>
+        </Alert>
+      )}
 
       {loading ? (
         <Box sx={{ textAlign: 'center', py: 6 }}><CircularProgress /></Box>

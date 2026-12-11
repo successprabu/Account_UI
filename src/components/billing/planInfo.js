@@ -42,24 +42,31 @@ export const renewLink = (product, sub, way = 'once') => {
 /** The signed-in owner's plan: { loading, sub, autoPay, days, reload }. */
 // A paid plan that did not switch on (browser closed after paying) is found here; checked at most every 10 minutes.
 const RECONCILE_KEY = 'ms-reconcile-at';
-const reconcileOnce = async () => {
+const reconcileOnce = async (force = false) => {
   try {
     const last = Number(sessionStorage.getItem(RECONCILE_KEY)) || 0;
-    if (Date.now() - last < 10 * 60 * 1000) return;
+    if (!force && Date.now() - last < 10 * 60 * 1000) return null;
     sessionStorage.setItem(RECONCILE_KEY, String(Date.now()));
   } catch (e) {
     /* private mode: check anyway */
   }
-  await reconcilePayments();
+  const r = await reconcilePayments();
+  return r.ok ? r.data : null;
 };
 
-export const usePlanInfo = () => {
-  const [state, setState] = useState({ loading: true, sub: null, autoPay: null });
+/** force: check for missed payments every time (the My plan page). payIssue: a payment found but not switched on. */
+export const usePlanInfo = ({ force = false } = {}) => {
+  const [state, setState] = useState({ loading: true, sub: null, autoPay: null, payIssue: null });
   const reload = useCallback(async () => {
-    await reconcileOnce();
+    const rec = await reconcileOnce(force);
     const r = await myAutoPay();
-    setState({ loading: false, sub: r.ok ? r.data?.subscription || null : null, autoPay: r.ok ? r.data?.autoPay || null : null });
-  }, []);
+    setState({
+      loading: false,
+      sub: r.ok ? r.data?.subscription || null : null,
+      autoPay: r.ok ? r.data?.autoPay || null : null,
+      payIssue: rec?.errors?.length ? rec.errors[0] : null,
+    });
+  }, [force]);
   useEffect(() => { reload(); }, [reload]);
   return { ...state, days: daysLeft(state.sub?.endDate), reload };
 };
