@@ -12,6 +12,7 @@ import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
 import TuneOutlinedIcon from '@mui/icons-material/TuneOutlined';
 import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlined';
 import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
+import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
 import QuickActions, { DashboardPage } from './dashboard/QuickActions';
 
 const readUser = () => {
@@ -35,6 +36,7 @@ const Dashboard = () => {
 
   const actions = [
     { to: '/enquiries', label: t('enquiries', { defaultValue: 'Enquiries' }), description: t('enquiriesHint', { defaultValue: 'Messages from the website' }), icon: <MarkEmailUnreadOutlinedIcon />, color: '#ef4444' },
+    { to: '/support-requests', label: t('supportRequests', { defaultValue: 'Support requests' }), description: t('supportRequestsHint', { defaultValue: 'Problems customers raised in the app' }), icon: <SupportAgentOutlinedIcon />, color: '#14b8a6' },
     { to: '/client-list', label: t('Clients'), description: t('clientsHint', { defaultValue: 'All DigiMoi customers' }), icon: <PeopleAltOutlinedIcon /> },
     { to: '/register-client?type=moitech', label: t('registerMoitechClient', { defaultValue: 'Register DigiMoi client' }), description: t('registerMoitechClientHint', { defaultValue: 'New DigiMoi account, 7 days free' }), icon: <PersonAddAltOutlinedIcon />, color: '#10b981' },
     { to: '/register-client?type=mahal', label: t('registerMahalOwner', { defaultValue: 'Register mahal owner' }), description: t('registerMahalOwnerHint', { defaultValue: 'New Mahal Management account, 1 month free' }), icon: <ApartmentOutlinedIcon />, color: '#f59e0b' },

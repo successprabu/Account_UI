@@ -41,6 +41,7 @@ import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
 import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined';
 import LogoutIcon from '@mui/icons-material/Logout';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
 import ChangePasswordDialog from './ChangePasswordDialog';
@@ -74,6 +75,7 @@ const NAV = [
   { key: 'Clients', to: '/client-list', icon: <PeopleAltOutlinedIcon />, roles: ['SU'] },
   { key: 'registerClient', fallback: 'Register client', to: '/register-client', icon: <PersonAddAltOutlinedIcon />, roles: ['SU'] },
   { key: 'enquiries', fallback: 'Enquiries', to: '/enquiries', icon: <MarkEmailUnreadOutlinedIcon />, roles: ['SU'] },
+  { key: 'supportRequests', fallback: 'Support requests', to: '/support-requests', icon: <SupportAgentOutlinedIcon />, roles: ['SU'] },
   { key: 'partners', fallback: 'Partners', to: '/partners', icon: <HandshakeOutlinedIcon />, roles: ['SU'] },
   { key: 'mahalBookings', fallback: 'Bookings', to: '/mahal-bookings', icon: <EventAvailableOutlinedIcon />, roles: ['SU', 'MU', 'MS'] },
   { key: 'myMahals', fallback: 'My mahals', to: '/my-mahals', icon: <ApartmentOutlinedIcon />, roles: ['SU', 'MU'] },
@@ -135,6 +137,7 @@ const NAV = [
   { key: 'userGuide', fallback: 'User guide', to: '/user-guide/moitech', icon: <MenuBookOutlinedIcon />, roles: ['AU', 'NU'] },
   { key: 'userGuide', fallback: 'User guide', to: '/user-guide/mahal', icon: <MenuBookOutlinedIcon />, roles: ['MU', 'MS'] },
   { key: 'userGuide', fallback: 'User guides', to: '/user-guide', icon: <MenuBookOutlinedIcon />, roles: ['SU'] },
+  { key: 'helpSupport', fallback: 'Help & support', to: '/support', icon: <SupportAgentOutlinedIcon />, roles: ['AU', 'NU', 'MU', 'MS'] },
 ];
 
 /** The user guide for a role. */
@@ -421,11 +424,11 @@ const AppShell = ({ children }) => {
                 </ListItemIcon>
                 {t('userGuide', { defaultValue: 'User guide' })}
               </MenuItem>
-              <MenuItem component={RouterLink} to="/contactus" onClick={() => setUserMenu(null)}>
+              <MenuItem component={RouterLink} to={user?.userType === 'SU' ? '/support-requests' : '/support'} onClick={() => setUserMenu(null)}>
                 <ListItemIcon>
                   <HelpOutlineIcon fontSize="small" />
                 </ListItemIcon>
-                {t('help', { defaultValue: 'Help' })}
+                {user?.userType === 'SU' ? t('supportRequests', { defaultValue: 'Support requests' }) : t('helpSupport', { defaultValue: 'Help & support' })}
               </MenuItem>
               <Divider />
               <MenuItem
