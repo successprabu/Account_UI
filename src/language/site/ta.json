@@ -1649,5 +1649,18 @@
   "/year": "/ஆண்டு",
   "Try any product free. No card needed.": "எந்தத் தயாரிப்பையும் இலவசமாக முயலுங்கள். கார்டு தேவையில்லை.",
   "Pay by UPI, card or net banking": "UPI, கார்டு அல்லது நெட் பேங்கிங் மூலம் செலுத்துங்கள்",
-  "Up to {{n}} guests": "{{n}} விருந்தினர்கள் வரை"
+  "Up to {{n}} guests": "{{n}} விருந்தினர்கள் வரை",
+  "Admin only (1 user)": "நிர்வாகி மட்டும் (1 பயனர்)",
+  "1 function": "1 விசேஷம்",
+  "Up to 300 entries": "300 பதிவுகள் வரை",
+  "Helper users": "உதவியாளர் பயனர்கள்",
+  "Unlimited functions and helper users": "வரம்பற்ற விசேஷங்கள் மற்றும் உதவியாளர்கள்",
+  "Free trial: 7 days, admin only (1 user), 1 function and up to 300 entries.": "இலவச சோதனை: 7 நாட்கள், நிர்வாகி மட்டும் (1 பயனர்), 1 விசேஷம், 300 பதிவுகள் வரை.",
+  "The free trial is for one function": "இலவச சோதனை ஒரு விசேஷத்திற்கு மட்டும்",
+  "The free trial is for the admin only": "இலவச சோதனை நிர்வாகிக்கு மட்டும்",
+  "Use DigiMoi free for 7 days: the admin login only, one function and up to 300 entries. No card needed. Choose a plan anytime for more functions, helper users and unlimited entries.": "DigiMoi-ஐ 7 நாட்கள் இலவசமாகப் பயன்படுத்துங்கள்: நிர்வாகி உள்நுழைவு மட்டும், ஒரு விசேஷம், 300 பதிவுகள் வரை. கார்டு தேவையில்லை. கூடுதல் விசேஷங்கள், உதவியாளர்கள், வரம்பற்ற பதிவுகளுக்கு எப்போது வேண்டுமானாலும் திட்டத்தைத் தேர்ந்தெடுங்கள்.",
+  "The free trial is for one function. Choose a plan to add more functions. Your saved function and its receipts stay as they are.": "இலவச சோதனை ஒரு விசேஷத்திற்கு மட்டும். கூடுதல் விசேஷங்களைச் சேர்க்க ஒரு திட்டத்தைத் தேர்ந்தெடுங்கள். சேமித்த விசேஷமும் அதன் ரசீதுகளும் அப்படியே இருக்கும்.",
+  "The free trial is for the admin only. Choose a plan to add helper users.": "இலவச சோதனை நிர்வாகிக்கு மட்டும். உதவியாளர்களைச் சேர்க்க ஒரு திட்டத்தைத் தேர்ந்தெடுங்கள்.",
+  "Last updated": "கடைசியாகப் புதுப்பிக்கப்பட்டது",
+  "MySuccess Technologies": "MySuccess Technologies"
 }

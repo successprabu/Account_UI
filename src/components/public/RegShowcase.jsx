@@ -289,6 +289,16 @@ const RegShowcase = ({ variant = 'moitech', children }) => {
               </Stack>
             ))}
           </Stack>
+          {variant === 'moitech' && (
+            <Box sx={{ mt: 2, p: 1.5, borderRadius: 3, bgcolor: 'rgba(255,255,255,.14)', border: '1px solid rgba(255,255,255,.25)' }}>
+              <Typography sx={{ fontSize: 13.5, fontWeight: 700 }}>
+                {tx('Free trial: 7 days, admin only (1 user), 1 function and up to 300 entries.')}
+              </Typography>
+              <Typography component="a" href="/terms#digimoi" sx={{ fontSize: 13, color: 'inherit', textDecoration: 'underline', opacity: 0.9 }}>
+                {tx('Terms and conditions')}
+              </Typography>
+            </Box>
+          )}
         </Box>
 
         <Box component={motion.div} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>

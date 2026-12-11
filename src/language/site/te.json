@@ -1656,5 +1656,18 @@
   "/year": "/సంవత్సరం",
   "Try any product free. No card needed.": "ఏ ప్రోడక్ట్‌నైనా ఉచితంగా ప్రయత్నించండి. కార్డ్ అవసరం లేదు.",
   "Pay by UPI, card or net banking": "UPI, కార్డ్ లేదా నెట్ బ్యాంకింగ్‌తో చెల్లించండి",
-  "Up to {{n}} guests": "{{n}} మంది అతిథుల వరకు"
+  "Up to {{n}} guests": "{{n}} మంది అతిథుల వరకు",
+  "Admin only (1 user)": "అడ్మిన్ మాత్రమే (1 యూజర్)",
+  "1 function": "1 ఫంక్షన్",
+  "Up to 300 entries": "300 ఎంట్రీల వరకు",
+  "Helper users": "సహాయక యూజర్లు",
+  "Unlimited functions and helper users": "అపరిమిత ఫంక్షన్లు మరియు సహాయక యూజర్లు",
+  "Free trial: 7 days, admin only (1 user), 1 function and up to 300 entries.": "ఉచిత ట్రయల్: 7 రోజులు, అడ్మిన్ మాత్రమే (1 యూజర్), 1 ఫంక్షన్ మరియు 300 ఎంట్రీల వరకు.",
+  "The free trial is for one function": "ఉచిత ట్రయల్ ఒక ఫంక్షన్‌కు మాత్రమే",
+  "The free trial is for the admin only": "ఉచిత ట్రయల్ అడ్మిన్‌కు మాత్రమే",
+  "Use DigiMoi free for 7 days: the admin login only, one function and up to 300 entries. No card needed. Choose a plan anytime for more functions, helper users and unlimited entries.": "DigiMoi‌ని 7 రోజులు ఉచితంగా వాడండి: అడ్మిన్ లాగిన్ మాత్రమే, ఒక ఫంక్షన్, 300 ఎంట్రీల వరకు. కార్డ్ అవసరం లేదు. ఎక్కువ ఫంక్షన్లు, సహాయక యూజర్లు, అపరిమిత ఎంట్రీల కోసం ఎప్పుడైనా ప్లాన్ ఎంచుకోండి.",
+  "The free trial is for one function. Choose a plan to add more functions. Your saved function and its receipts stay as they are.": "ఉచిత ట్రయల్ ఒక ఫంక్షన్‌కు మాత్రమే. మరిన్ని ఫంక్షన్లు జోడించడానికి ప్లాన్ ఎంచుకోండి. సేవ్ చేసిన ఫంక్షన్, దాని రసీదులు అలాగే ఉంటాయి.",
+  "The free trial is for the admin only. Choose a plan to add helper users.": "ఉచిత ట్రయల్ అడ్మిన్‌కు మాత్రమే. సహాయక యూజర్లను జోడించడానికి ప్లాన్ ఎంచుకోండి.",
+  "Last updated": "చివరిగా నవీకరించినది",
+  "MySuccess Technologies": "MySuccess Technologies"
 }

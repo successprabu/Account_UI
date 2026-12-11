@@ -1656,5 +1656,18 @@
   "/year": "/साल",
   "Try any product free. No card needed.": "कोई भी प्रोडक्ट मुफ़्त में आज़माएँ। कार्ड की ज़रूरत नहीं।",
   "Pay by UPI, card or net banking": "UPI, कार्ड या नेट बैंकिंग से भुगतान करें",
-  "Up to {{n}} guests": "{{n}} मेहमानों तक"
+  "Up to {{n}} guests": "{{n}} मेहमानों तक",
+  "Admin only (1 user)": "केवल एडमिन (1 यूज़र)",
+  "1 function": "1 फंक्शन",
+  "Up to 300 entries": "300 एंट्री तक",
+  "Helper users": "हेल्पर यूज़र",
+  "Unlimited functions and helper users": "असीमित फंक्शन और हेल्पर यूज़र",
+  "Free trial: 7 days, admin only (1 user), 1 function and up to 300 entries.": "मुफ़्त ट्रायल: 7 दिन, केवल एडमिन (1 यूज़र), 1 फंक्शन और 300 एंट्री तक।",
+  "The free trial is for one function": "मुफ़्त ट्रायल केवल एक फंक्शन के लिए है",
+  "The free trial is for the admin only": "मुफ़्त ट्रायल केवल एडमिन के लिए है",
+  "Use DigiMoi free for 7 days: the admin login only, one function and up to 300 entries. No card needed. Choose a plan anytime for more functions, helper users and unlimited entries.": "DigiMoi को 7 दिन मुफ़्त इस्तेमाल करें: केवल एडमिन लॉगिन, एक फंक्शन और 300 एंट्री तक। कार्ड की ज़रूरत नहीं। ज़्यादा फंक्शन, हेल्पर यूज़र और असीमित एंट्री के लिए कभी भी प्लान चुनें।",
+  "The free trial is for one function. Choose a plan to add more functions. Your saved function and its receipts stay as they are.": "मुफ़्त ट्रायल केवल एक फंक्शन के लिए है। और फंक्शन जोड़ने के लिए प्लान चुनें। आपका सेव किया फंक्शन और उसकी रसीदें वैसी ही रहेंगी।",
+  "The free trial is for the admin only. Choose a plan to add helper users.": "मुफ़्त ट्रायल केवल एडमिन के लिए है। हेल्पर यूज़र जोड़ने के लिए प्लान चुनें।",
+  "Last updated": "अंतिम अपडेट",
+  "MySuccess Technologies": "MySuccess Technologies"
 }
