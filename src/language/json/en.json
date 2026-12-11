@@ -345,5 +345,8 @@
   "supportSent": "Request sent. Our team will contact you soon.",
   "supportClosed": "Request closed",
   "supportRequests": "Support requests",
-  "supportRequestsHint": "Problems customers raised in the app"
+  "supportRequestsHint": "Problems customers raised in the app",
+  "supportPremiumTitle": "Support requests are for paid plans",
+  "supportPremiumHint": "Upgrade your plan to raise requests here, or call or WhatsApp us any time.",
+  "seePlans": "See plans"
 }

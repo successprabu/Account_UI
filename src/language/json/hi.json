@@ -235,5 +235,8 @@
   "supportSent": "अनुरोध भेजा गया। हमारी टीम जल्द संपर्क करेगी।",
   "supportClosed": "अनुरोध बंद किया गया",
   "supportRequests": "सहायता अनुरोध",
-  "supportRequestsHint": "ग्राहकों द्वारा ऐप में बताई गई समस्याएँ"
+  "supportRequestsHint": "ग्राहकों द्वारा ऐप में बताई गई समस्याएँ",
+  "supportPremiumTitle": "सहायता अनुरोध केवल पेड प्लान के लिए हैं",
+  "supportPremiumHint": "यहाँ अनुरोध भेजने के लिए प्लान अपग्रेड करें, या कभी भी कॉल / WhatsApp करें।",
+  "seePlans": "प्लान देखें"
 }

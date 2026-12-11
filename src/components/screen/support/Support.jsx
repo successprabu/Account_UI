@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link as RouterLink } from 'react-router-dom';
 import { Alert, Box, Button, Card, CircularProgress, Grid, MenuItem, Skeleton, Stack, TextField, Typography } from '@mui/material';
 import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
@@ -9,7 +10,7 @@ import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import { EmptyState, PageHeader, StatusChip, notify } from '../../ui';
 import { CONTACT } from '../../public/products';
-import { STATUS_TONE, SUPPORT_TYPES, closeSupportRequest, createSupportRequest, fmtDate, mySupportRequests } from '../../../api/support';
+import { STATUS_TONE, SUPPORT_TYPES, closeSupportRequest, createSupportRequest, fmtDate, mySupportRequests, supportOptions } from '../../../api/support';
 
 const readUser = () => {
   try {
@@ -32,6 +33,8 @@ const Support = () => {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [closing, setClosing] = useState(null);
+  // false only when the API's premium-only switch is on and this account has no paid plan
+  const [canRaise, setCanRaise] = useState(true);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -47,6 +50,9 @@ const Support = () => {
 
   useEffect(() => {
     load();
+    supportOptions().then((res) => {
+      if (res.ok && res.data && res.data.canRaise === false) setCanRaise(false);
+    });
   }, [load]);
 
   const set = (key) => (e) => {
@@ -101,6 +107,21 @@ const Support = () => {
 
       <Grid container spacing={2.5}>
         <Grid item xs={12} md={7}>
+          {!canRaise ? (
+            <Card sx={{ p: { xs: 2, md: 3 } }}>
+              <Typography variant="h5" component="h2" sx={{ mb: 1 }}>
+                {t('supportPremiumTitle', { defaultValue: 'Support requests are for paid plans' })}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                {t('supportPremiumHint', { defaultValue: 'Upgrade your plan to raise requests here, or call or WhatsApp us any time.' })}
+              </Typography>
+              {['AU', 'MU'].includes(user.userType) && (
+                <Button variant="contained" component={RouterLink} to="/my-plan">
+                  {t('seePlans', { defaultValue: 'See plans' })}
+                </Button>
+              )}
+            </Card>
+          ) : (
           <Card component="form" onSubmit={submit} noValidate sx={{ p: { xs: 2, md: 3 } }}>
             <Typography variant="h5" component="h2" sx={{ mb: 2 }}>
               {t('newSupportRequest', { defaultValue: 'New support request' })}
@@ -158,6 +179,7 @@ const Support = () => {
               </Box>
             </Stack>
           </Card>
+          )}
         </Grid>
 
         <Grid item xs={12} md={5}>
