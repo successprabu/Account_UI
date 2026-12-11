@@ -58,7 +58,9 @@
           "title": "Add staff logins",
           "img": "08-staff.jpg",
           "text": "Open Staff & logins to create logins for teaching and non-teaching staff. Teaching staff can also enter marks. Parent logins are created automatically when you register a student. Use Reset password if someone forgets theirs.",
-          "points": ["Add staff login creates a new login."]
+          "points": [
+            "Add staff login creates a new login."
+          ]
         }
       ]
     },
@@ -69,7 +71,9 @@
           "title": "Student list",
           "img": "09-students.jpg",
           "text": "Open Students to see every student. Search by name, admission number, parent or mobile, and filter by class, section and status. Export downloads the list.",
-          "points": ["Register student adds a new admission."]
+          "points": [
+            "Register student adds a new admission."
+          ]
         },
         {
           "title": "Register a student",
@@ -90,7 +94,10 @@
           "title": "Collect a fee",
           "img": "12-fees.jpg",
           "text": "Open Fees → Collect. Find the student, check the fee items, paid amount and balance, then enter the amount, payment mode (cash, UPI, cheque...) and what it is for.",
-          "points": ["Find the student by name, admission number or parent mobile.", "Save payment creates the receipt."]
+          "points": [
+            "Find the student by name, admission number or parent mobile.",
+            "Save payment creates the receipt."
+          ]
         },
         {
           "title": "Print the receipt",
@@ -146,6 +153,19 @@
           "title": "What parents see",
           "img": "20-parent.jpg",
           "text": "Parents see their own children only: an attendance calendar, fees paid and receipts, the report card, and Ask AI for questions about their child's progress. A parent with more than one child in the school sees all of them."
+        }
+      ]
+    },
+    {
+      "title": "Need help?",
+      "steps": [
+        {
+          "title": "Help & support from MySuccess",
+          "text": "School admins and staff: in the School app, open the menu and tap Help & support. Choose what it is about, write a short subject and what happened, and tap Send request. Our team calls or messages you on WhatsApp.",
+          "points": [
+            "For something urgent, the same screen has our phone, WhatsApp and email.",
+            "Parents ask the school through Messages to school, not here."
+          ]
         }
       ]
     }

@@ -17,7 +17,7 @@ export const FAQ = [
     keys: ['moitech', 'moi', 'மொய்', 'function', 'wedding', 'marriage function', 'virunthu', 'விருந்து', 'gift', 'receipt', 'handover', 'கல்யாண'],
     answer:
       'DigiMoi records moi (gift money) at your functions on your phone: helpers enter from their own phones, voice input, Tamil spelling help, read a handwritten list from a photo, expenses, gold gifts, hand-over per helper, and Tamil PDF/Excel reports.\n' +
-      `- Free trial for 7 days. Plans: Free ₹0 (100 entries), Standard ₹99/month, Premium ₹199/month.\n- Start: ${SITE}/purchase\n- Prices: ${SITE}/pricing?product=moitech\n- Guide: ${SITE}/user-guide/moitech`,
+      `- Free trial for 7 days. Plans: Free ₹0 (admin only, 1 function, 300 entries), Standard ₹99/month, Premium ₹199/month.\n- Start: ${SITE}/purchase\n- Prices: ${SITE}/pricing?product=moitech\n- Guide: ${SITE}/user-guide/moitech`,
   },
   {
     id: 'mahal',

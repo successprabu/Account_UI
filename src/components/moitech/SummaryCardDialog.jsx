@@ -94,17 +94,25 @@ export const drawSummary = (canvas, d, L, showAmounts = true) => {
   box(110, y, half, 160, L.guests, Number(d.guests || 0).toLocaleString('en-IN'));
   box(110 + half + 30, y, half, 160, L.villages, Number(d.villages || 0).toLocaleString('en-IN'));
   y += 190;
+  const gold = Number(d.goldGrams) > 0
+    ? `${Number(d.goldGrams).toLocaleString('en-IN', { maximumFractionDigits: 3 })} g · ${d.goldGifts}`
+    : null;
   if (showAmounts && Number(d.online) > 0) {
-    box(110, y, half, 160, L.cash, inr(d.cash));
-    box(110 + half + 30, y, half, 160, L.online, inr(d.online));
+    // Cash, online and gold share one row when all three are there, so the top villages still fit.
+    const n = gold ? 3 : 2;
+    const w = (W - 220 - 30 * (n - 1)) / n;
+    box(110, y, w, 160, L.cash, inr(d.cash));
+    box(110 + w + 30, y, w, 160, L.online, inr(d.online));
+    if (gold) box(110 + 2 * (w + 30), y, w, 160, L.gold, gold);
     y += 190;
-  }
-  if (Number(d.goldGrams) > 0) {
-    box(110, y, W - 220, 150, L.gold, `${Number(d.goldGrams).toLocaleString('en-IN', { maximumFractionDigits: 3 })} g · ${d.goldGifts}`);
+  } else if (gold) {
+    box(110, y, W - 220, 150, L.gold, gold);
     y += 180;
   }
 
-  const top = (d.topVillages || []).slice(0, H - y > 330 ? 5 : 3);
+  // As many top villages as fit above the thank-you line (the header takes 50px, each row 46px).
+  const room = Math.floor((H - 200 - (y + 80)) / 46) + 1;
+  const top = room > 0 ? (d.topVillages || []).slice(0, Math.min(5, room)) : [];
   if (top.length) {
     ctx.textAlign = 'left';
     ctx.fillStyle = GOLD;

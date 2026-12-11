@@ -287,6 +287,24 @@
         {
           "title": "Use the mobile app",
           "text": "Download the Android app from the website (Get the app) and sign in with the same mobile number and password. Bookings, payments, invoices, reminders, expenses, prices and packages, reviews, vendors, the checklist and reports all work in the app."
+        },
+        {
+          "title": "Help & support",
+          "text": "Open Help & support in the menu. Choose what it is about, write a short subject and what happened, and tap Send request. Our team replies on the same screen, usually within one working day, and you get a notification in the app.",
+          "points": [
+            "Your requests and our replies are listed below the form. Tap Close request when it is solved.",
+            "For something urgent, the same screen has our phone, WhatsApp and email."
+          ]
+        },
+        {
+          "title": "Community",
+          "text": "Open Community in the app menu to see posts from everyone using the MySuccess app. Tap + to post: write something and add up to 4 photos from the camera or gallery. Share photos of your decorated hall and happy functions.",
+          "points": [
+            "Tap the heart to like a post and open it to comment. The person who posted gets a notification.",
+            "Use ⋮ on a post to report it or block a person; you will not see their posts or comments again.",
+            "Be kind and share only photos you are allowed to share. Posts reported by several people are hidden and reviewed by our team.",
+            "Community is in the Android app only."
+          ]
         }
       ]
     }
