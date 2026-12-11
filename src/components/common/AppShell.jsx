@@ -42,6 +42,7 @@ import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined';
 import LogoutIcon from '@mui/icons-material/Logout';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
+import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
 import ChangePasswordDialog from './ChangePasswordDialog';
@@ -76,6 +77,7 @@ const NAV = [
   { key: 'registerClient', fallback: 'Register client', to: '/register-client', icon: <PersonAddAltOutlinedIcon />, roles: ['SU'] },
   { key: 'enquiries', fallback: 'Enquiries', to: '/enquiries', icon: <MarkEmailUnreadOutlinedIcon />, roles: ['SU'] },
   { key: 'supportRequests', fallback: 'Support requests', to: '/support-requests', icon: <SupportAgentOutlinedIcon />, roles: ['SU'] },
+  { key: 'payments', fallback: 'Payments', to: '/payments', icon: <PaymentsOutlinedIcon />, roles: ['SU'] },
   { key: 'partners', fallback: 'Partners', to: '/partners', icon: <HandshakeOutlinedIcon />, roles: ['SU'] },
   { key: 'mahalBookings', fallback: 'Bookings', to: '/mahal-bookings', icon: <EventAvailableOutlinedIcon />, roles: ['SU', 'MU', 'MS'] },
   { key: 'myMahals', fallback: 'My mahals', to: '/my-mahals', icon: <ApartmentOutlinedIcon />, roles: ['SU', 'MU'] },

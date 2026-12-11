@@ -39,6 +39,7 @@ const Dashboard = () => {
 
   const actions = [
     { to: '/enquiries', label: t('enquiries', { defaultValue: 'Enquiries' }), description: t('enquiriesHint', { defaultValue: 'Messages from the website' }), icon: <MarkEmailUnreadOutlinedIcon />, color: '#ef4444' },
+    { to: '/payments', label: t('payments', { defaultValue: 'Payments' }), description: t('paymentsHint', { defaultValue: 'Started, paid, failed, needs attention' }), icon: <PaymentsOutlinedIcon />, color: '#16a34a' },
     { to: '/support-requests', label: t('supportRequests', { defaultValue: 'Support requests' }), description: t('supportRequestsHint', { defaultValue: 'Problems customers raised in the app' }), icon: <SupportAgentOutlinedIcon />, color: '#14b8a6' },
     { to: '/client-list', label: t('Clients'), description: t('clientsHint', { defaultValue: 'All DigiMoi customers' }), icon: <PeopleAltOutlinedIcon /> },
     { to: '/register-client?type=moitech', label: t('registerMoitechClient', { defaultValue: 'Register DigiMoi client' }), description: t('registerMoitechClientHint', { defaultValue: 'New DigiMoi account, 7 days free' }), icon: <PersonAddAltOutlinedIcon />, color: '#10b981' },

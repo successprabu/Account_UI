@@ -25,3 +25,13 @@ export const reconcilePayments = () => call({ method: 'post', url: 'Payment/reco
 
 /** Super admin: checks one Razorpay payment (pay_…) step by step and switches its plan on if it was missed. */
 export const recheckPayment = (paymentId) => call({ method: 'post', url: 'Payment/recheck', data: { paymentId }, headers: auth() });
+
+/** The checkout reports a failed payment ({ orderId, paymentId, reason }) or a closed window ({ orderId, cancelled: true }). */
+export const reportPaymentFailure = (r) => call({ method: 'post', url: 'Payment/failed', data: r });
+
+/** Super admin: payment orders with status tabs (Captured = needs attention, Created, Paid, Failed). */
+export const listPaymentOrders = ({ status, search, page = 1, pageSize = 25 } = {}) =>
+  call({ method: 'get', url: 'Payment/admin/list', params: { status: status || undefined, search: search || undefined, page, pageSize }, headers: auth() });
+export const scanPayments = () => call({ method: 'post', url: 'Payment/admin/scan', headers: auth(), timeout: 120000 });
+export const adminActivatePlan = (orderId, force = false, note = '') =>
+  call({ method: 'post', url: 'Payment/admin/activate', data: { orderId, force, note }, headers: auth() });

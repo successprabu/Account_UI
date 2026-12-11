@@ -51,7 +51,7 @@ const MyPlan = () => {
     <Box sx={{ maxWidth: 640, mx: 'auto' }}>
       <Typography variant="h5" fontWeight={800}>{tx('My plan & billing')}</Typography>
       <Typography color="text.secondary" sx={{ mb: 3 }}>{tx('See your plan, renew it, or turn on AutoPay so it renews by itself.')}</Typography>
-      {payIssue && (
+      {payIssue?.paymentId && (
         <Alert severity="warning" sx={{ mb: 2, wordBreak: 'break-word' }}>
           {tx('We received your payment but could not switch your plan on yet. Please contact support with this payment id:')} <b>{payIssue.paymentId}</b>
         </Alert>
