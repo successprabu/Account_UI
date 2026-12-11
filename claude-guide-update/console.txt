@@ -1,78 +1,78 @@
 [en desktop] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en desktop] console: Failed to load resource: net::ERR_FAILED
-[en desktop] / loaded in 1657 ms, title: MySuccess Technologies | Mahal Management, School ERP, DigiMoi & Construction App
+[en desktop] / loaded in 1471 ms, title: MySuccess Technologies | Mahal Management, School ERP, DigiMoi & Construction App
 [en desktop] console: Access to fetch at 'https://successapi.azurewebsites.net/api/MahalAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en desktop] console: Failed to load resource: net::ERR_FAILED
 [en desktop] console: Access to fetch at 'https://successapi.azurewebsites.net/api/MahalBooking/Public/Search' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en desktop] console: Failed to load resource: net::ERR_FAILED
-[en desktop] /mahals loaded in 1151 ms, title: Book a Marriage Hall Online | Check Free Dates & Prices
+[en desktop] /mahals loaded in 1041 ms, title: Book a Marriage Hall Online | Check Free Dates & Prices
 [en desktop] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en desktop] console: Failed to load resource: net::ERR_FAILED
-[en desktop] /services loaded in 866 ms, title: Products | Mahal Management, School ERP, DigiMoi, Construction App & Custom Software
+[en desktop] /services loaded in 804 ms, title: Products | Mahal Management, School ERP, DigiMoi, Construction App & Custom Software
 [en desktop] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en desktop] console: Failed to load resource: net::ERR_FAILED
-[en desktop] /pricing loaded in 849 ms, title: Pricing: Mahal Management, DigiMoi, Construction App & School ERP | MySuccess
+[en desktop] /pricing loaded in 797 ms, title: Pricing: Mahal Management, DigiMoi, Construction App & School ERP | MySuccess
 [en desktop] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en desktop] console: Failed to load resource: net::ERR_FAILED
-[en desktop] /about loaded in 802 ms, title: About Us | MySuccess Technologies
+[en desktop] /about loaded in 774 ms, title: About Us | MySuccess Technologies
 [en desktop] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en desktop] console: Failed to load resource: net::ERR_FAILED
-[en desktop] /contactus loaded in 799 ms, title: Contact Us | MySuccess Technologies
+[en desktop] /contactus loaded in 774 ms, title: Contact Us | MySuccess Technologies
 [en desktop] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en desktop] console: Failed to load resource: net::ERR_FAILED
-[en desktop] /terms loaded in 795 ms, title: Terms and Conditions | MySuccess Technologies
+[en desktop] /terms loaded in 768 ms, title: Terms and Conditions | MySuccess Technologies
 [en desktop] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en desktop] console: Failed to load resource: net::ERR_FAILED
-[en desktop] /moi-calculator loaded in 806 ms, title: Moi Calculator: How Much Moi to Return | DigiMoi
+[en desktop] /moi-calculator loaded in 771 ms, title: Moi Calculator: How Much Moi to Return | DigiMoi
 [en phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en phone] console: Failed to load resource: net::ERR_FAILED
-[en phone] / loaded in 1387 ms, title: MySuccess Technologies | Mahal Management, School ERP, DigiMoi & Construction App
+[en phone] / loaded in 1301 ms, title: MySuccess Technologies | Mahal Management, School ERP, DigiMoi & Construction App
 [en phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/MahalAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en phone] console: Failed to load resource: net::ERR_FAILED
 [en phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/MahalBooking/Public/Search' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en phone] console: Failed to load resource: net::ERR_FAILED
-[en phone] /mahals loaded in 1053 ms, title: Book a Marriage Hall Online | Check Free Dates & Prices
+[en phone] /mahals loaded in 998 ms, title: Book a Marriage Hall Online | Check Free Dates & Prices
 [en phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en phone] console: Failed to load resource: net::ERR_FAILED
-[en phone] /services loaded in 811 ms, title: Products | Mahal Management, School ERP, DigiMoi, Construction App & Custom Software
+[en phone] /services loaded in 785 ms, title: Products | Mahal Management, School ERP, DigiMoi, Construction App & Custom Software
 [en phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en phone] console: Failed to load resource: net::ERR_FAILED
-[en phone] /pricing loaded in 800 ms, title: Pricing: Mahal Management, DigiMoi, Construction App & School ERP | MySuccess
+[en phone] /pricing loaded in 767 ms, title: Pricing: Mahal Management, DigiMoi, Construction App & School ERP | MySuccess
 [en phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en phone] console: Failed to load resource: net::ERR_FAILED
-[en phone] /about loaded in 783 ms, title: About Us | MySuccess Technologies
+[en phone] /about loaded in 752 ms, title: About Us | MySuccess Technologies
 [en phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en phone] console: Failed to load resource: net::ERR_FAILED
-[en phone] /contactus loaded in 776 ms, title: Contact Us | MySuccess Technologies
+[en phone] /contactus loaded in 751 ms, title: Contact Us | MySuccess Technologies
 [en phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en phone] console: Failed to load resource: net::ERR_FAILED
-[en phone] /terms loaded in 774 ms, title: Terms and Conditions | MySuccess Technologies
+[en phone] /terms loaded in 745 ms, title: Terms and Conditions | MySuccess Technologies
 [en phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [en phone] console: Failed to load resource: net::ERR_FAILED
-[en phone] /moi-calculator loaded in 808 ms, title: Moi Calculator: How Much Moi to Return | DigiMoi
+[en phone] /moi-calculator loaded in 749 ms, title: Moi Calculator: How Much Moi to Return | DigiMoi
 [ta phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [ta phone] console: Failed to load resource: net::ERR_FAILED
-[ta phone] / loaded in 1395 ms, title: MySuccess Technologies | Mahal Management, School ERP, DigiMoi & Construction App
+[ta phone] / loaded in 1305 ms, title: MySuccess Technologies | Mahal Management, School ERP, DigiMoi & Construction App
 [ta phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/MahalAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [ta phone] console: Failed to load resource: net::ERR_FAILED
 [ta phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/MahalBooking/Public/Search' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [ta phone] console: Failed to load resource: net::ERR_FAILED
-[ta phone] /mahals loaded in 1035 ms, title: Book a Marriage Hall Online | Check Free Dates & Prices
+[ta phone] /mahals loaded in 991 ms, title: Book a Marriage Hall Online | Check Free Dates & Prices
 [ta phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [ta phone] console: Failed to load resource: net::ERR_FAILED
-[ta phone] /services loaded in 800 ms, title: Products | Mahal Management, School ERP, DigiMoi, Construction App & Custom Software
+[ta phone] /services loaded in 764 ms, title: Products | Mahal Management, School ERP, DigiMoi, Construction App & Custom Software
 [ta phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [ta phone] console: Failed to load resource: net::ERR_FAILED
-[ta phone] /pricing loaded in 785 ms, title: Pricing: Mahal Management, DigiMoi, Construction App & School ERP | MySuccess
+[ta phone] /pricing loaded in 765 ms, title: Pricing: Mahal Management, DigiMoi, Construction App & School ERP | MySuccess
 [ta phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [ta phone] console: Failed to load resource: net::ERR_FAILED
-[ta phone] /about loaded in 774 ms, title: About Us | MySuccess Technologies
+[ta phone] /about loaded in 745 ms, title: About Us | MySuccess Technologies
 [ta phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [ta phone] console: Failed to load resource: net::ERR_FAILED
-[ta phone] /contactus loaded in 776 ms, title: Contact Us | MySuccess Technologies
+[ta phone] /contactus loaded in 748 ms, title: Contact Us | MySuccess Technologies
 [ta phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [ta phone] console: Failed to load resource: net::ERR_FAILED
-[ta phone] /terms loaded in 772 ms, title: Terms and Conditions | MySuccess Technologies
+[ta phone] /terms loaded in 746 ms, title: Terms and Conditions | MySuccess Technologies
 [ta phone] console: Access to fetch at 'https://successapi.azurewebsites.net/api/SupportAi/Status' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [ta phone] console: Failed to load resource: net::ERR_FAILED
-[ta phone] /moi-calculator loaded in 771 ms, title: Moi Calculator: How Much Moi to Return | DigiMoi
+[ta phone] /moi-calculator loaded in 746 ms, title: Moi Calculator: How Much Moi to Return | DigiMoi
