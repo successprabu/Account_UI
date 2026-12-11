@@ -8,6 +8,8 @@ import { getMoiBook } from '../../api/moiPlus';
 import { rupees } from '../moitech/shared';
 import { EmptyState, notify } from '../ui';
 import { useTx } from '../../language/site';
+import MoiCoverCard, { readCover, useCoverLabels } from '../moitech/MoiCoverCard';
+import { COVER_CSS, coverHtml } from '../moitech/moiCover';
 
 const readUser = () => {
   try {
@@ -24,7 +26,7 @@ const CARD_TEXT = {
   en: 'Thank you for your presence, blessings and kind gift.',
 };
 
-const printHtml = (title, body, tx) => {
+const printHtml = (title, body, tx, extraCss = '') => {
   const w = window.open('', '_blank');
   if (!w) {
     notify.error(tx('Allow pop-ups for this site to open the report.'));
@@ -40,6 +42,7 @@ const printHtml = (title, body, tx) => {
       break-inside:avoid;display:flex;flex-direction:column;justify-content:space-between;text-align:center;background:#FFFBEB}
     .card .to{font-size:16px;font-weight:800} .card .pl{color:#555;font-size:12px} .card .msg{font-size:13px;margin:6px 0}
     .card .amt{font-size:15px;font-weight:700;color:#92400E} .card .from{font-size:12px;color:#333}
+    ${extraCss}
   </style></head><body>${body}<script>window.onload=()=>setTimeout(()=>window.print(),400)</script></body></html>`);
   w.document.close();
 };
@@ -53,6 +56,8 @@ const MoiBook = () => {
   const [lang, setLang] = useState('ta');
   const [cardText, setCardText] = useState(CARD_TEXT.ta);
   const [showAmount, setShowAmount] = useState('yes');
+  const [cover, setCover] = useState(null);
+  const coverLabels = useCoverLabels();
 
   useEffect(() => {
     if (!user.functionId) {
@@ -61,7 +66,10 @@ const MoiBook = () => {
       return;
     }
     getMoiBook(user.functionId).then((r) => {
-      if (r.ok) setData(r.data);
+      if (r.ok) {
+        setData(r.data);
+        setCover(readCover(user.functionId, r.data?.function));
+      }
       else {
         setError(tx(r.message));
         setData({ items: [], function: {} });
@@ -86,6 +94,7 @@ const MoiBook = () => {
   }, [data]);
   const grand = villages.reduce((s, v) => s + v.total, 0);
   const fn = data?.function || {};
+  const totals = { givers: (data?.items || []).length, villages: villages.length, amount: grand };
 
   const printBook = () => {
     let i = 0;
@@ -93,9 +102,10 @@ const MoiBook = () => {
       i += 1;
       return `<tr><td class="n">${i}</td><td>${esc([r.initial, r.name].filter(Boolean).join('. '))}</td><td>${esc(r.phoneNo || '')}</td><td class="n">${num(r.oldAmount)}</td><td class="n">${num(r.amount)}</td></tr>`;
     }).join('')}<tr class="s"><td colspan="3">${esc(v.village)} · ${esc(tx('Total'))}</td><td class="n">${num(v.old)}</td><td class="n">${num(v.total)}</td></tr>`).join('');
-    printHtml(`${fn.functionName} - Moi`, `<h1>${esc(fn.functionName)}</h1><div class="sub">${esc([fn.funPersionNames, day(fn.functionDate), fn.mahalName].filter(Boolean).join(' · '))}</div>
+    const front = cover && cover.enabled !== false ? coverHtml(cover, coverLabels, totals) : '';
+    printHtml(`${fn.functionName} - Moi`, `${front}<h1>${esc(fn.functionName)}</h1><div class="sub">${esc([fn.funPersionNames, day(fn.functionDate), fn.mahalName].filter(Boolean).join(' · '))}</div>
       <table><thead><tr><th>#</th><th>${esc(tx('Name'))}</th><th>${esc(tx('Mobile'))}</th><th>${esc(tx('Old moi'))}</th><th>${esc(tx('New moi'))}</th></tr></thead><tbody>${rows}</tbody></table>
-      <div class="grand">${esc(tx('Grand total'))}: ₹${num(grand)} · ${(data?.items || []).length} ${esc(tx('givers'))}</div>`, tx);
+      <div class="grand">${esc(tx('Grand total'))}: ₹${num(grand)} · ${(data?.items || []).length} ${esc(tx('givers'))}</div>`, tx, front ? COVER_CSS : '');
   };
 
   const printCards = () => {
@@ -110,6 +120,10 @@ const MoiBook = () => {
       <Typography variant="h4" fontWeight={800}>{tx('Moi book')}</Typography>
       <Typography color="text.secondary" sx={{ mb: 2 }}>{tx('Print the moi list village by village, like the family notebook, and thank-you cards for every giver.')}</Typography>
       {error && <Alert severity="warning" sx={{ mb: 2 }}>{error}</Alert>}
+
+      {cover && data?.items?.length > 0 && (
+        <MoiCoverCard functionId={user.functionId} fn={fn} totals={totals} value={cover} onChange={setCover} />
+      )}
 
       <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mb: 2 }}>
         <Card sx={{ p: 2, flex: 1 }}>
