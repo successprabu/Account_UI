@@ -3083,8 +3083,10 @@ html:not([lang^='en']) .showcase-copy .who {
   background: rgba(212, 160, 23, 0.08);
 }
 .compare svg {
+  display: block;
   width: 20px;
   height: 20px;
+  margin: 0 auto;
   color: var(--emerald);
 }
 .compare .off {
