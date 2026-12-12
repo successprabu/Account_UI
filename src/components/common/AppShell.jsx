@@ -27,6 +27,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
 import AutoStoriesOutlinedIcon from '@mui/icons-material/AutoStoriesOutlined';
 import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
+import DeleteSweepOutlinedIcon from '@mui/icons-material/DeleteSweepOutlined';
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined';
@@ -79,6 +80,7 @@ const NAV = [
   { key: 'supportRequests', fallback: 'Support requests', to: '/support-requests', icon: <SupportAgentOutlinedIcon />, roles: ['SU'] },
   { key: 'payments', fallback: 'Payments', to: '/payments', icon: <PaymentsOutlinedIcon />, roles: ['SU'] },
   { key: 'partners', fallback: 'Partners', to: '/partners', icon: <HandshakeOutlinedIcon />, roles: ['SU'] },
+  { key: 'dataRemoval', fallback: 'Data removal', to: '/data-removal', icon: <DeleteSweepOutlinedIcon />, roles: ['SU'] },
   { key: 'mahalBookings', fallback: 'Bookings', to: '/mahal-bookings', icon: <EventAvailableOutlinedIcon />, roles: ['SU', 'MU', 'MS'] },
   { key: 'myMahals', fallback: 'My mahals', to: '/my-mahals', icon: <ApartmentOutlinedIcon />, roles: ['SU', 'MU'] },
   { key: 'mahalExpenses', fallback: 'Expenses and profit', to: '/mahal-expenses', icon: <ReceiptLongOutlinedIcon />, roles: ['SU', 'MU'] },

@@ -6,7 +6,7 @@ import SmartLink from '../../components/SmartLink';
 import { PageHero, SectionHead } from '../../components/Sections';
 import { useT } from '../../components/i18n';
 import { SCHOOL_PRICING_URL } from '../../lib/products';
-import { MOI_COMPARE, MOI_PLANS, PASS_TERMS } from '../../../src/components/billing/moiPlans';
+import { ACCESS_TERMS, MOI_COMPARE, MOI_PLANS, PASS_TERMS } from '../../../src/components/billing/moiPlans';
 
 const inr = (v) => Number(v).toLocaleString('en-IN');
 
@@ -131,7 +131,8 @@ const faqs = (product) => [
     ? [
         { q: 'Function Pass or Standard: which one do I need?', a: 'Only one wedding or function this year? The ₹299 pass is enough. If you have several functions a year, or want to track moi to return with reminders, Standard at ₹999 a year is better value.' },
         { q: 'What does Premium add over Standard?', a: 'Unlimited helper users, AI that reads old notebooks from photos and takes whole entries by voice, your own name on slips, the moi book and thank-you cards, moi given vs received by village and by year, and priority WhatsApp support on the function day.' },
-        { q: 'Do I lose my entries when the pass or plan ends?', a: 'No. Your records, reports and downloads stay as they are. Only new entries stop until you renew.' },
+        { q: 'What happens when my trial, pass or plan ends?', a: 'DigiMoi is locked on web and mobile until you renew: ₹149 a month, or a yearly plan. The pass lasts 97 days from the day you register (the 7-day trial + 90 days).' },
+        { q: 'How long is my data kept after it ends?', a: 'Renew within 3 months of the end date, otherwise your data will not be kept. Download your reports and moi book before your pass or plan ends.' },
       ]
     : [{ q: 'Can I change plans later?', a: 'Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately.' }]),
   { q: 'What payment methods do you accept?', a: 'We accept all major credit/debit cards, UPI, Net Banking, and mobile wallets through Razorpay.' },
@@ -314,6 +315,14 @@ export default function PricingPage() {
                 <a className="btn btn-gold" href={payHref(MOI_PLANS[1])}>
                   {t('Buy the pass')}
                 </a>
+              </div>
+              <div className="royal-card pass-how" id="access">
+                <h2>{t('How long DigiMoi stays open')}</h2>
+                <ul>
+                  {ACCESS_TERMS.map((x) => (
+                    <li key={x}>{t(x)}</li>
+                  ))}
+                </ul>
               </div>
             </>
           )}

@@ -11,6 +11,7 @@ import CardActions from '@mui/material/CardActions';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
+import Alert from '@mui/material/Alert';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -46,7 +47,8 @@ import { loadCheckout } from '../../api/mahalOps';
 import { REACT_APP_RAZORPAY_KEY_ID, SAVE_PAYMENT_ORDER_API, VERIFY_PAYMENT_API } from '../common/CommonApiURL';
 import { SCHOOL_PRICING_URL } from '../public/products';
 import { notify } from '../ui';
-import { MOI_PLANS } from '../billing/moiPlans';
+import { ACCESS_TERMS, MOI_PLANS, MOI_PRICES } from '../billing/moiPlans';
+import { getPlanStatus } from '../billing/PlanLimit';
 import PassBuyDialog from '../billing/PassBuyDialog';
 import ConfirmationNumberOutlinedIcon from '@mui/icons-material/ConfirmationNumberOutlined';
 
@@ -78,8 +80,11 @@ const PricingPage = () => {
   const wanted = params.get('product');
   const product = wanted === 'mahal' || wanted === 'construction' ? wanted : 'moitech';
   const [selectedPlan, setSelectedPlan] = useState('premium');
-  // DigiMoi is sold yearly; a link with cycle=monthly (renewing an existing monthly plan) still shows monthly.
-  const [monthlyRenew] = useState(() => params.get('cycle') === 'monthly');
+  // DigiMoi is sold yearly. Monthly (Standard ₹149) shows for a link with cycle=monthly (the renew screen, or renewing
+  // a monthly plan) and for accounts whose access has ended or ends within 7 days.
+  const [monthlyLink] = useState(() => params.get('cycle') === 'monthly');
+  const [monthlyOpen, setMonthlyOpen] = useState(false);
+  const monthlyRenew = monthlyLink || monthlyOpen;
   const [billingCycle, setBillingCycle] = useState(() => (product === 'moitech' && params.get('cycle') !== 'monthly' ? 'yearly' : 'monthly'));
   const [passOpen, setPassOpen] = useState(false);
   // 'once' = pay for one period (old flow); 'auto' = Razorpay subscription that renews by itself.
@@ -93,6 +98,17 @@ const PricingPage = () => {
     setAutoPay(r.ok ? r.data?.autoPay || null : null);
   }, [product]);
   useEffect(() => { loadAutoPay(); }, [loadAutoPay]);
+  useEffect(() => {
+    if (product !== 'moitech' || !readUser()?.primary_phone) return;
+    getPlanStatus().then((r) => {
+      const s = r.ok ? r.data : null;
+      if (!s?.accessEnd) return;
+      if (s.locked || new Date(s.accessEnd) - Date.now() < 7 * 86400000) {
+        setMonthlyOpen(true);
+        setBillingCycle('monthly');
+      }
+    });
+  }, [product]);
 
   // Signed out: send to login with the chosen plan in ?next=, so payment opens as soon as they are back.
   const goSignIn = (plan) => {
@@ -159,7 +175,7 @@ const PricingPage = () => {
     standard: { color: '#10B981', icon: <StarIcon /> },
     premium: { color: '#F59E0B', icon: <EmojiEventsIcon /> },
   };
-  const MONTHLY = { standard: 99, premium: 199 };
+  const MONTHLY = { standard: MOI_PRICES.monthly, premium: 199 };
   const moitechPlans = MOI_PLANS.map((p) => {
     const monthly = monthlyRenew && billingCycle === 'monthly' && MONTHLY[p.id];
     return {
@@ -544,7 +560,7 @@ const PricingPage = () => {
               <ToggleButton value="monthly">{tx("Monthly")}</ToggleButton>
               <ToggleButton value="yearly">{tx("Yearly")}</ToggleButton>
             </ToggleButtonGroup>
-            <Chip label={tx("Save 16%")} color="secondary" sx={{ ml: 2 }} />
+            <Chip label={tx('Yearly saves more')} color="secondary" sx={{ ml: 2 }} />
           </Box>
         </motion.div>
       </Box>
@@ -663,6 +679,14 @@ const PricingPage = () => {
         ))}
       </Grid>
 
+      {product === 'moitech' && (
+        <Alert severity="info" icon={false} sx={{ mt: 3 }}>
+          <Typography variant="subtitle2" gutterBottom>{tx('How long DigiMoi stays open')}</Typography>
+          <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
+            {ACCESS_TERMS.map((x) => <Typography component="li" variant="body2" key={x}>{tx(x)}</Typography>)}
+          </Box>
+        </Alert>
+      )}
       {product === 'moitech' && (
         <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center', mt: 3 }}>
           <a href="/terms#digimoi-pass">{tx('How the ₹299 Function Pass works')}</a>{' · '}

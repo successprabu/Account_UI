@@ -66,9 +66,9 @@ describe('Demo and pricing per product', () => {
     expect(screen.queryByRole('button', { name: /^monthly$/i })).not.toBeInTheDocument();
   });
 
-  it('a monthly renewal link still shows the monthly prices', async () => {
+  it('a monthly link shows Standard at ₹149 a month', async () => {
     await renderAt('/checkout?product=moitech&plan=standard&cycle=monthly');
-    expect(await screen.findByText('₹99', {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByText('₹149', {}, { timeout: 5000 })).toBeInTheDocument();
   });
 
   it('buying the pass asks a visitor to sign in first', async () => {

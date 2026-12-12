@@ -13,7 +13,7 @@ import { useT } from '../components/i18n';
 const ASSURE = [
   { icon: 'handshake', title: 'Free consultation', text: 'Reach us by phone, email or WhatsApp' },
   { icon: 'sparkles', title: 'Free trial', text: 'Try any product free. No card needed.' },
-  { icon: 'wallet', title: 'Plans from ₹99/month', text: 'Pay by UPI, card or net banking' },
+  { icon: 'wallet', title: 'Plans from ₹149/month', text: 'Pay by UPI, card or net banking' },
   { icon: 'language', title: 'Your language', text: 'English, Tamil, Hindi, Telugu, Kannada and Malayalam.' },
 ];
 
@@ -63,7 +63,7 @@ const FEATURES = [
   { icon: 'report', title: 'Ready-made reports', text: 'Download clear reports as PDF or Excel whenever you need them.' },
   { icon: 'team', title: 'Roles for your team', text: 'Give owners, managers and staff the access each one needs.' },
   { icon: 'lock', title: 'Secure in the cloud', text: 'Your data is stored online with secure sign-in, not on one computer.' },
-  { icon: 'wallet', title: 'Simple pricing', text: 'Start free, then plans from ₹99 a month. Pay by UPI, card or net banking.' },
+  { icon: 'wallet', title: 'Simple pricing', text: 'Start free, then plans from ₹149 a month. Pay by UPI, card or net banking.' },
 ];
 
 /** "Made for …" with the words taking turns. */
