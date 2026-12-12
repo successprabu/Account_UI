@@ -7,6 +7,9 @@ import { auth, call } from '../../api/mahal';
 import { useTx } from '../../language/site';
 import PassBuyDialog from './PassBuyDialog';
 
+/** The hall owner's Mahal plan: { plan, paid, endDate, daysLeft, ended, monthly, yearly, autoPay, isOwner }. */
+export const getMahalPlan = () => call({ method: 'get', url: 'MahalBooking/Plan', headers: auth() });
+
 const EVENT = 'mysuccess:plan-limit';
 
 /** Plan status of the signed-in Moitech account: { plan, paid, endDate, daysLeft, receipts, receiptLimit, grace, canAddEntries, canAddReceipts, reason }. */
@@ -37,6 +40,7 @@ export const PlanLimitDialog = () => {
   const d = info?.data || {};
   const [passFor, setPassFor] = useState(0);
   const premiumOnly = d.reason === 'premium_feature' || d.reason === 'helper_limit';
+  const mahal = d.product === 'mahal';
   const canPass = d.functionId > 0 && d.passPrice > 0 && !premiumOnly && d.reason !== 'paid_feature';
   return (
     <>
@@ -45,7 +49,9 @@ export const PlanLimitDialog = () => {
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <WorkspacePremiumOutlinedIcon color="primary" />
         {tx(
-          d.reason === 'premium_feature' ? 'A Premium feature'
+          d.reason === 'mahal_trial_ended' ? 'Your free month has ended'
+            : d.reason === 'mahal_plan_ended' ? 'Your plan has ended'
+            : d.reason === 'premium_feature' ? 'A Premium feature'
             : d.reason === 'helper_limit' ? 'Helper limit reached'
             : d.reason === 'paid_feature' ? 'Comes with Standard and Premium'
             : d.reason === 'receipt_limit' ? 'Free receipts used up'
@@ -59,7 +65,9 @@ export const PlanLimitDialog = () => {
         {d.receiptLimit > 0 && (
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{tx('{{n}} of {{limit}} free receipts used', { n: d.receipts, limit: d.receiptLimit })}</Typography>
         )}
-        {premiumOnly ? (
+        {mahal ? (
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>{tx('Mahal Management: ₹{{m}} a month or ₹{{y}} a year. Pay once or turn on AutoPay.', { m: Number(d.monthly || 4999).toLocaleString('en-IN'), y: Number(d.yearly || 49999).toLocaleString('en-IN') })}</Typography>
+        ) : premiumOnly ? (
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>{tx('Premium ₹1,999/year: unlimited helpers, AI notebook reading and voice entry, your name on prints, and village and year reports.')}</Typography>
         ) : (
           <>
@@ -77,7 +85,7 @@ export const PlanLimitDialog = () => {
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2.5 }}>
         <Button onClick={() => setInfo(null)}>{tx('Close')}</Button>
-        <Button variant="contained" component={RouterLink} to={premiumOnly ? '/checkout?product=moitech&plan=premium&cycle=yearly' : '/checkout?product=moitech'} onClick={() => setInfo(null)}>{tx(premiumOnly ? 'Choose Premium' : 'Choose a plan')}</Button>
+        <Button variant="contained" component={RouterLink} to={mahal ? '/checkout?product=mahal' : premiumOnly ? '/checkout?product=moitech&plan=premium&cycle=yearly' : '/checkout?product=moitech'} onClick={() => setInfo(null)}>{tx(premiumOnly && !mahal ? 'Choose Premium' : 'Choose a plan')}</Button>
       </DialogActions>
     </Dialog>
     </>
@@ -113,6 +121,31 @@ export const MoitechPlanBanner = () => {
       {!blocked && !s.paid && s.receiptLimit > 0 && (
         <Stack sx={{ mt: 0.75, maxWidth: 320 }}><LinearProgress variant="determinate" value={Math.min(100, (s.receipts / s.receiptLimit) * 100)} /></Stack>
       )}
+    </Alert>
+  );
+};
+
+/**
+ * Mahal dashboard banner: free month days left (from 7 days before the end), or that new bookings are paused.
+ * Hidden on a paid plan with more than 7 days left (PlanReminder covers paid plans).
+ */
+export const MahalPlanBanner = () => {
+  const tx = useTx();
+  const [p, setP] = useState(null);
+  useEffect(() => {
+    getMahalPlan().then((r) => r.ok && setP(r.data));
+  }, []);
+  if (!p || p.paid || (!p.ended && p.daysLeft > 7)) return null;
+  const date = new Date(p.endDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+  return (
+    <Alert
+      severity={p.ended ? 'error' : 'warning'}
+      sx={{ mb: 2 }}
+      action={p.isOwner && <Button color="inherit" size="small" component={RouterLink} to="/checkout?product=mahal">{tx('Choose a plan')}</Button>}
+    >
+      {p.ended
+        ? tx('Your free month has ended. Choose a plan to add or confirm bookings. Everything else keeps working.')
+        : tx('Your free month ends on {{date}}. Choose a plan to keep adding bookings.', { date })}
     </Alert>
   );
 };

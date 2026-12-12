@@ -64,6 +64,7 @@ const LiveTotals = lazy(() => import("./components/screen/LiveTotals"));
 const MoiReceipt = lazy(() => import("./components/screen/MoiReceipt"));
 const PayPage = lazy(() => import("./components/screen/PayPage"));
 const InvoicePage = lazy(() => import("./components/screen/InvoicePage"));
+const AutoPayPage = lazy(() => import("./components/screen/AutoPayPage"));
 const ThankGivers = lazy(() => import("./components/screen/ThankGivers"));
 const MoiReturn = lazy(() => import("./components/screen/MoiReturn"));
 const MoiBook = lazy(() => import("./components/screen/MoiBook"));
@@ -172,6 +173,7 @@ const Router = () => {
         <Route path="moi/:token" element={<GuestMoi />} />
         <Route path="live/:token" element={<LiveTotals />} />
         <Route path="receipt/:token" element={<MoiReceipt />} />
+        <Route path="pay/autopay/:subscriptionId" element={<AutoPayPage />} />
         <Route path="pay/:orderId" element={<PayPage />} />
         <Route path="invoice/:orderId" element={<InvoicePage />} />
         <Route path="invite/:token" element={<InviteCard />} />
