@@ -24,6 +24,7 @@ const PayPage = () => {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState('');
+  const [invoiceUrl, setInvoiceUrl] = useState('');
   const completed = useRef(false);
 
   useEffect(() => {
@@ -31,6 +32,7 @@ const PayPage = () => {
       if (!r.ok) setError(r.message || 'This payment link is not valid.');
       else {
         setInfo(r.data);
+        if (r.data?.invoiceUrl) setInvoiceUrl(r.data.invoiceUrl);
         if (r.data?.status === 'Paid') setDone(r.data.plan === 'Pass' ? 'Pass is active for this function. You can keep adding entries.' : 'Your plan is now active.');
       }
     });
@@ -58,7 +60,10 @@ const PayPage = () => {
         completed.current = true;
         const v = await payDone({ orderId: info.orderId, t, paymentId: res.razorpay_payment_id, signature: res.razorpay_signature });
         setBusy(false);
-        if (v.ok) setDone(v.message);
+        if (v.ok) {
+          setDone(v.message);
+          if (v.data?.invoiceUrl) setInvoiceUrl(v.data.invoiceUrl);
+        }
         else setError(v.message);
       },
       modal: {
@@ -94,6 +99,9 @@ const PayPage = () => {
                 <Alert severity="success" icon={<CheckCircleIcon />}>
                   <Typography fontWeight={700}>{tx(done)}</Typography>
                   <Typography variant="body2">{tx('You can go back to the app now.')}</Typography>
+                  {invoiceUrl && (
+                    <Button size="small" sx={{ mt: 1 }} variant="outlined" color="success" href={invoiceUrl}>{tx('Download invoice')}</Button>
+                  )}
                 </Alert>
               ) : (
                 <>

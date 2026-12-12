@@ -89,9 +89,9 @@ const PricingPage = () => {
 
   const loadAutoPay = useCallback(async () => {
     if (!readUser()?.primary_phone) return;
-    const r = await myAutoPay();
+    const r = await myAutoPay(product);
     setAutoPay(r.ok ? r.data?.autoPay || null : null);
-  }, []);
+  }, [product]);
   useEffect(() => { loadAutoPay(); }, [loadAutoPay]);
 
   // Signed out: send to login with the chosen plan in ?next=, so payment opens as soon as they are back.
@@ -104,7 +104,7 @@ const PricingPage = () => {
 
   const stopAutoPay = async () => {
     setStopping(true);
-    const r = await cancelAutoPay();
+    const r = await cancelAutoPay(product);
     setStopping(false);
     if (r.ok) {
       notify.success(tx('AutoPay stopped. Your plan stays on until the end of this period.'));

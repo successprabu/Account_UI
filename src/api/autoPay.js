@@ -12,10 +12,15 @@ export const verifyAutoPay = (r) => call({
   data: { razorpaySubscriptionId: r.razorpay_subscription_id, razorpayPaymentId: r.razorpay_payment_id, razorpaySignature: r.razorpay_signature },
   headers: auth(),
 });
-/** data { subscription, autoPay } for the signed-in account. */
-export const myAutoPay = () => call({ method: 'get', url: `${R}Mine`, headers: auth() });
-/** Stops renewal at the end of the paid period. */
-export const cancelAutoPay = () => call({ method: 'post', url: `${R}Cancel`, headers: auth() });
+/** data { subscription, autoPay } of one product (moitech, mahal, construction) for the signed-in account. */
+export const myAutoPay = (product = 'moitech') => call({ method: 'get', url: `${R}Mine`, params: { product }, headers: auth() });
+/** Stops renewal of that product's plan at the end of the paid period. */
+export const cancelAutoPay = (product = 'moitech') => call({ method: 'post', url: `${R}Cancel`, params: { product }, headers: auth() });
+
+/** The signed-in owner's payments with invoice links: [{ orderId, number, date, item, amount, url }]. */
+export const myInvoices = (product) => call({ method: 'get', url: 'Payment/myinvoices', params: product ? { product } : {}, headers: auth() });
+/** One invoice (link from the list, the pay page or the app). */
+export const getInvoice = (orderId, t) => call({ method: 'get', url: 'Payment/invoice', params: { orderId, t } });
 
 /**
  * Switches on plans whose payment Razorpay took but our server did not record (a closed browser or a failed check).
