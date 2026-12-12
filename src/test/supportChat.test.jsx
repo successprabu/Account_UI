@@ -38,7 +38,7 @@ beforeEach(() => {
 
 describe('built-in answers', () => {
   it('matches each product', () => {
-    expect(faqAnswer('How much is DigiMoi?')).toMatch(/₹99\/month/);
+    expect(faqAnswer('How much is DigiMoi?')).toMatch(/₹299 per function/);
     expect(faqAnswer('மண்டபம் booking software')).toMatch(/₹4,999/);
     expect(faqAnswer('school erp price')).toMatch(/₹29,999/);
     expect(faqAnswer('clinic software')).toMatch(/coming soon/);
