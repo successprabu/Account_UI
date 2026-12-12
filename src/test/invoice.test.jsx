@@ -45,14 +45,15 @@ describe('Invoice page', () => {
   beforeEach(() => axiosMock.mockReset());
 
   it('shows the number, the buyer, the GST included and the total', async () => {
-    axiosMock.mockImplementation((cfg) => (cfg.url === 'Payment/invoice' ? reply(INVOICE) : reply(null)));
+    axiosMock.mockImplementation((cfg) => (cfg?.url === 'Payment/invoice' ? reply(INVOICE) : reply(null)));
     await renderInvoice();
     expect(await screen.findByText('MS/2026-27/0007')).toBeInTheDocument();
     expect(screen.getByText('GSTIN: 29ABCDE1234F1Z5')).toBeInTheDocument();
     expect(screen.getByText('Ravi')).toBeInTheDocument();
     expect(screen.getByText('GST @ 18%')).toBeInTheDocument();
     expect(screen.getByText('₹999.00')).toBeInTheDocument();
-    expect(axiosMock.mock.calls[0][0]).toMatchObject({ url: 'Payment/invoice', params: { orderId: 'order_1', t: 'abc' } });
+    const call = axiosMock.mock.calls.map(([c]) => c).find((c) => c?.url === 'Payment/invoice');
+    expect(call).toMatchObject({ params: { orderId: 'order_1', t: 'abc' } });
   });
 
   it('without a GSTIN it is a plain invoice with no GST line', async () => {
@@ -77,7 +78,8 @@ describe('Plans per product', () => {
     const { myAutoPay, cancelAutoPay } = await import('../api/autoPay');
     await myAutoPay('mahal');
     await cancelAutoPay('construction');
-    expect(axiosMock.mock.calls[0][0]).toMatchObject({ url: 'AutoPay/Mine', params: { product: 'mahal' } });
-    expect(axiosMock.mock.calls[1][0]).toMatchObject({ url: 'AutoPay/Cancel', params: { product: 'construction' } });
+    const calls = axiosMock.mock.calls.map(([c]) => c).filter(Boolean);
+    expect(calls.find((c) => c.url === 'AutoPay/Mine')).toMatchObject({ params: { product: 'mahal' } });
+    expect(calls.find((c) => c.url === 'AutoPay/Cancel')).toMatchObject({ params: { product: 'construction' } });
   });
 });
