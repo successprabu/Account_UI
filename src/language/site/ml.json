@@ -1886,5 +1886,10 @@
   "Payment opens in your browser (Razorpay: UPI, card or net banking).": "പേയ്മെന്റ് നിങ്ങളുടെ ബ്രൗസറിൽ തുറക്കും (Razorpay: UPI, കാർഡ് അല്ലെങ്കിൽ നെറ്റ് ബാങ്കിംഗ്).",
   "Plans and prices": "പ്ലാനുകളും വിലയും",
   "Until {{date}}": "{{date}} വരെ",
-  "Your plan": "നിങ്ങളുടെ പ്ലാൻ"
+  "Your plan": "നിങ്ങളുടെ പ്ലാൻ",
+  "Pay in the Construction app: open Plans and prices and pay by UPI, card or net banking.": "കൺസ്ട്രക്ഷൻ ആപ്പിൽ പണമടയ്ക്കുക: പ്ലാനുകളും വിലയും തുറന്ന് UPI, കാർഡ് അല്ലെങ്കിൽ നെറ്റ് ബാങ്കിംഗ് വഴി അടയ്ക്കുക.",
+  "You can go back to the app now.": "ഇനി നിങ്ങൾക്ക് ആപ്പിലേക്ക് മടങ്ങാം.",
+  "Only the company admin can pay for the plan.": "കമ്പനി അഡ്മിന് മാത്രമേ പ്ലാനിന് പണമടയ്ക്കാനാകൂ.",
+  "Your plan switches on as soon as the payment goes through.": "പേയ്മെന്റ് പൂർത്തിയായ ഉടൻ നിങ്ങളുടെ പ്ലാൻ ഓണാകും.",
+  "Need help? WhatsApp us": "സഹായം വേണോ? ഞങ്ങൾക്ക് WhatsApp ചെയ്യൂ"
 }

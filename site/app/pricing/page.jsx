@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Icon, { WhatsAppIcon } from '../../components/Icon';
+import Icon from '../../components/Icon';
 import SmartLink from '../../components/SmartLink';
 import { PageHero, SectionHead } from '../../components/Sections';
 import { useT } from '../../components/i18n';
@@ -91,7 +91,7 @@ const constructionPlans = (t) => [
     description: 'Pay month by month, stop anytime',
     features: [...CONSTRUCTION_FEATURES.map((x) => [true, x]), [true, 'Phone and WhatsApp support']],
     buttonText: 'Choose Monthly',
-    whatsapp: true,
+    inApp: true,
   },
   {
     id: 'construction-yearly',
@@ -104,7 +104,7 @@ const constructionPlans = (t) => [
     description: 'Best value: 2 months free',
     features: [...CONSTRUCTION_FEATURES.map((x) => [true, x]), [true, 'Priority support and free setup']],
     buttonText: 'Choose Yearly',
-    whatsapp: true,
+    inApp: true,
   },
 ];
 
@@ -182,8 +182,6 @@ export default function PricingPage() {
       : `/checkout?product=${product}&plan=${plan.id}&cycle=${plan.cycle}&way=${way}`;
     return me ? checkout : `/login?next=${encodeURIComponent(checkout)}`;
   };
-  const whatsappHref = (plan) =>
-    `https://wa.me/918050386769?text=${encodeURIComponent(`Hi MySuccess, I want the Construction App ${plan.name} plan (₹${inr(plan.price)}${plan.period}).`)}`;
 
   return (
     <>
@@ -244,13 +242,16 @@ export default function PricingPage() {
                     <a className="btn btn-outline" href={TRIAL_LINK[product]}>
                       {t(plan.buttonText)}
                     </a>
-                  ) : plan.whatsapp ? (
+                  ) : plan.inApp ? (
                     <>
-                      <a className={`btn ${plan.popular ? 'btn-gold' : 'btn-navy'}`} href={whatsappHref(plan)} target="_blank" rel="noopener noreferrer">
-                        <WhatsAppIcon />
+                      <a className={`btn ${plan.popular ? 'btn-gold' : 'btn-navy'}`} href="/download-app?app=construction">
                         {t(plan.buttonText)}
                       </a>
-                      <small>{t('We send you a UPI payment link on WhatsApp.')}</small>
+                      <small>{t('Pay in the Construction app: open Plans and prices and pay by UPI, card or net banking.')}</small>
+                      <small>
+                        <Icon name="lock" />
+                        {t(' Secure payment powered by Razorpay')}
+                      </small>
                     </>
                   ) : (
                     <>

@@ -41,7 +41,6 @@ import LockIcon from '@mui/icons-material/Lock';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 
 import AutorenewIcon from '@mui/icons-material/Autorenew';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { cancelAutoPay, myAutoPay, reconcilePayments, reportPaymentFailure, startAutoPay, verifyAutoPay } from '../../api/autoPay';
 import { loadCheckout } from '../../api/mahalOps';
 import { REACT_APP_RAZORPAY_KEY_ID, SAVE_PAYMENT_ORDER_API, VERIFY_PAYMENT_API } from '../common/CommonApiURL';
@@ -260,7 +259,7 @@ const PricingPage = () => {
       features: [...constructionFeatures.map((text) => ({ included: true, text })), { included: true, text: 'Phone and WhatsApp support' }],
       buttonText: 'Choose Monthly',
       description: 'Pay month by month, stop anytime',
-      whatsapp: true,
+      inApp: true,
     },
     {
       id: 'construction-yearly',
@@ -275,13 +274,10 @@ const PricingPage = () => {
       features: [...constructionFeatures.map((text) => ({ included: true, text })), { included: true, text: 'Priority support and free setup' }],
       buttonText: 'Choose Yearly',
       description: 'Best value: 2 months free',
-      whatsapp: true,
+      inApp: true,
     },
   ];
-  const buyOnWhatsApp = (plan) => {
-    const text = `Hi MySuccess, I want the Construction App ${plan.name} plan (₹${inr(plan.price)}${plan.period}).`;
-    window.open(`https://wa.me/918050386769?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-  };
+
 
   const plans = product === 'mahal' ? mahalPlans : product === 'construction' ? constructionPlans : moitechPlans;
 
@@ -629,8 +625,8 @@ const PricingPage = () => {
                     }}>
                       {tx(plan.buttonText)}
                     </Button>
-                  ) : plan.whatsapp ? (
-                    <Button fullWidth size="large" variant={plan.popular ? 'contained' : 'outlined'} startIcon={<WhatsAppIcon />} onClick={() => { setSelectedPlan(plan.id); buyOnWhatsApp(plan); }}>
+                  ) : plan.inApp ? (
+                    <Button fullWidth size="large" variant={plan.popular ? 'contained' : 'outlined'} startIcon={<CreditCardIcon />} component="a" href="/download-app?app=construction">
                       {tx(plan.buttonText)}
                     </Button>
                   ) : (
@@ -647,15 +643,15 @@ const PricingPage = () => {
                     </Button>
                   )}
 
-                  {plan.whatsapp && (
+                  {plan.inApp && (
                     <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
-                      {tx('We send you a UPI payment link on WhatsApp.')}
+                      {tx('Pay in the Construction app: open Plans and prices and pay by UPI, card or net banking.')}
                     </Typography>
                   )}
                   {plan.note && (
                     <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>{tx(plan.note)}</Typography>
                   )}
-                  {plan.cycle !== 'trial' && !plan.whatsapp && (
+                  {plan.cycle !== 'trial' && (
                     <Typography variant="caption" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5 }}>
                       <LockIcon fontSize="small" />{tx(" Secure payment powered by Razorpay")}
                     </Typography>

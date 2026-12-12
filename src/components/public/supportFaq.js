@@ -62,7 +62,7 @@ export const FAQ = [
       'You can start free on every product:\n' +
       '- DigiMoi: 7-day trial; ₹299 per function, or ₹999/year or ₹1,999/year\n- Mahal Management: 1 month free; ₹4,999/month or ₹49,999/year\n' +
       '- School Website: 1 month free; ₹9,999/year (website) or ₹29,999/year (website + ERP)\n' +
-      '- Construction App (Android): 1 month free in the app; ask us for prices\n' +
+      '- Construction App (Android): 1 month free; then ₹399/month or ₹3,990/year, paid in the app\n' +
       `Pay by UPI, card or net banking. All prices: ${SITE}/pricing`,
   },
   {
