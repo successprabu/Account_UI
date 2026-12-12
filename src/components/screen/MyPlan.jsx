@@ -44,6 +44,24 @@ const Invoices = ({ product }) => {
   );
 };
 
+/** DigiMoi: how long the account stays open, and the data-keeping rule. */
+const AccessCard = () => {
+  const tx = useTx();
+  const [info, setInfo] = useState(null);
+  useEffect(() => { getMoiPlans().then((r) => setInfo(r.ok ? r.data : null)); }, []);
+  if (!info?.accessEnd) return null;
+  return (
+    <Alert severity={info.locked ? 'error' : 'info'} sx={{ mt: 3 }}>
+      <Typography fontWeight={700}>
+        {tx(info.locked ? 'DigiMoi access ended on {{date}}' : 'DigiMoi is open until {{date}}', { date: fmtDate(info.accessEnd) })}
+      </Typography>
+      <Typography variant="body2">
+        {tx('After it ends, DigiMoi is locked on web and mobile until you renew (₹149 a month or a yearly plan). Renew within 3 months of the end date, by {{date}}, otherwise your data will not be kept.', { date: fmtDate(info.keepDataUntil) })}
+      </Typography>
+    </Alert>
+  );
+};
+
 /** DigiMoi: each function's cover (₹299 pass, free trial) and a button to buy a pass. Hidden on a paid plan. */
 const FunctionPasses = () => {
   const tx = useTx();
@@ -163,6 +181,7 @@ const MyPlan = () => {
       )}
       {product === 'moitech' && !loading && (
         <>
+          <AccessCard />
           <FunctionPasses />
           <BrandCard />
         </>

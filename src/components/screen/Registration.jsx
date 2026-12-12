@@ -27,10 +27,14 @@ import { Oval } from "react-loader-spinner";
 import Header from "../common/Header";
 import InputWithMicrophone from "../common/InputWithMicrophone";
 import RegShowcase from "../public/RegShowcase";
+import { ACCESS_TERMS } from "../billing/moiPlans";
+import { useTx } from "../../language/site";
 import "./css/Registration.css"; // Ensure you import the CSS file
 
 const Registration = () => {
   const { t } = useTranslation();
+  const tx = useTx();
+  const [agreeTerms, setAgreeTerms] = useState(false);
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     id: 0,
@@ -164,6 +168,10 @@ const Registration = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!agreeTerms) {
+      toast.error(tx("Please read how long DigiMoi stays open and tick that you agree."));
+      return;
+    }
     const validationErrors = {};
 
     if (!formData.name.trim()) {
@@ -484,11 +492,26 @@ const Registration = () => {
               </>
             )}
             <Row>
+              <Col xs={12}>
+                <div className="reg-terms" style={{ background: "#f1f5ff", border: "1px solid #c7d2fe", borderRadius: 12, padding: "12px 16px", margin: "8px 0 14px", textAlign: "left" }}>
+                  <strong>{tx("How long DigiMoi stays open")}</strong>
+                  <ul style={{ margin: "6px 0 8px", paddingLeft: 20 }}>
+                    {ACCESS_TERMS.map((x) => <li key={x} style={{ fontSize: 14 }}>{tx(x)}</li>)}
+                  </ul>
+                  <FormCheck
+                    type="checkbox"
+                    id="agree-access-terms"
+                    label={tx("I have read this and I agree.")}
+                    checked={agreeTerms}
+                    onChange={(e) => setAgreeTerms(e.target.checked)}
+                  />
+                </div>
+              </Col>
               <Col xs={12} className="text-center">
                 <Button
                   type="submit"
                   variant="success"
-                  disabled={!otpVerified}
+                  disabled={!otpVerified || !agreeTerms}
                 >
                   <FaUserPlus className="me-2" />{t("register")}
                 </Button>

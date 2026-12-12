@@ -73,7 +73,12 @@ const PassBuyDialog = ({ open, functionId = 0, onClose, onDone }) => {
             {tx('Add your function first, then buy the pass for it.')}
           </Alert>
         )}
-        {info && !info.active && info.owner && fns.length > 0 && (
+        {info && !info.active && info.owner && info.passAvailable === false && (
+          <Alert severity="warning" action={<Button color="inherit" size="small" component={RouterLink} to="/checkout?product=moitech" onClick={onClose}>{tx('Choose a plan')}</Button>}>
+            {tx('The pass covers the first 97 days from registration, and they have passed for this account. Pay ₹149 a month or choose a yearly plan.')}
+          </Alert>
+        )}
+        {info && !info.active && info.owner && info.passAvailable !== false && fns.length > 0 && (
           <Stack spacing={2}>
             <Box>
               <Typography variant="subtitle2" gutterBottom>{tx('Which function is the pass for?')}</Typography>
@@ -94,7 +99,7 @@ const PassBuyDialog = ({ open, functionId = 0, onClose, onDone }) => {
               </RadioGroup>
               {chosen && (
                 <Alert severity="info" icon={false} sx={{ mt: 1 }}>
-                  {tx('Entries for this function stay open until {{date}}.', { date: showDate(chosen.passEnds) })}
+                  {tx('The pass keeps DigiMoi open until {{date}} (97 days from your registration). After that: ₹149 a month or a yearly plan.', { date: showDate(chosen.passEnds) })}
                 </Alert>
               )}
             </Box>
@@ -115,7 +120,7 @@ const PassBuyDialog = ({ open, functionId = 0, onClose, onDone }) => {
       </DialogContent>
       <DialogActions sx={{ px: 3, py: 2 }}>
         <Button onClick={onClose} disabled={paying}>{tx('Close')}</Button>
-        {info && !info.active && info.owner && fns.length > 0 && (
+        {info && !info.active && info.owner && info.passAvailable !== false && fns.length > 0 && (
           <Button variant="contained" disabled={!agree || !pick || paying} onClick={pay} startIcon={paying ? <CircularProgress size={16} color="inherit" /> : null}>
             {tx('Pay ₹{{n}}', { n: price })}
           </Button>

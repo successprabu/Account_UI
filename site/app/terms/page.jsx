@@ -3,9 +3,9 @@
 import { PageHero } from '../../components/Sections';
 import { useT } from '../../components/i18n';
 import { CONTACT } from '../../lib/products';
-import { PASS_TERMS } from '../../../src/components/billing/moiPlans';
+import { ACCESS_TERMS, PASS_TERMS } from '../../../src/components/billing/moiPlans';
 
-const UPDATED = '12 December 2026';
+const UPDATED = '13 December 2026';
 
 /** Terms for using MySuccess products, including each product's free trial. The trial limits here match the API (PlanService). */
 const SECTIONS = [
@@ -17,7 +17,16 @@ const SECTIONS = [
       'It is for the admin only: one login (1 user). Helper users for counters and family members need a pass or a paid plan.',
       'It covers one function. You can create another function, but it takes entries only after you buy the ₹299 pass for it or choose a plan.',
       'You can save up to 300 moi entries (receipts) during the trial. Entries typed in from old notebooks are not counted.',
-      'When the trial ends or a limit is reached, new entries are paused. Your saved entries and reports stay as they are, and you can still view, edit and download them.',
+      'When a limit is reached during the trial, new entries are paused. When the 7 days end, DigiMoi is locked on web and mobile until you buy a pass or a plan.',
+    ],
+  },
+  {
+    id: 'digimoi-access',
+    title: 'How long DigiMoi stays open, and your data',
+    points: [
+      ...ACCESS_TERMS,
+      'While DigiMoi is locked you can still sign in to pay, see your plan and invoices, and ask for help.',
+      'Accounts that registered before 13 December 2026 count the 97 days from 13 December 2026. No account is locked before 20 December 2026.',
     ],
   },
   {
@@ -31,9 +40,9 @@ const SECTIONS = [
     points: [
       'Standard costs ₹999 a year: unlimited functions and entries, up to 5 helper users, moi to return with reminders, and old notebooks typed in by hand.',
       'Premium costs ₹1,999 a year: everything in Standard, unlimited helper users, AI reading of old notebook photos (up to 300 pages a year) and voice entry, your own name on slips, the moi book and thank-you cards, moi given vs received by village and by year, and priority WhatsApp support.',
-      'Monthly plans are no longer sold to new customers. Customers already on a monthly plan keep it, and can renew it, until they cancel.',
+      'Standard is also sold month by month at ₹149 a month, once your trial, pass or plan has ended (or ends within 7 days). Premium is sold yearly; customers already on a monthly Premium plan can renew it.',
       'Standard plans bought before 13 December 2026 keep the AI features until that plan period ends.',
-      'When a plan ends, new entries pause. Your records, reports and downloads stay as they are.',
+      'When a plan ends, DigiMoi is locked on web and mobile until you renew. Renew within 3 months of the end date, otherwise your data will not be kept.',
     ],
   },
   {

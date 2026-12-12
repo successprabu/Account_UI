@@ -87,14 +87,16 @@ describe('Function pass', () => {
 
 describe('DigiMoi plan data', () => {
   it('has four plans and a value for each in every compare row', async () => {
-    const { MOI_COMPARE, MOI_PLANS, PASS_TERMS, passEndDate } = await import('../components/billing/moiPlans');
+    const { ACCESS_TERMS, MOI_COMPARE, MOI_PLANS, PASS_TERMS, keepDataUntil, passEndDate } = await import('../components/billing/moiPlans');
     expect(MOI_PLANS.map((p) => p.id)).toEqual(['free', 'pass', 'standard', 'premium']);
     expect(MOI_PLANS.map((p) => p.price)).toEqual([0, 299, 999, 1999]);
     MOI_COMPARE.forEach((row) => expect(row).toHaveLength(5));
-    expect(PASS_TERMS.join(' ')).toMatch(/90 days after the function/);
-    // 90 days after a future function; from today when the function has passed.
-    const now = new Date(2026, 11, 12);
-    expect(passEndDate(new Date(2027, 0, 1), now)).toEqual(new Date(2027, 3, 1));
-    expect(passEndDate(new Date(2026, 0, 1), now)).toEqual(new Date(2027, 2, 12));
+    expect(PASS_TERMS.join(' ')).toMatch(/97 days in total from the day you registered/);
+    expect(PASS_TERMS.join(' ')).toMatch(/₹149 a month/);
+    expect(ACCESS_TERMS.join(' ')).toMatch(/within 3 months of the end date/);
+    // 97 days from registration; older accounts count from 13 Dec 2026.
+    expect(passEndDate(new Date(2027, 0, 1))).toEqual(new Date(2027, 3, 8));
+    expect(passEndDate(new Date(2025, 5, 1))).toEqual(new Date(2027, 2, 20));
+    expect(keepDataUntil(new Date(2027, 3, 8))).toEqual(new Date(2027, 6, 8));
   });
 });

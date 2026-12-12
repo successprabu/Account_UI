@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, LinearProgress, Stack, Typography } from '@mui/material';
 import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
 import { auth, call } from '../../api/mahal';
 import { useTx } from '../../language/site';
 import PassBuyDialog from './PassBuyDialog';
+import DigiMoiLock from './DigiMoiLock';
+import { signOut } from '../../utils/session';
 
 /** The hall owner's Mahal plan: { plan, paid, endDate, daysLeft, ended, monthly, yearly, autoPay, isOwner }. */
 export const getMahalPlan = () => call({ method: 'get', url: 'MahalBooking/Plan', headers: auth() });
@@ -29,14 +31,42 @@ axios?.interceptors?.response?.use?.(
 );
 
 /** Mounted once in the app shell: explains why an entry was not saved and offers a plan. */
+const readUser = () => {
+  try {
+    return JSON.parse(localStorage.getItem('user'));
+  } catch (e) {
+    return null;
+  }
+};
+
 export const PlanLimitDialog = () => {
   const tx = useTx();
+  const { pathname } = useLocation();
   const [info, setInfo] = useState(null);
+  // DigiMoi access ended: the full-screen renew screen instead of the dialog.
+  const [lock, setLock] = useState(null);
   useEffect(() => {
-    const on = (e) => setInfo(e.detail);
+    const on = (e) => {
+      if (e.detail?.data?.reason === 'account_locked') setLock(e.detail.data);
+      else setInfo(e.detail);
+    };
     window.addEventListener(EVENT, on);
     return () => window.removeEventListener(EVENT, on);
   }, []);
+  // Checked when the app opens, and again on every page while locked (so it opens right after paying).
+  const [checked, setChecked] = useState(false);
+  useEffect(() => {
+    const type = readUser()?.userType;
+    if (type !== 'AU' && type !== 'NU') { setLock(null); return; }
+    if (checked && !lock) return;
+    setChecked(true);
+    getPlanStatus().then((r) => {
+      const s = r.ok ? r.data : null;
+      if (!s || typeof s.plan !== 'string') return;
+      setLock(s.locked ? { accessEnd: s.accessEnd, keepDataUntil: s.keepDataUntil, passAvailable: !!s.passAvailableUntil } : null);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
   const d = info?.data || {};
   const [passFor, setPassFor] = useState(0);
   const premiumOnly = d.reason === 'premium_feature' || d.reason === 'helper_limit';
@@ -44,6 +74,7 @@ export const PlanLimitDialog = () => {
   const canPass = d.functionId > 0 && d.passPrice > 0 && !premiumOnly && d.reason !== 'paid_feature';
   return (
     <>
+    <DigiMoiLock lock={lock} onSignOut={() => { signOut(); setLock(null); setChecked(false); }} />
     <PassBuyDialog open={passFor > 0} functionId={passFor} onClose={() => setPassFor(0)} />
     <Dialog open={!!info} onClose={() => setInfo(null)} maxWidth="xs" fullWidth>
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -79,7 +110,7 @@ export const PlanLimitDialog = () => {
           <Alert severity="info" icon={false} sx={{ mt: 2 }}
             action={<Button color="inherit" size="small" variant="outlined" onClick={() => { setPassFor(d.functionId); setInfo(null); }}>{tx('Pay ₹{{n}}', { n: d.passPrice })}</Button>}>
             <Typography variant="body2" fontWeight={700}>{tx('Only one function this year?')}</Typography>
-            <Typography variant="body2">{tx('Pay once for this function: unlimited entries until 90 days after the function.')}</Typography>
+            <Typography variant="body2">{tx('Pay once for this function: unlimited entries, and DigiMoi stays open for 97 days from your registration.')}</Typography>
           </Alert>
         )}
       </DialogContent>
@@ -101,7 +132,8 @@ export const MoitechPlanBanner = () => {
   }, []);
   if (!s) return null;
   const blocked = !s.canAddReceipts || !s.canAddEntries;
-  if (s.paid && !blocked && s.daysLeft > 7) return null;
+  const endingSoon = s.accessEnd && new Date(s.accessEnd) - Date.now() < 15 * 86400000;
+  if (s.paid && !blocked && s.daysLeft > 7 && !endingSoon) return null;
 
   let text;
   if (blocked) text = s.reason === 'receipt_limit' ? tx('Free receipts used up') : tx(s.reason === 'plan_ended' ? 'Your plan has ended' : 'Your free trial has ended');
@@ -118,6 +150,11 @@ export const MoitechPlanBanner = () => {
     >
       <Box component="span" sx={{ fontWeight: 600 }}>{text}</Box>
       {blocked && <Typography variant="body2">{tx('New entries are paused. Your saved receipts and reports stay as they are.')}</Typography>}
+      {s.accessEnd && !s.locked && new Date(s.accessEnd) - Date.now() < 15 * 86400000 && (
+        <Typography variant="body2">
+          {tx('DigiMoi stays open until {{date}}. After that it is locked until you pay ₹149 a month or choose a yearly plan.', { date: new Date(s.accessEnd).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) })}
+        </Typography>
+      )}
       {!blocked && !s.paid && s.receiptLimit > 0 && (
         <Stack sx={{ mt: 0.75, maxWidth: 320 }}><LinearProgress variant="determinate" value={Math.min(100, (s.receipts / s.receiptLimit) * 100)} /></Stack>
       )}
