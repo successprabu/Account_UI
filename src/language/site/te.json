@@ -1882,5 +1882,9 @@
   "Your plan is now active.": "మీ ప్లాన్ ఇప్పుడు ఆన్‌లో ఉంది.",
   "Your records, reports, PDF and Excel downloads and the moi book stay available forever.": "మీ ఎంట్రీలు, రిపోర్టులు, PDF, Excel డౌన్‌లోడ్‌లు, మొయ్ పుస్తకం ఎప్పటికీ అందుబాటులో ఉంటాయి.",
   "once, for one function": "ఒక్కసారి, ఒక వేడుకకు",
-  "{{n}} AI pages left this year": "ఈ ఏడాది {{n}} AI పేజీలు మిగిలాయి"
+  "{{n}} AI pages left this year": "ఈ ఏడాది {{n}} AI పేజీలు మిగిలాయి",
+  "Payment opens in your browser (Razorpay: UPI, card or net banking).": "చెల్లింపు మీ బ్రౌజర్‌లో తెరుచుకుంటుంది (Razorpay: UPI, కార్డు లేదా నెట్ బ్యాంకింగ్).",
+  "Plans and prices": "ప్లాన్‌లు & ధరలు",
+  "Until {{date}}": "{{date}} వరకు",
+  "Your plan": "మీ ప్లాన్"
 }

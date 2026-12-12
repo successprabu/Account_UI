@@ -1882,5 +1882,9 @@
   "Your plan is now active.": "നിങ്ങളുടെ പ്ലാൻ ഇപ്പോൾ സജീവമാണ്.",
   "Your records, reports, PDF and Excel downloads and the moi book stay available forever.": "നിങ്ങളുടെ എൻട്രികൾ, റിപ്പോർട്ടുകൾ, PDF, Excel ഡൗൺലോഡുകൾ, മൊയ് പുസ്തകം എന്നിവ എന്നും ലഭ്യമാകും.",
   "once, for one function": "ഒരിക്കൽ, ഒരു ചടങ്ങിന്",
-  "{{n}} AI pages left this year": "ഈ വർഷം {{n}} AI പേജുകൾ ബാക്കി"
+  "{{n}} AI pages left this year": "ഈ വർഷം {{n}} AI പേജുകൾ ബാക്കി",
+  "Payment opens in your browser (Razorpay: UPI, card or net banking).": "പേയ്മെന്റ് നിങ്ങളുടെ ബ്രൗസറിൽ തുറക്കും (Razorpay: UPI, കാർഡ് അല്ലെങ്കിൽ നെറ്റ് ബാങ്കിംഗ്).",
+  "Plans and prices": "പ്ലാനുകളും വിലയും",
+  "Until {{date}}": "{{date}} വരെ",
+  "Your plan": "നിങ്ങളുടെ പ്ലാൻ"
 }
