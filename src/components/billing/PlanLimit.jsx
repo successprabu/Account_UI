@@ -5,8 +5,7 @@ import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, 
 import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
 import { auth, call } from '../../api/mahal';
 import { useTx } from '../../language/site';
-import { buyFunctionPass } from '../../api/moiPlus';
-import { notify } from '../ui';
+import PassBuyDialog from './PassBuyDialog';
 
 const EVENT = 'mysuccess:plan-limit';
 
@@ -36,23 +35,20 @@ export const PlanLimitDialog = () => {
     return () => window.removeEventListener(EVENT, on);
   }, []);
   const d = info?.data || {};
-  const [buying, setBuying] = useState(false);
-  const canPass = d.functionId > 0 && d.passPrice > 0 && d.reason !== 'paid_feature';
-  const buyPass = async () => {
-    setBuying(true);
-    const r = await buyFunctionPass(d.functionId);
-    setBuying(false);
-    if (r.ok) {
-      notify.success(tx(r.message));
-      setInfo(null);
-    } else if (!r.cancelled) notify.error(tx(r.message));
-  };
+  const [passFor, setPassFor] = useState(0);
+  const premiumOnly = d.reason === 'premium_feature' || d.reason === 'helper_limit';
+  const canPass = d.functionId > 0 && d.passPrice > 0 && !premiumOnly && d.reason !== 'paid_feature';
   return (
+    <>
+    <PassBuyDialog open={passFor > 0} functionId={passFor} onClose={() => setPassFor(0)} />
     <Dialog open={!!info} onClose={() => setInfo(null)} maxWidth="xs" fullWidth>
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <WorkspacePremiumOutlinedIcon color="primary" />
         {tx(
-          d.reason === 'receipt_limit' ? 'Free receipts used up'
+          d.reason === 'premium_feature' ? 'A Premium feature'
+            : d.reason === 'helper_limit' ? 'Helper limit reached'
+            : d.reason === 'paid_feature' ? 'Comes with Standard and Premium'
+            : d.reason === 'receipt_limit' ? 'Free receipts used up'
             : d.reason === 'function_limit' ? 'The free trial is for one function'
             : d.reason === 'user_limit' ? 'The free trial is for the admin only'
             : d.reason === 'plan_ended' ? 'Your plan has ended' : 'Your free trial has ended',
@@ -63,21 +59,28 @@ export const PlanLimitDialog = () => {
         {d.receiptLimit > 0 && (
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{tx('{{n}} of {{limit}} free receipts used', { n: d.receipts, limit: d.receiptLimit })}</Typography>
         )}
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>{tx('Standard ₹99/month or Premium ₹199/month: unlimited receipts for all your functions.')}</Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{tx('Free trial: 7 days, admin only (1 user), 1 function and up to 300 entries.')}</Typography>
+        {premiumOnly ? (
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>{tx('Premium ₹1,999/year: unlimited helpers, AI notebook reading and voice entry, your name on prints, and village and year reports.')}</Typography>
+        ) : (
+          <>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>{tx('Standard ₹999/year or Premium ₹1,999/year: unlimited entries for all your functions.')}</Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{tx('Free trial: 7 days, admin only (1 user), 1 function and up to 300 entries.')}</Typography>
+          </>
+        )}
         {canPass && (
           <Alert severity="info" icon={false} sx={{ mt: 2 }}
-            action={<Button color="inherit" size="small" variant="outlined" disabled={buying} onClick={buyPass}>{tx('Pay ₹{{n}}', { n: d.passPrice })}</Button>}>
+            action={<Button color="inherit" size="small" variant="outlined" onClick={() => { setPassFor(d.functionId); setInfo(null); }}>{tx('Pay ₹{{n}}', { n: d.passPrice })}</Button>}>
             <Typography variant="body2" fontWeight={700}>{tx('Only one function this year?')}</Typography>
-            <Typography variant="body2">{tx('Pay once for this function: unlimited entries until 60 days after the function.')}</Typography>
+            <Typography variant="body2">{tx('Pay once for this function: unlimited entries until 90 days after the function.')}</Typography>
           </Alert>
         )}
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2.5 }}>
         <Button onClick={() => setInfo(null)}>{tx('Close')}</Button>
-        <Button variant="contained" component={RouterLink} to="/pricing?product=moitech" onClick={() => setInfo(null)}>{tx('Choose a plan')}</Button>
+        <Button variant="contained" component={RouterLink} to={premiumOnly ? '/checkout?product=moitech&plan=premium&cycle=yearly' : '/checkout?product=moitech'} onClick={() => setInfo(null)}>{tx(premiumOnly ? 'Choose Premium' : 'Choose a plan')}</Button>
       </DialogActions>
     </Dialog>
+    </>
   );
 };
 

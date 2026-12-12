@@ -47,6 +47,9 @@ import { loadCheckout } from '../../api/mahalOps';
 import { REACT_APP_RAZORPAY_KEY_ID, SAVE_PAYMENT_ORDER_API, VERIFY_PAYMENT_API } from '../common/CommonApiURL';
 import { SCHOOL_PRICING_URL } from '../public/products';
 import { notify } from '../ui';
+import { MOI_PLANS } from '../billing/moiPlans';
+import PassBuyDialog from '../billing/PassBuyDialog';
+import ConfirmationNumberOutlinedIcon from '@mui/icons-material/ConfirmationNumberOutlined';
 
 /** Products with their own price list. School ERP keeps its price list on the School ERP site. */
 const PRODUCT_TABS = [
@@ -76,7 +79,10 @@ const PricingPage = () => {
   const wanted = params.get('product');
   const product = wanted === 'mahal' || wanted === 'construction' ? wanted : 'moitech';
   const [selectedPlan, setSelectedPlan] = useState('premium');
-  const [billingCycle, setBillingCycle] = useState('monthly');
+  // DigiMoi is sold yearly; a link with cycle=monthly (renewing an existing monthly plan) still shows monthly.
+  const [monthlyRenew] = useState(() => params.get('cycle') === 'monthly');
+  const [billingCycle, setBillingCycle] = useState(() => (product === 'moitech' && params.get('cycle') !== 'monthly' ? 'yearly' : 'monthly'));
+  const [passOpen, setPassOpen] = useState(false);
   // 'once' = pay for one period (old flow); 'auto' = Razorpay subscription that renews by itself.
   const [payWay, setPayWay] = useState('once');
   const [autoPay, setAutoPay] = useState(null);
@@ -147,68 +153,25 @@ const PricingPage = () => {
     }
   };
 
-  const moitechPlans = [
-    {
-      id: 'free',
-      name: 'Free',
-      cycle: 'trial',
-      price: 0,
-      period: billingCycle === 'monthly' ? '7 days free trial' : 'year free',
-      color: '#6366F1',
-      icon: <WbSunnyIcon />,
-      popular: false,
-      features: [
-        { included: true, text: 'Admin only (1 user)' },
-        { included: true, text: '1 function' },
-        { included: true, text: 'Up to 300 entries' },
-        { included: true, text: 'Standard support' },
-        { included: false, text: 'Helper users' },
-        { included: false, text: 'Advanced analytics' }
-      ],
-      buttonText: 'Start Free Trial',
-      description: 'Perfect for getting started'
-    },
-    {
-      id: 'standard',
-      name: 'Standard',
-      cycle: billingCycle,
-      price: billingCycle === 'monthly' ? 99 : 999,
-      period: billingCycle === 'monthly' ? '/month' : '/year',
-      color: '#10B981',
-      icon: <StarIcon />,
-      popular: true,
-      features: [
-        { included: true, text: 'Unlimited functions and helper users' },
-        { included: true, text: 'Unlimited transactions' },
-        { included: true, text: 'Advanced analytics' },
-        { included: true, text: 'Email support' },
-        { included: false, text: 'Priority support' },
-        { included: false, text: 'Custom integrations' }
-      ],
-      buttonText: 'Choose Standard',
-      description: 'Most popular for growing businesses'
-    },
-    {
-      id: 'premium',
-      name: 'Premium',
-      cycle: billingCycle,
-      price: billingCycle === 'monthly' ? 199 : 1999,
-      period: billingCycle === 'monthly' ? '/month' : '/year',
-      color: '#F59E0B',
-      icon: <EmojiEventsIcon />,
-      popular: false,
-      features: [
-        { included: true, text: 'All Standard features' },
-        { included: true, text: 'Priority 24/7 support' },
-        { included: true, text: 'Custom integrations' },
-        { included: true, text: 'Advanced security' },
-        { included: true, text: 'Dedicated account manager' },
-        { included: true, text: 'API access' }
-      ],
-      buttonText: 'Choose Premium',
-      description: 'For businesses that need the best'
-    }
-  ];
+  // DigiMoi: free trial, the one-function pass, Standard and Premium (shared with the public pricing page).
+  const MOI_LOOK = {
+    free: { color: '#6366F1', icon: <WbSunnyIcon /> },
+    pass: { color: '#DC2626', icon: <ConfirmationNumberOutlinedIcon /> },
+    standard: { color: '#10B981', icon: <StarIcon /> },
+    premium: { color: '#F59E0B', icon: <EmojiEventsIcon /> },
+  };
+  const MONTHLY = { standard: 99, premium: 199 };
+  const moitechPlans = MOI_PLANS.map((p) => {
+    const monthly = monthlyRenew && billingCycle === 'monthly' && MONTHLY[p.id];
+    return {
+      ...p,
+      ...MOI_LOOK[p.id],
+      cycle: monthly ? 'monthly' : p.cycle,
+      price: monthly ? MONTHLY[p.id] : p.price,
+      period: monthly ? '/month' : p.period,
+      features: p.features.map(([included, text]) => ({ included, text })),
+    };
+  });
 
   const mahalFeatures = [
     'Your hall on the online booking site',
@@ -325,10 +288,16 @@ const PricingPage = () => {
   // Back from sign-in with ?plan=: pick the same cycle and way, then open payment once.
   const resumed = useRef(false);
   const wantPlan = params.get('plan');
-  const wantCycle = params.get('cycle') === 'yearly' ? 'yearly' : 'monthly';
+  const wantCycle = params.get('cycle') === 'yearly' || (product === 'moitech' && !monthlyRenew) ? 'yearly' : 'monthly';
   const wantWay = params.get('way') === 'auto' ? 'auto' : 'once';
   useEffect(() => {
     if (!wantPlan || resumed.current || !readUser()?.primary_phone) return;
+    if (wantPlan === 'pass') {
+      resumed.current = true;
+      setParams({}, { replace: true });
+      setPassOpen(true);
+      return;
+    }
     if (billingCycle !== wantCycle) { setBillingCycle(wantCycle); return; }
     if (payWay !== wantWay) { setPayWay(wantWay); return; }
     const plan = plans.find((p) => p.id === wantPlan && p.cycle !== 'trial');
@@ -353,7 +322,7 @@ const PricingPage = () => {
         ? 'Register your mahal and use every feature free for one month. No card needed. Choose monthly or yearly when you are ready.'
         : product === 'construction'
         ? 'Install the app, pick Construction and tap Sign up. Every feature is free for one month. No card needed. Then choose monthly or yearly.'
-        : 'Use DigiMoi free for 7 days: the admin login only, one function and up to 300 entries. No card needed. Choose a plan anytime for more functions, helper users and unlimited entries.'
+        : 'Use DigiMoi free for 7 days: the admin login only, one function and up to 300 entries. No card needed. Then buy the ₹299 pass for that one function, or choose Standard or Premium for all your functions.'
     },
     {
       question: 'Can I change plans later?',
@@ -365,7 +334,7 @@ const PricingPage = () => {
     },
     {
       question: 'Is there a setup fee?',
-      answer: 'No setup fees. Only pay the monthly subscription fee for the plan you choose.'
+      answer: 'No setup fees. You pay only the price of the plan you choose.'
     },
     {
       question: 'Do you offer refunds?',
@@ -566,10 +535,10 @@ const PricingPage = () => {
               ? 'Take marriage, birthday and event bookings online. First month free, no card needed.'
               : product === 'construction'
               ? 'Run every building site from the Android app. First month free, no card needed.'
-              : 'Start with a 7-day free trial. No credit card required. Cancel or upgrade anytime.')}
+              : 'Start with a 7-day free trial. Then pay ₹299 once for one function, or choose a yearly plan.')}
           </Typography>
 
-          <Box sx={{ mt: 3, display: product === 'moitech' ? 'flex' : 'none', justifyContent: 'center' }}>
+          <Box sx={{ mt: 3, display: product === 'moitech' && monthlyRenew ? 'flex' : 'none', justifyContent: 'center' }}>
             <ToggleButtonGroup
               value={billingCycle}
               exclusive
@@ -607,7 +576,7 @@ const PricingPage = () => {
       {/* Pricing cards */}
       <Grid container spacing={3} justifyContent="center">
         {plans.map((plan, index) => (
-          <Grid item xs={12} sm={6} md={4} key={`${product}-${plan.id}`}>
+          <Grid item xs={12} sm={6} md={product === 'moitech' ? 3 : 4} key={`${product}-${plan.id}`}>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }} style={{ height: '100%' }}>
               <Card
                 onClick={() => setSelectedPlan(plan.id)}
@@ -650,6 +619,16 @@ const PricingPage = () => {
                     <Button fullWidth size="large" variant="outlined" startIcon={<RocketLaunchIcon />} onClick={() => { setSelectedPlan(plan.id); handleFreeTrial(); }}>
                       {tx(plan.buttonText)}
                     </Button>
+                  ) : plan.id === 'pass' ? (
+                    <Button fullWidth size="large" variant="outlined" color="error" startIcon={<ConfirmationNumberOutlinedIcon />} onClick={() => {
+                      setSelectedPlan(plan.id);
+                      if (!readUser()?.primary_phone) {
+                        notify.info(tx('Please sign in. We will bring you back to buy the pass.'));
+                        navigate(`/login?next=${encodeURIComponent('/checkout?plan=pass')}`);
+                      } else setPassOpen(true);
+                    }}>
+                      {tx(plan.buttonText)}
+                    </Button>
                   ) : plan.whatsapp ? (
                     <Button fullWidth size="large" variant={plan.popular ? 'contained' : 'outlined'} startIcon={<WhatsAppIcon />} onClick={() => { setSelectedPlan(plan.id); buyOnWhatsApp(plan); }}>
                       {tx(plan.buttonText)}
@@ -673,6 +652,9 @@ const PricingPage = () => {
                       {tx('We send you a UPI payment link on WhatsApp.')}
                     </Typography>
                   )}
+                  {plan.note && (
+                    <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>{tx(plan.note)}</Typography>
+                  )}
                   {plan.cycle !== 'trial' && !plan.whatsapp && (
                     <Typography variant="caption" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5 }}>
                       <LockIcon fontSize="small" />{tx(" Secure payment powered by Razorpay")}
@@ -684,6 +666,14 @@ const PricingPage = () => {
           </Grid>
         ))}
       </Grid>
+
+      {product === 'moitech' && (
+        <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center', mt: 3 }}>
+          <a href="/terms#digimoi-pass">{tx('How the ₹299 Function Pass works')}</a>{' · '}
+          <a href="/terms#digimoi">{tx('Terms and conditions')}</a>
+        </Typography>
+      )}
+      <PassBuyDialog open={passOpen} onClose={() => setPassOpen(false)} />
 
       {/* Benefits */}
       <Box sx={{ mt: 6 }}>

@@ -3,8 +3,9 @@
 import { PageHero } from '../../components/Sections';
 import { useT } from '../../components/i18n';
 import { CONTACT } from '../../lib/products';
+import { PASS_TERMS } from '../../../src/components/billing/moiPlans';
 
-const UPDATED = '11 December 2026';
+const UPDATED = '12 December 2026';
 
 /** Terms for using MySuccess products, including each product's free trial. The trial limits here match the API (PlanService). */
 const SECTIONS = [
@@ -13,11 +14,26 @@ const SECTIONS = [
     title: 'DigiMoi free trial',
     points: [
       'The free trial lasts 7 days from the day you register.',
-      'It is for the admin only: one login (1 user). Helper users for counters and family members need a paid plan.',
-      'It covers one function. To add a second function, choose a paid plan or buy a one-function pass.',
+      'It is for the admin only: one login (1 user). Helper users for counters and family members need a pass or a paid plan.',
+      'It covers one function. You can create another function, but it takes entries only after you buy the ₹299 pass for it or choose a plan.',
       'You can save up to 300 moi entries (receipts) during the trial. Entries typed in from old notebooks are not counted.',
       'When the trial ends or a limit is reached, new entries are paused. Your saved entries and reports stay as they are, and you can still view, edit and download them.',
-      'Standard (₹99/month) and Premium (₹199/month) plans have unlimited functions, helper users and entries while the plan is active. Yearly plans cost less.',
+    ],
+  },
+  {
+    id: 'digimoi-pass',
+    title: 'DigiMoi Function Pass (₹299)',
+    points: PASS_TERMS,
+  },
+  {
+    id: 'digimoi-plans',
+    title: 'DigiMoi Standard and Premium',
+    points: [
+      'Standard costs ₹999 a year: unlimited functions and entries, up to 5 helper users, moi to return with reminders, and old notebooks typed in by hand.',
+      'Premium costs ₹1,999 a year: everything in Standard, unlimited helper users, AI reading of old notebook photos (up to 300 pages a year) and voice entry, your own name on slips, the moi book and thank-you cards, moi given vs received by village and by year, and priority WhatsApp support.',
+      'Monthly plans are no longer sold to new customers. Customers already on a monthly plan keep it, and can renew it, until they cancel.',
+      'Standard plans bought before 13 December 2026 keep the AI features until that plan period ends.',
+      'When a plan ends, new entries pause. Your records, reports and downloads stay as they are.',
     ],
   },
   {
@@ -40,7 +56,8 @@ const SECTIONS = [
     points: [
       'Payments are handled by Razorpay. You can pay by UPI, card, net banking or wallet.',
       'Plans start as soon as the payment is confirmed. AutoPay renews a plan by itself until you cancel it.',
-      'Annual plans have a 30-day money-back guarantee if you are not satisfied. Monthly plans and one-function passes are not refunded.',
+      'Annual plans have a 30-day money-back guarantee if you are not satisfied. Monthly plans are not refunded.',
+      'A function pass is refunded in full if it does not switch on after payment. It cannot be refunded once entries have been added under it.',
       'There is no setup fee.',
     ],
   },

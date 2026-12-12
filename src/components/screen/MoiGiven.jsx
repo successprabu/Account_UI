@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Alert,
@@ -282,13 +282,80 @@ const LinkDialog = ({ open, person, candidates, onClose, onLinked }) => {
   );
 };
 
+/**
+ * Premium: all moi given and received, across every function and year, by village or by year. The API sends
+ * villages/years only for Premium accounts.
+ */
+const SummaryView = ({ view, cmp, loading }) => {
+  const byPlace = view === 'places';
+  const rowsOf = (byPlace ? cmp.villages : cmp.years) || [];
+  if (loading && !cmp.items?.length) return <Box sx={{ display: 'grid', placeItems: 'center', py: 8 }}><CircularProgress /></Box>;
+  if (!cmp.premium) {
+    return (
+      <Card variant="outlined" sx={{ borderRadius: 3 }}>
+        <EmptyState
+          icon={<RedeemOutlinedIcon />}
+          title={byPlace ? 'Moi by village is a Premium feature' : 'Moi by year is a Premium feature'}
+          description="See everything you gave and received, across all your functions and years, village by village and year by year. Comes with Premium (₹1,999 a year)."
+          action={<Button variant="contained" component={RouterLink} to="/checkout?product=moitech&plan=premium&cycle=yearly">Choose Premium</Button>}
+        />
+      </Card>
+    );
+  }
+  const label = (r) => (byPlace ? r.place || 'No village' : r.year ?? 'No date');
+  const toExcel = () =>
+    exportExcel({
+      fileName: byPlace ? 'MoiByVillage.xlsx' : 'MoiByYear.xlsx',
+      sheetName: byPlace ? 'By village' : 'By year',
+      columns: [
+        { key: 'sNo', label: 'S.No' },
+        { key: 'label', label: byPlace ? 'Village' : 'Year', value: label },
+        { key: 'weGave', label: 'We gave' },
+        { key: 'theyGave', label: 'They gave' },
+        { key: 'difference', label: 'Difference (they − we)', value: (r) => r.theyGave - r.weGave },
+        byPlace ? { key: 'people', label: 'People' } : { key: 'gotCount', label: 'Entries received' },
+      ],
+      rows: rowsOf.map((r, i) => ({ ...r, sNo: i + 1 })),
+    });
+  if (!rowsOf.length) return <Card variant="outlined" sx={{ borderRadius: 3 }}><EmptyState icon={<RedeemOutlinedIcon />} title="Nothing yet" description="Add moi entries at your functions and the moi you gave, and they show here." /></Card>;
+  return (
+    <Card variant="outlined" sx={{ borderRadius: 3 }}>
+      <Stack direction="row" alignItems="center" sx={{ p: 2 }}>
+        <Typography sx={{ flex: 1, fontWeight: 800 }}>{byPlace ? 'All functions, all years, by village' : 'All functions, by year'}</Typography>
+        <Button variant="outlined" startIcon={<FileDownloadOutlinedIcon />} onClick={toExcel}>Excel</Button>
+      </Stack>
+      <Box sx={{ overflowX: 'auto' }}>
+        <Box component="table" sx={{ width: '100%', borderCollapse: 'collapse', '& th, & td': { p: 1.25, borderTop: 1, borderColor: 'divider', textAlign: 'right', whiteSpace: 'nowrap' }, '& th:first-of-type, & td:first-of-type': { textAlign: 'left', whiteSpace: 'normal' }, '& th': { fontSize: 13, color: 'text.secondary' } }}>
+          <thead>
+            <tr><th>{byPlace ? 'Village' : 'Year'}</th><th>We gave</th><th>They gave</th><th>Difference</th><th>{byPlace ? 'People' : 'Entries'}</th></tr>
+          </thead>
+          <tbody>
+            {rowsOf.map((r) => {
+              const diff = r.theyGave - r.weGave;
+              return (
+                <tr key={String(label(r))}>
+                  <td><b>{label(r)}</b></td>
+                  <td>{rupees(r.weGave)}</td>
+                  <td>{rupees(r.theyGave)}</td>
+                  <td style={{ color: diff > 0 ? '#15803d' : diff < 0 ? '#b45309' : undefined, fontWeight: 700 }}>{rupees(diff)}</td>
+                  <td>{byPlace ? r.people : r.gaveCount + r.gotCount}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </Box>
+      </Box>
+    </Card>
+  );
+};
+
 const MoiGiven = () => {
   const theme = useTheme();
   const [params, setParams] = useSearchParams();
-  const view = params.get('view') === 'list' ? 'list' : 'compare';
+  const view = ['list', 'places', 'years'].includes(params.get('view')) ? params.get('view') : 'compare';
   const setView = (v) => {
     const next = new URLSearchParams(params);
-    if (v === 'list') next.set('view', 'list');
+    if (v !== 'compare') next.set('view', v);
     else next.delete('view');
     setParams(next, { replace: true });
   };
@@ -415,11 +482,15 @@ const MoiGiven = () => {
       <Tabs value={view} onChange={(_, v) => setView(v)} sx={{ mb: 2 }}>
         <Tab value="compare" label="Give & take" sx={{ fontWeight: 700 }} />
         <Tab value="list" label={`We gave (${rows.all || 0})`} sx={{ fontWeight: 700 }} />
+        <Tab value="places" label={<Stack direction="row" spacing={0.75} alignItems="center"><span>By village</span><Chip size="small" color="warning" label="Premium" sx={{ height: 18, fontSize: 10.5 }} /></Stack>} sx={{ fontWeight: 700 }} />
+        <Tab value="years" label={<Stack direction="row" spacing={0.75} alignItems="center"><span>By year</span><Chip size="small" color="warning" label="Premium" sx={{ height: 18, fontSize: 10.5 }} /></Stack>} sx={{ fontWeight: 700 }} />
       </Tabs>
 
       {error && <Alert severity="error" sx={{ mb: 2 }} action={<Button color="inherit" onClick={reloadAll}>Retry</Button>}>{error}</Alert>}
 
-      {view === 'compare' ? (
+      {(view === 'places' || view === 'years') ? (
+        <SummaryView view={view} cmp={cmp} loading={cmpLoading} />
+      ) : view === 'compare' ? (
         <>
           <Card variant="outlined" sx={{ borderRadius: 3, mb: 2 }}>
             <Tabs value={status} onChange={(_, v) => setStatus(v)} variant="scrollable" allowScrollButtonsMobile sx={{ px: 1, borderBottom: 1, borderColor: 'divider' }}>

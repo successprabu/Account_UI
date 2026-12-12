@@ -3048,6 +3048,66 @@ html:not([lang^='en']) .showcase-copy .who {
   font-size: 13px;
   text-decoration: none !important;
 }
+.compare-title {
+  margin: 56px 0 18px;
+  text-align: center;
+}
+.compare-wrap {
+  padding: 0 !important;
+  overflow-x: auto;
+}
+.compare {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.compare th,
+.compare td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #efe4c8;
+  text-align: center;
+  vertical-align: middle;
+}
+.compare thead th {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink);
+}
+.compare tbody th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink);
+}
+.compare .popular {
+  background: rgba(212, 160, 23, 0.08);
+}
+.compare svg {
+  width: 20px;
+  height: 20px;
+  color: var(--emerald);
+}
+.compare .off {
+  color: #c4c6d2;
+}
+.compare tbody tr:last-child th,
+.compare tbody tr:last-child td {
+  border-bottom: 0;
+}
+.pass-how {
+  margin-top: 32px;
+}
+.pass-how h2 {
+  margin-top: 0;
+}
+.pass-how ol {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 24px;
+  padding-left: 22px;
+  color: var(--ink);
+  font-size: 15px;
+}
 .plan-terms {
   margin-top: 26px;
   color: var(--muted);

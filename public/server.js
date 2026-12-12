@@ -7,7 +7,7 @@
  * - Single-page-app fallback: unknown routes return index.html
  * - SEO: index.html is sent with the page's own title, description, canonical link, share card (Open Graph)
  *   and structured data, taken from seo-pages.json, so Google and WhatsApp/Facebook previews see them
- *   without running JavaScript. Private moi/live/invite/receipt links get noindex.
+ *   without running JavaScript. Private moi/live/invite/receipt/pay links get noindex.
  * - No dependencies: only Node built-ins
  */
 const http = require("http");
@@ -53,7 +53,7 @@ const cache = new Map(); // key: file|encoding|mtime -> Buffer
 // Shared with scripts/seo-build.mjs, which writes a ready page per address at build time (pricing.html,
 // mahals/12.html, home.html…). Those files are served first; this adds the head for anything else.
 const { SITE, withHead, seoBody } = require("./seo-head.js");
-const PRIVATE_PAGE = /^\/(moi|live|invite|receipt)\//;
+const PRIVATE_PAGE = /^\/(moi|live|invite|receipt|pay)\//;
 
 let PAGES = {};
 try {

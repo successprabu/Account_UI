@@ -11,7 +11,9 @@ describe('plan info', () => {
   it('builds renew links for each product', () => {
     expect(renewLink('moitech', { plan: 'premium', billingCycle: 'yearly' }, 'auto'))
       .toBe('/checkout?product=moitech&plan=premium&cycle=yearly&way=auto');
-    expect(renewLink('moitech', { plan: 'free' })).toBe('/checkout?product=moitech&plan=standard&cycle=monthly&way=once');
+    // DigiMoi is sold yearly; monthly only renews an existing monthly Standard/Premium plan.
+    expect(renewLink('moitech', { plan: 'free' })).toBe('/checkout?product=moitech&plan=standard&cycle=yearly&way=once');
+    expect(renewLink('moitech', { plan: 'standard', billingCycle: 'monthly' })).toBe('/checkout?product=moitech&plan=standard&cycle=monthly&way=once');
     expect(renewLink('mahal', { plan: 'mahal-free', billingCycle: 'yearly' })).toBe('/checkout?product=mahal&plan=mahal-yearly&cycle=yearly&way=once');
   });
   it('knows the product and AutoPay state', () => {

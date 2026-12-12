@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import {
   Alert, Box, Button, Card, CardContent, Chip, CircularProgress, Divider, Stack, Typography,
@@ -10,6 +10,45 @@ import { cancelAutoPay } from '../../api/autoPay';
 import { useTx } from '../../language/site';
 import { notify } from '../ui';
 import { autoPayIsOn, planName, productFor, renewLink, usePlanInfo } from '../billing/planInfo';
+import BrandCard from '../billing/BrandCard';
+import PassBuyDialog from '../billing/PassBuyDialog';
+import { getMoiPlans } from '../../api/moiPlus';
+import ConfirmationNumberOutlinedIcon from '@mui/icons-material/ConfirmationNumberOutlined';
+
+/** DigiMoi: each function's cover (₹299 pass, free trial) and a button to buy a pass. Hidden on a paid plan. */
+const FunctionPasses = () => {
+  const tx = useTx();
+  const [info, setInfo] = useState(null);
+  const [open, setOpen] = useState(false);
+  const load = () => getMoiPlans().then((r) => setInfo(r.ok ? r.data : null));
+  useEffect(() => { load(); }, []);
+  if (!info || info.active || !(info.functions || []).length) return null;
+  return (
+    <Card sx={{ mt: 3 }}>
+      <CardContent>
+        <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
+          <ConfirmationNumberOutlinedIcon color="primary" />
+          <Typography variant="h6" fontWeight={800} sx={{ flex: 1 }}>{tx('Function passes')}</Typography>
+        </Stack>
+        <Divider />
+        {info.functions.map((f) => (
+          <Stack key={f.id} direction="row" justifyContent="space-between" spacing={2} sx={{ py: 1 }}>
+            <Typography sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>{f.functionName}</Typography>
+            <Typography fontWeight={700} textAlign="right">
+              {f.passActive ? tx('Pass till {{date}}', { date: fmtDate(f.passUntil) }) : tx(f.trial ? 'Free trial function' : 'No pass')}
+            </Typography>
+          </Stack>
+        ))}
+        {info.owner && (
+          <Button sx={{ mt: 1.5 }} variant="outlined" color="error" startIcon={<ConfirmationNumberOutlinedIcon />} onClick={() => setOpen(true)}>
+            {tx('Buy ₹{{n}} pass', { n: info.prices?.pass || 299 })}
+          </Button>
+        )}
+      </CardContent>
+      <PassBuyDialog open={open} onClose={() => setOpen(false)} onDone={load} />
+    </Card>
+  );
+};
 
 const readUser = () => {
   try { return JSON.parse(localStorage.getItem('user')) || {}; } catch (e) { return {}; }
@@ -92,6 +131,12 @@ const MyPlan = () => {
             </Stack>
           </CardContent>
         </Card>
+      )}
+      {product === 'moitech' && !loading && (
+        <>
+          <FunctionPasses />
+          <BrandCard />
+        </>
       )}
     </Box>
   );

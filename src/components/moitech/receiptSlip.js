@@ -1,3 +1,4 @@
+import { brandLine } from './brand';
 /**
  * Moi receipt slips for small thermal printers (58 mm or 80 mm roll).
  * The slip is a tiny HTML page printed through the browser, so Tamil and the other scripts print
@@ -43,7 +44,8 @@ const when = (d) => {
  * The slip page. `entry` is the saved receipt; `fn` the function (name, persons, date, hall);
  * `labels` the words in the user's language.
  */
-export const slipHtml = (entry, fn, width = 58, labels = {}) => {
+/** brand: Premium print line { name, phone, line } shown at the foot instead of MySuccess (optional). */
+export const slipHtml = (entry, fn, width = 58, labels = {}, brand = null) => {
   const L = {
     title: 'Moi receipt',
     no: 'No.',
@@ -98,12 +100,12 @@ ${row(L.paid, entry?.payMode === 'Online' ? L.online : L.cash)}
 </table>
 <hr>
 <div class="c b">🙏 ${esc(L.thanks)}</div>
-<div class="c muted" style="margin-top:2mm">DigiMoi · mysuccessai.in</div>
+<div class="c muted" style="margin-top:2mm">${brand?.name ? esc(brandLine(brand)) : 'DigiMoi · mysuccessai.in'}</div>
 </body></html>`;
 };
 
 /** Prints the slip through a hidden frame (the browser's print window opens; choose the slip printer once). */
-export const printSlip = (entry, fn, { width = 58, labels } = {}) => {
+export const printSlip = (entry, fn, { width = 58, labels, brand = null } = {}) => {
   const frame = document.createElement('iframe');
   frame.setAttribute('aria-hidden', 'true');
   frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
@@ -114,7 +116,7 @@ export const printSlip = (entry, fn, { width = 58, labels } = {}) => {
     return false;
   }
   doc.open();
-  doc.write(slipHtml(entry, fn, width, labels));
+  doc.write(slipHtml(entry, fn, width, labels, brand));
   doc.close();
   let removed = false;
   const remove = () => {
