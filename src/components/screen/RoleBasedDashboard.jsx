@@ -5,7 +5,7 @@ import DashboardAdmin from './DashboardAdmin';
 import ProtectedRoute from '../common/ProtectedRoute';
 import DashboardMahal from './DashboardMahal';
 import PlanReminder from '../billing/PlanReminder';
-import { MoitechPlanBanner } from '../billing/PlanLimit';
+import { MahalPlanBanner, MoitechPlanBanner } from '../billing/PlanLimit';
 
 const RoleBasedDashboard = () => {
   const user = JSON.parse(localStorage.getItem('user'));
@@ -41,6 +41,7 @@ const RoleBasedDashboard = () => {
         return (
           <ProtectedRoute allowedRoles={['MU', 'MS']}>
             {user.userType === 'MU' && <PlanReminder userType="MU" />}
+            {(user.userType === 'MU' || user.userType === 'MS') && <MahalPlanBanner />}
             <DashboardMahal />
           </ProtectedRoute>
           
