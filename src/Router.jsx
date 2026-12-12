@@ -255,7 +255,7 @@ const Router = () => {
           <Route
             path="support"
             element={
-              <ProtectedRoute allowedRoles={["SU", "AU", "NU", "MU", "MS"]}>
+              <ProtectedRoute allowedRoles={["SU", "AU", "NU", "MU", "MS", "CU"]}>
                 <Support />
               </ProtectedRoute>
             }

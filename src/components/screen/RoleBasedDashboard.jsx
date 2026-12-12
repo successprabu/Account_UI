@@ -4,6 +4,7 @@ import DashboardUser from './DashboardUser';
 import DashboardAdmin from './DashboardAdmin';
 import ProtectedRoute from '../common/ProtectedRoute';
 import DashboardMahal from './DashboardMahal';
+import ConstructionDashboard from './construction/ConstructionDashboard';
 import PlanReminder from '../billing/PlanReminder';
 import { MahalPlanBanner, MoitechPlanBanner } from '../billing/PlanLimit';
 
@@ -46,6 +47,12 @@ const RoleBasedDashboard = () => {
           </ProtectedRoute>
           
         );
+    case 'CU':
+      return (
+        <ProtectedRoute allowedRoles={['CU']}>
+          <ConstructionDashboard />
+        </ProtectedRoute>
+      );
     default:
       // Redirect to unauthorized page if user type is not recognized
       return <Navigate to="/unauthorized" />;

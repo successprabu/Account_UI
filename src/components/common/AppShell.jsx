@@ -72,7 +72,7 @@ const COLLAPSE_KEY = 'ms-sidebar-collapsed';
  * Items are links; groups hold children.
  */
 const NAV = [
-  { key: 'dashboard', to: '/dashboard', icon: <DashboardOutlinedIcon />, roles: ['SU', 'AU', 'NU', 'MU', 'MS'] },
+  { key: 'dashboard', to: '/dashboard', icon: <DashboardOutlinedIcon />, roles: ['SU', 'AU', 'NU', 'MU', 'MS', 'CU'] },
   { key: 'Clients', to: '/client-list', icon: <PeopleAltOutlinedIcon />, roles: ['SU'] },
   { key: 'registerClient', fallback: 'Register client', to: '/register-client', icon: <PersonAddAltOutlinedIcon />, roles: ['SU'] },
   { key: 'enquiries', fallback: 'Enquiries', to: '/enquiries', icon: <MarkEmailUnreadOutlinedIcon />, roles: ['SU'] },
@@ -134,16 +134,18 @@ const NAV = [
   { key: 'history', fallback: 'History', to: '/history', icon: <HistoryIcon />, roles: ['SU', 'AU'] },
   { key: 'partnerDashboard', fallback: 'Partner dashboard', to: '/partner', icon: <HandshakeOutlinedIcon />, roles: ['AU', 'MU'] },
   { key: 'myPlan', fallback: 'My plan & billing', to: '/my-plan', icon: <WorkspacePremiumOutlinedIcon />, roles: ['AU', 'MU'] },
-  { key: 'Theme Settings', fallback: 'Theme settings', to: '/settings', icon: <PaletteOutlinedIcon />, roles: ['SU', 'AU', 'NU', 'MU', 'MS'] },
+  { key: 'Theme Settings', fallback: 'Theme settings', to: '/settings', icon: <PaletteOutlinedIcon />, roles: ['SU', 'AU', 'NU', 'MU', 'MS', 'CU'] },
   // One entry per role, each opening that role's guide (the super admin gets the list of all guides).
   { key: 'userGuide', fallback: 'User guide', to: '/user-guide/moitech', icon: <MenuBookOutlinedIcon />, roles: ['AU', 'NU'] },
   { key: 'userGuide', fallback: 'User guide', to: '/user-guide/mahal', icon: <MenuBookOutlinedIcon />, roles: ['MU', 'MS'] },
   { key: 'userGuide', fallback: 'User guides', to: '/user-guide', icon: <MenuBookOutlinedIcon />, roles: ['SU'] },
-  { key: 'helpSupport', fallback: 'Help & support', to: '/support', icon: <SupportAgentOutlinedIcon />, roles: ['AU', 'NU', 'MU', 'MS'] },
+  { key: 'userGuide', fallback: 'User guide', to: '/user-guide/construction', icon: <MenuBookOutlinedIcon />, roles: ['CU'] },
+  { key: 'helpSupport', fallback: 'Help & support', to: '/support', icon: <SupportAgentOutlinedIcon />, roles: ['AU', 'NU', 'MU', 'MS', 'CU'] },
 ];
 
 /** The user guide for a role. */
-export const guideFor = (userType) => (userType === 'MU' || userType === 'MS' ? '/user-guide/mahal' : userType === 'SU' ? '/user-guide' : '/user-guide/moitech');
+export const guideFor = (userType) =>
+  userType === 'MU' || userType === 'MS' ? '/user-guide/mahal' : userType === 'CU' || userType === 'CS' ? '/user-guide/construction' : userType === 'SU' ? '/user-guide' : '/user-guide/moitech';
 
 const readUser = () => {
   try {
