@@ -137,7 +137,8 @@
           "text": "On New Receipt tap Speak whole entry and say the place, name and amount together, for example \"காரைக்குடி முருகன் ஐயாயிரத்து ஒன்று\". DigiMoi fills in the fields for you to check, then tap Save.",
           "points": [
             "Works in Tamil, English, Hindi, Telugu, Kannada and Malayalam.",
-            "If something is missing, DigiMoi tells you which field to fill."
+            "If something is missing, DigiMoi tells you which field to fill.",
+            "Comes with the Premium plan."
           ],
           "img": "20-voice-entry.jpg"
         },
@@ -331,9 +332,9 @@
         },
         {
           "title": "Import old moi notebooks",
-          "text": "Open Old moi notebooks, add a past function, then add photos of its notebook pages. AI reads the entries; check them and tap Save entries. Moi to return then knows who gave what, even years ago.",
+          "text": "Open Old moi notebooks and add a past function. Tap Type entries to type the givers from the notebook, or, on Premium, add photos of its pages and AI reads the entries. Check them and tap Save entries. Moi to return then knows who gave what, even years ago.",
           "points": [
-            "Comes with the Standard and Premium plans.",
+            "Typing comes with Standard and Premium; reading photos with AI comes with Premium (300 pages a year).",
             "These entries do not count toward the free trial's 300 entries."
           ],
           "img": "30-old-notebooks.jpg"
@@ -370,10 +371,33 @@
         {
           "title": "Choose a plan",
           "img": "19-pricing.jpg",
-          "text": "The first 7 days are free: admin only, one function and up to 300 entries. Then choose Standard (₹99 a month) or Premium (₹199 a month) on the Pricing page, DigiMoi tab, for unlimited functions, helpers and entries. Pay once, or use AutoPay.",
+          "text": "The first 7 days are free: admin only, one function and up to 300 entries. Then choose on the Pricing page (DigiMoi tab) or in the app under More → Plans and prices: the Function Pass (₹299 once, for one function), Standard (₹999 a year) or Premium (₹1,999 a year). The compare table there shows what each one includes.",
           "points": [
-            "Only one function this year? When the free limit is reached you can pay ₹299 once for that function instead: unlimited entries until 60 days after the function."
+            "Standard: unlimited functions and entries, up to 5 helpers, moi to return with reminders, old notebooks typed in by hand.",
+            "Premium: everything in Standard, unlimited helpers, AI notebook photos and voice entry, your name on prints, moi by village and by year, priority WhatsApp support.",
+            "Monthly plans are no longer sold to new customers; if you already have one, you can keep renewing it."
           ]
+        },
+        {
+          "title": "Buy a ₹299 Function Pass",
+          "text": "Only one wedding or function this year? On Pricing tap Buy the pass, or on Function list tap Buy ₹299 pass under that function, or tap Pay ₹299 when the free limit stops an entry. Choose the function, read How the pass works, tick I agree, then pay with UPI, card or net banking.",
+          "points": [
+            "That function takes unlimited entries until 90 days after its date, with up to 5 helpers.",
+            "It is a one-time payment: no AutoPay. Your records stay forever.",
+            "Moi to return and the AI features are not part of the pass.",
+            "In the app, payment opens in your phone's browser; come back to the app when it says the pass is active."
+          ]
+        },
+        {
+          "title": "Premium: your name on prints",
+          "text": "On Premium, open My plan & billing (or Plans and prices in the app) and fill in Your name on prints: a shop, hall or your own name, a phone and a short line. It prints at the foot of receipt slips, the moi book and thank-you cards instead of MySuccess.",
+          "points": [
+            "Useful for printers, organisers and halls who give DigiMoi to their customers."
+          ]
+        },
+        {
+          "title": "Premium: moi by village and by year",
+          "text": "Open Moi we gave → By village or By year to see everything you gave and received across all your functions and years, with the difference, and download it as Excel."
         },
         {
           "title": "After you pay",
