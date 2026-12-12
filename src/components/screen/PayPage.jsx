@@ -50,7 +50,7 @@ const PayPage = () => {
       order_id: info.orderId,
       amount: info.amount,
       currency: info.currency || 'INR',
-      name: 'MySuccess · DigiMoi',
+      name: 'MySuccess',
       description: [info.title, info.detail].filter(Boolean).join(' · '),
       prefill: { name: info.name || '', contact: info.phone || '' },
       theme: { color: '#6366F1' },
@@ -93,7 +93,7 @@ const PayPage = () => {
               {done ? (
                 <Alert severity="success" icon={<CheckCircleIcon />}>
                   <Typography fontWeight={700}>{tx(done)}</Typography>
-                  <Typography variant="body2">{tx('You can go back to the DigiMoi app now.')}</Typography>
+                  <Typography variant="body2">{tx('You can go back to the app now.')}</Typography>
                 </Alert>
               ) : (
                 <>

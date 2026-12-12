@@ -1886,5 +1886,10 @@
   "Payment opens in your browser (Razorpay: UPI, card or net banking).": "చెల్లింపు మీ బ్రౌజర్‌లో తెరుచుకుంటుంది (Razorpay: UPI, కార్డు లేదా నెట్ బ్యాంకింగ్).",
   "Plans and prices": "ప్లాన్‌లు & ధరలు",
   "Until {{date}}": "{{date}} వరకు",
-  "Your plan": "మీ ప్లాన్"
+  "Your plan": "మీ ప్లాన్",
+  "Pay in the Construction app: open Plans and prices and pay by UPI, card or net banking.": "కన్‌స్ట్రక్షన్ యాప్‌లో చెల్లించండి: ప్లాన్‌లు & ధరలు తెరిచి UPI, కార్డు లేదా నెట్ బ్యాంకింగ్‌తో చెల్లించండి.",
+  "You can go back to the app now.": "ఇప్పుడు మీరు యాప్‌కి తిరిగి వెళ్లవచ్చు.",
+  "Only the company admin can pay for the plan.": "కంపెనీ అడ్మిన్ మాత్రమే ప్లాన్‌కు చెల్లించగలరు.",
+  "Your plan switches on as soon as the payment goes through.": "చెల్లింపు పూర్తయిన వెంటనే మీ ప్లాన్ ఆన్ అవుతుంది.",
+  "Need help? WhatsApp us": "సహాయం కావాలా? మాకు WhatsApp చేయండి"
 }
