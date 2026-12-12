@@ -209,6 +209,14 @@
           "text": "Open Follow-ups for AI-written messages to customers (balance due, event soon, waiting requests, thank-you) in English or Tamil. Check the message, then send it from WhatsApp or SMS."
         },
         {
+          "title": "Reminders on your phone",
+          "text": "Every morning at 9 AM the app sends you and your staff one notification: balance still due for functions in the next 3 days, tomorrow's functions, and booking requests waiting more than a day. Tap it to open your bookings."
+        },
+        {
+          "title": "Automatic WhatsApp to customers",
+          "text": "When MySuccess has switched on automatic WhatsApp, customers get messages by themselves: when you confirm their booking, when a payment is recorded (by you or paid online), and 3 days before the function if a balance is due. You do not need to tap anything; the balance message then counts as sent on the Send today card."
+        },
+        {
           "title": "Reviews",
           "text": "Open Reviews to see what families say after their event: the average stars, how many of each, and every comment. Tap Reply to thank them (your reply shows on your hall page), or Hide to remove a review from your hall page."
         }
@@ -277,12 +285,16 @@
         {
           "title": "Choose a plan",
           "img": "15-pricing.jpg",
-          "text": "The first month is free. After that choose Monthly (₹4,999) or Yearly (₹49,999, about 2 months free) on the Pricing page, Mahal Management tab. Choose Pay once, or AutoPay to approve once with UPI AutoPay or a card so the plan renews by itself. If you are not signed in, the site asks you to sign in and brings you straight back to pay."
+          "text": "The first month is free. After that, adding a new booking or confirming an online request needs a plan: Monthly (₹4,999) or Yearly (₹49,999, about 2 months free). Everything else keeps working without a plan: your hall stays on the booking site, requests still come in, and you can see bookings, take payments, print invoices and reports. Choose the plan on the Pricing page (Mahal Management tab) or in the app under Plans and prices. Choose Pay once, or AutoPay so the plan renews by itself.",
+          "points": [
+            "In the last week of the free month, a reminder shows on your dashboard and on your phone.",
+            "Halls that joined before 13 December 2026 have until 31 December 2026 to choose a plan."
+          ]
         },
         {
           "title": "My plan and billing",
           "img": "30-my-plan.jpg",
-          "text": "Open My plan & billing (in the menu, or under your name at the top) to see your plan, when it ends, and whether AutoPay is on. Tap Renew now or Turn on AutoPay, or Stop AutoPay. From 7 days before the end, a reminder appears on your dashboard."
+          "text": "Open My plan & billing (in the menu, or under your name at the top) to see your plan, when it ends, and whether AutoPay is on. Tap Renew now or Turn on AutoPay, or Stop AutoPay. Payments and invoices lists every payment with its invoice to print or save as PDF. In the app, the same is under Plans and prices."
         },
         {
           "title": "Use the mobile app",
