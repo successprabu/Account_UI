@@ -48,7 +48,7 @@ describe('Function pass', () => {
     expect(await screen.findByText('Kavi ear piercing')).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /kavi ear piercing/i })).toBeChecked();
     expect(screen.getByText(/one-time payment\. there is no autopay/i)).toBeInTheDocument();
-    expect(screen.getByText(/entries for this function stay open until/i)).toBeInTheDocument();
+    expect(screen.getByText(/keeps DigiMoi open until/i)).toBeInTheDocument();
 
     const pay = screen.getByRole('button', { name: /pay ₹299/i });
     expect(pay).toBeDisabled();
