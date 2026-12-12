@@ -1,13 +1,17 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Box, Button, Card, FormControlLabel, Stack, Switch, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
 import { useTx } from '../../language/site';
 import { printSlip, readSlipSettings, saveSlipSettings } from './receiptSlip';
+import { printBrand } from '../../api/moiPlus';
 
 /** Slip printer settings (kept on this device) and a print function with the words in the user's language. */
 export const useSlipPrinter = (fn) => {
   const tx = useTx();
   const [settings, setState] = useState(readSlipSettings);
+  // Premium accounts print their own name at the foot of the slip.
+  const [brand, setBrand] = useState(null);
+  useEffect(() => { printBrand().then(setBrand).catch(() => {}); }, []);
   const setSettings = useCallback((patch) => {
     setState((s) => {
       const next = { ...s, ...patch };
@@ -19,6 +23,7 @@ export const useSlipPrinter = (fn) => {
     (entry) =>
       printSlip(entry, fn, {
         width: settings.width,
+        brand,
         labels: {
           title: tx('Moi receipt'),
           old: tx('Old'),
@@ -30,7 +35,7 @@ export const useSlipPrinter = (fn) => {
           thanks: tx('Thank you for your blessings'),
         },
       }),
-    [fn, settings.width, tx]
+    [fn, settings.width, tx, brand]
   );
   return { settings, setSettings, print };
 };

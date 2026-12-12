@@ -120,6 +120,7 @@ Disallow: /moi/
 Disallow: /live/
 Disallow: /invite/
 Disallow: /receipt/
+Disallow: /pay/
 Disallow: /dashboard
 Disallow: /login
 Disallow: /mahals/status

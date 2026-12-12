@@ -6,6 +6,7 @@ import SmartLink from '../../components/SmartLink';
 import { PageHero, SectionHead } from '../../components/Sections';
 import { useT } from '../../components/i18n';
 import { SCHOOL_PRICING_URL } from '../../lib/products';
+import { MOI_COMPARE, MOI_PLANS, PASS_TERMS } from '../../../src/components/billing/moiPlans';
 
 const inr = (v) => Number(v).toLocaleString('en-IN');
 
@@ -16,60 +17,8 @@ const TABS = [
   { id: 'construction', label: 'Construction App', icon: 'construction' },
 ];
 
-const moitechPlans = (cycle) => [
-  {
-    id: 'free',
-    name: 'Free',
-    cycle: 'trial',
-    price: 0,
-    period: cycle === 'monthly' ? '7 days free trial' : 'year free',
-    description: 'Perfect for getting started',
-    features: [
-      [true, 'Admin only (1 user)'],
-      [true, '1 function'],
-      [true, 'Up to 300 entries'],
-      [true, 'Standard support'],
-      [false, 'Helper users'],
-      [false, 'Advanced analytics'],
-    ],
-    buttonText: 'Start Free Trial',
-  },
-  {
-    id: 'standard',
-    name: 'Standard',
-    cycle,
-    price: cycle === 'monthly' ? 99 : 999,
-    period: cycle === 'monthly' ? '/month' : '/year',
-    popular: true,
-    description: 'Most popular for growing businesses',
-    features: [
-      [true, 'Unlimited functions and helper users'],
-      [true, 'Unlimited transactions'],
-      [true, 'Advanced analytics'],
-      [true, 'Email support'],
-      [false, 'Priority support'],
-      [false, 'Custom integrations'],
-    ],
-    buttonText: 'Choose Standard',
-  },
-  {
-    id: 'premium',
-    name: 'Premium',
-    cycle,
-    price: cycle === 'monthly' ? 199 : 1999,
-    period: cycle === 'monthly' ? '/month' : '/year',
-    description: 'For businesses that need the best',
-    features: [
-      [true, 'All Standard features'],
-      [true, 'Priority 24/7 support'],
-      [true, 'Custom integrations'],
-      [true, 'Advanced security'],
-      [true, 'Dedicated account manager'],
-      [true, 'API access'],
-    ],
-    buttonText: 'Choose Premium',
-  },
-];
+// DigiMoi: free trial, the one-function pass, and the yearly Standard / Premium plans (shared with the app's checkout).
+const moitechPlans = () => MOI_PLANS;
 
 const MAHAL_FEATURES = [
   'Your hall on the online booking site',
@@ -176,12 +125,20 @@ const faqs = (product) => [
         ? 'Register your mahal and use every feature free for one month. No card needed. Choose monthly or yearly when you are ready.'
         : product === 'construction'
         ? 'Install the app, pick Construction and tap Sign up. Every feature is free for one month. No card needed. Then choose monthly or yearly.'
-        : 'Use DigiMoi free for 7 days: the admin login only, one function and up to 300 entries. No card needed. Choose a plan anytime for more functions, helper users and unlimited entries.',
+        : 'Use DigiMoi free for 7 days: the admin login only, one function and up to 300 entries. No card needed. Then buy the ₹299 pass for that one function, or choose Standard or Premium for all your functions.',
   },
-  { q: 'Can I change plans later?', a: 'Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately.' },
+  ...(product === 'moitech'
+    ? [
+        { q: 'Function Pass or Standard: which one do I need?', a: 'Only one wedding or function this year? The ₹299 pass is enough. If you have several functions a year, or want to track moi to return with reminders, Standard at ₹999 a year is better value.' },
+        { q: 'What does Premium add over Standard?', a: 'Unlimited helper users, AI that reads old notebooks from photos and takes whole entries by voice, your own name on slips, the moi book and thank-you cards, moi given vs received by village and by year, and priority WhatsApp support on the function day.' },
+        { q: 'Do I lose my entries when the pass or plan ends?', a: 'No. Your records, reports and downloads stay as they are. Only new entries stop until you renew.' },
+      ]
+    : [{ q: 'Can I change plans later?', a: 'Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately.' }]),
   { q: 'What payment methods do you accept?', a: 'We accept all major credit/debit cards, UPI, Net Banking, and mobile wallets through Razorpay.' },
-  { q: 'Is there a setup fee?', a: 'No setup fees. Only pay the monthly subscription fee for the plan you choose.' },
-  { q: 'Do you offer refunds?', a: "We offer a 30-day money-back guarantee on annual plans if you're not satisfied." },
+  { q: 'Is there a setup fee?', a: 'No setup fees. You pay only the price of the plan you choose.' },
+  product === 'moitech'
+    ? { q: 'Do you offer refunds?', a: 'If a payment does not switch your pass or plan on, we switch it on or refund you in full. For yearly plans, ask within 30 days if DigiMoi is not right for you.' }
+    : { q: 'Do you offer refunds?', a: "We offer a 30-day money-back guarantee on annual plans if you're not satisfied." },
 ];
 
 const signedIn = () => {
@@ -195,7 +152,6 @@ const signedIn = () => {
 export default function PricingPage() {
   const t = useT();
   const [product, setProduct] = useState('moitech');
-  const [cycle, setCycle] = useState('monthly');
   const [way, setWay] = useState('once');
   const [me, setMe] = useState(false);
 
@@ -217,11 +173,13 @@ export default function PricingPage() {
     window.history.replaceState(null, '', url);
   };
 
-  const plans = product === 'mahal' ? mahalPlans(t) : product === 'construction' ? constructionPlans(t) : moitechPlans(cycle);
+  const plans = product === 'mahal' ? mahalPlans(t) : product === 'construction' ? constructionPlans(t) : moitechPlans();
 
   // Paying happens in the app's checkout (Razorpay), which opens this plan straight away once signed in.
   const payHref = (plan) => {
-    const checkout = `/checkout?product=${product}&plan=${plan.id}&cycle=${plan.cycle}&way=${way}`;
+    const checkout = plan.id === 'pass'
+      ? '/checkout?plan=pass'
+      : `/checkout?product=${product}&plan=${plan.id}&cycle=${plan.cycle}&way=${way}`;
     return me ? checkout : `/login?next=${encodeURIComponent(checkout)}`;
   };
   const whatsappHref = (plan) =>
@@ -249,18 +207,6 @@ export default function PricingPage() {
             )}
           </div>
 
-          {product === 'moitech' && (
-            <div className="toggles">
-              <div className="segmented" role="group" aria-label={t('Billing')}>
-                {['monthly', 'yearly'].map((c) => (
-                  <button key={c} type="button" aria-pressed={cycle === c} onClick={() => setCycle(c)}>
-                    {t(c === 'monthly' ? 'Monthly' : 'Yearly')}
-                  </button>
-                ))}
-              </div>
-              <span className="pill save">{t('Save 16%')}</span>
-            </div>
-          )}
           {product !== 'construction' && (
             <div className="toggles">
               <div className="segmented" role="group" aria-label={t('Pay once')}>
@@ -274,7 +220,7 @@ export default function PricingPage() {
             </div>
           )}
 
-          <div className="grid grid-3 plans">
+          <div className={`grid ${product === 'moitech' ? 'grid-4' : 'grid-3'} plans`}>
             {plans.map((plan) => (
               <article key={plan.id} className={`royal-card plan${plan.popular ? ' popular' : ''}`}>
                 {plan.popular && <span className="plan-flag">{t(product === 'moitech' ? 'Most popular' : 'Best value')}</span>}
@@ -310,8 +256,9 @@ export default function PricingPage() {
                     <>
                       <a className={`btn ${plan.popular ? 'btn-gold' : 'btn-navy'}`} href={payHref(plan)}>
                         {t(plan.buttonText)}
-                        {way === 'auto' ? ` · ${t('AutoPay')}` : ''}
+                        {way === 'auto' && plan.cycle !== 'once' ? ` · ${t('AutoPay')}` : ''}
                       </a>
+                      {plan.note && <small>{t(plan.note)}</small>}
                       <small>
                         <Icon name="lock" />
                         {t(' Secure payment powered by Razorpay')}
@@ -327,6 +274,47 @@ export default function PricingPage() {
               {t('Free trial: 7 days, admin only (1 user), 1 function and up to 300 entries.')}{' '}
               <SmartLink href="/terms#digimoi">{t('Terms and conditions')}</SmartLink>
             </p>
+          )}
+          {product === 'moitech' && (
+            <>
+              <h2 className="compare-title">{t('Compare DigiMoi plans')}</h2>
+              <div className="compare-wrap royal-card">
+                <table className="compare">
+                  <thead>
+                    <tr>
+                      <th />
+                      {MOI_PLANS.map((p) => (
+                        <th key={p.id} className={p.popular ? 'popular' : undefined}>{t(p.name)}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {MOI_COMPARE.map(([label, ...cells]) => (
+                      <tr key={label}>
+                        <th scope="row">{t(label)}</th>
+                        {cells.map((c, i) => (
+                          <td key={i} className={MOI_PLANS[i].popular ? 'popular' : undefined}>
+                            {c === true ? <Icon name="checkCircle" /> : c === false ? <span className="off" aria-label={t('No')}>—</span> : t(c)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="royal-card pass-how" id="function-pass">
+                <h2>{t('How the ₹299 Function Pass works')}</h2>
+                <p>{t('Please read this before you pay. You tick that you agree when you buy the pass.')}</p>
+                <ol>
+                  {PASS_TERMS.map((x) => (
+                    <li key={x}>{t(x)}</li>
+                  ))}
+                </ol>
+                <a className="btn btn-gold" href={payHref(MOI_PLANS[1])}>
+                  {t('Buy the pass')}
+                </a>
+              </div>
+            </>
           )}
           {me && (
             <p className="center manage">

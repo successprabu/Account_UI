@@ -36,7 +36,7 @@ const shrink = (file) => new Promise((resolve, reject) => {
 });
 
 /** Read photos of one old notebook, check the rows, save them as receipts of that past function. */
-const NotebookReader = ({ book, onBack }) => {
+const NotebookReader = ({ book, onBack, aiAllowed = true, aiPagesLeft }) => {
   const tx = useTx();
   const input = useRef(null);
   const [rows, setRows] = useState([]);
@@ -68,12 +68,14 @@ const NotebookReader = ({ book, onBack }) => {
     setProgress(null);
   };
 
+  // Typing by hand (Standard and Premium): add empty rows, 10 at a time.
+  const addBlank = () => setRows((old) => [...old, ...Array.from({ length: 10 }, (_, i) => ({ key: `${Date.now()}-${i}-${Math.random()}`, villageName: old[old.length - 1]?.villageName || '', initial: '', name: '', amount: '', oldAmount: '', phoneNo: '' }))]);
   const edit = (key, k, v) => setRows((old) => old.map((x) => (x.key === key ? { ...x, [k]: v } : x)));
   const total = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
 
   const save = async () => {
     setSaving(true);
-    const r = await saveNotebook(book.id, rows.map(({ villageName, initial, name, amount, oldAmount, phoneNo }) => ({
+    const r = await saveNotebook(book.id, rows.filter((x) => String(x.name || '').trim() && Number(x.amount) > 0).map(({ villageName, initial, name, amount, oldAmount, phoneNo }) => ({
       villageName, initial, name, amount: Number(amount) || 0, oldAmount: Number(oldAmount) || 0, phoneNo,
     })));
     setSaving(false);
@@ -87,9 +89,15 @@ const NotebookReader = ({ book, onBack }) => {
     <>
       <Button startIcon={<ArrowBackIcon />} onClick={onBack} sx={{ mb: 1 }}>{tx('Old moi notebooks')}</Button>
       <Typography variant="h5" fontWeight={800}>{book.functionName}</Typography>
-      <Typography color="text.secondary" sx={{ mb: 2 }}>{day(book.functionDate)} · {tx('Photograph each page in good light. AI reads the entries; check them before saving.')}</Typography>
+      <Typography color="text.secondary" sx={{ mb: 2 }}>{day(book.functionDate)} · {tx(aiAllowed ? 'Photograph each page in good light. AI reads the entries; check them before saving.' : 'Type the entries from the notebook page by page, then save.')}</Typography>
       <Stack direction="row" spacing={1} sx={{ mb: 2 }} alignItems="center" flexWrap="wrap" useFlexGap>
-        <Button variant="contained" startIcon={<PhotoCameraOutlinedIcon />} disabled={!!progress} onClick={() => input.current?.click()}>{tx('Add page photos')}</Button>
+        <Button variant="outlined" startIcon={<AddIcon />} disabled={!!progress} onClick={addBlank}>{tx('Type entries')}</Button>
+        {aiAllowed ? (
+          <Button variant="contained" startIcon={<PhotoCameraOutlinedIcon />} disabled={!!progress} onClick={() => input.current?.click()}>{tx('Add page photos')}</Button>
+        ) : (
+          <Button variant="contained" color="warning" startIcon={<PhotoCameraOutlinedIcon />} component={RouterLink} to="/checkout?product=moitech&plan=premium&cycle=yearly">{tx('Read photos with AI · Premium')}</Button>
+        )}
+        {aiAllowed && aiPagesLeft != null && <Typography variant="caption" color="text.secondary">{tx('{{n}} AI pages left this year', { n: aiPagesLeft })}</Typography>}
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={pick} />
         <Box sx={{ flex: 1 }} />
         {rows.length > 0 && <Typography fontWeight={700}>{rows.length} · {rupees(total)}</Typography>}
@@ -102,7 +110,7 @@ const NotebookReader = ({ book, onBack }) => {
         </Box>
       )}
       {rows.length === 0 ? (
-        <Card><EmptyState icon={<AutoStoriesOutlinedIcon />} title={tx('No entries yet')} description={tx('Add photos of the notebook pages. You can add many pages at once.')} /></Card>
+        <Card><EmptyState icon={<AutoStoriesOutlinedIcon />} title={tx('No entries yet')} description={tx(aiAllowed ? 'Add photos of the notebook pages. You can add many pages at once.' : 'Tap Type entries to add rows, then type each giver from the notebook.')} /></Card>
       ) : (
         <Card sx={{ p: 1 }}>
           {rows.map((r) => (
@@ -158,7 +166,7 @@ const OldNotebooks = () => {
   if (open) {
     return (
       <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
-        <NotebookReader book={open} onBack={() => { setOpen(null); load(); }} />
+        <NotebookReader book={open} aiAllowed={data?.aiAllowed ?? true} aiPagesLeft={data?.aiPagesLeft} onBack={() => { setOpen(null); load(); }} />
       </Container>
     );
   }

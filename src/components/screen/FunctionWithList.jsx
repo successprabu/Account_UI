@@ -36,6 +36,9 @@ import { SAVE_FUNCTION_API, LIST_FUNCTION_API } from "../common/CommonApiURL";
 import Translator from "../common/TranslationBasedOnLanguage";
 import { EmptyState, PageHeader } from "../ui";
 import { EntryField, useVoice } from "../moitech/shared";
+import { getMoiPlans } from "../../api/moiPlus";
+import PassBuyDialog from "../billing/PassBuyDialog";
+import ConfirmationNumberOutlinedIcon from "@mui/icons-material/ConfirmationNumberOutlined";
 
 const schema = yup.object().shape({
   functionName: yup.string().required("Please enter the function name"),
@@ -103,6 +106,11 @@ const FunctionWithList = () => {
   const [functionList, setFunctionList] = useState([]);
   const [currentId, setCurrentId] = useState(() => readUser()?.functionId || 0);
   const [fieldBeingTranslated, setFieldBeingTranslated] = useState(null);
+  // Plan cover of each function (free trial function, ₹299 pass, or a plan for all), and the pass being bought.
+  const [plan, setPlan] = useState(null);
+  const [passFor, setPassFor] = useState(0);
+  const loadPlan = useCallback(() => getMoiPlans().then((r) => setPlan(r.ok ? r.data : null)), []);
+  useEffect(() => { loadPlan(); }, [loadPlan]);
   const formRef = useRef(null);
 
   const functionNameRef = useRef(null);
@@ -192,6 +200,7 @@ const FunctionWithList = () => {
         handleClear();
         toast.success(formData.id ? t("functionUpdated", { defaultValue: "Function updated" }) : "Function Saved Successfully");
         fetchFunctionList();
+        loadPlan();
       } else {
         toast.error(response?.data?.message || "Something went wrong on Function Save..pls Try Again");
       }
@@ -361,6 +370,23 @@ const FunctionWithList = () => {
                       {fn.funPersionNames && <Stack direction="row" spacing={1} alignItems="center"><PeopleOutlineIcon sx={{ fontSize: 18 }} /><Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>{fn.funPersionNames}</Typography></Stack>}
                       {fn.funMessage && <Typography variant="body2" sx={{ fontStyle: "italic", mt: 0.5 }}>“{fn.funMessage}”</Typography>}
                     </Stack>
+                    {plan && !plan.active && (() => {
+                      const cover = (plan.functions || []).find((f) => f.id === fn.id);
+                      if (!cover) return null;
+                      if (cover.passActive) {
+                        return <Chip sx={{ mt: 1.5, alignSelf: "flex-start" }} size="small" color="secondary" icon={<ConfirmationNumberOutlinedIcon />} label={tx("Pass: entries open till {{date}}", { date: showDate(cover.passUntil) })} />;
+                      }
+                      return (
+                        <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1.5 }} flexWrap="wrap" useFlexGap>
+                          <Chip size="small" variant="outlined" label={tx(cover.trial ? "Free trial function" : "Needs a pass or a plan")} color={cover.trial ? "default" : "warning"} />
+                          {plan.owner && (
+                            <Button size="small" color="error" startIcon={<ConfirmationNumberOutlinedIcon />} onClick={() => setPassFor(fn.id)}>
+                              {tx("Buy ₹{{n}} pass", { n: plan.prices?.pass || 299 })}
+                            </Button>
+                          )}
+                        </Stack>
+                      );
+                    })()}
                     <Box sx={{ mt: 1.5 }}>
                       {current ? (
                         <Chip color="success" icon={<CheckCircleIcon />} label={t("currentFunction", { defaultValue: "Entries are saved here" })} />
@@ -375,6 +401,7 @@ const FunctionWithList = () => {
           </AnimatePresence>
         </Grid>
       )}
+      <PassBuyDialog open={passFor > 0} functionId={passFor} onClose={() => setPassFor(0)} onDone={loadPlan} />
     </Box>
   );
 };

@@ -10,6 +10,8 @@ import { EmptyState, notify } from '../ui';
 import { useTx } from '../../language/site';
 import MoiCoverCard, { readCover, useCoverLabels } from '../moitech/MoiCoverCard';
 import { COVER_CSS, coverHtml } from '../moitech/moiCover';
+import { printBrand } from '../../api/moiPlus';
+import { brandLine } from '../moitech/brand';
 
 const readUser = () => {
   try {
@@ -42,6 +44,7 @@ const printHtml = (title, body, tx, extraCss = '') => {
       break-inside:avoid;display:flex;flex-direction:column;justify-content:space-between;text-align:center;background:#FFFBEB}
     .card .to{font-size:16px;font-weight:800} .card .pl{color:#555;font-size:12px} .card .msg{font-size:13px;margin:6px 0}
     .card .amt{font-size:15px;font-weight:700;color:#92400E} .card .from{font-size:12px;color:#333}
+    .by{margin-top:10px;text-align:center;font-size:11px;color:#555} .card .by{margin-top:4px;font-size:10px}
     ${extraCss}
   </style></head><body>${body}<script>window.onload=()=>setTimeout(()=>window.print(),400)</script></body></html>`);
   w.document.close();
@@ -58,6 +61,10 @@ const MoiBook = () => {
   const [showAmount, setShowAmount] = useState('yes');
   const [cover, setCover] = useState(null);
   const coverLabels = useCoverLabels();
+  // Premium: the account's own name at the foot of the moi book and on each thank-you card.
+  const [brand, setBrand] = useState(null);
+  useEffect(() => { printBrand().then(setBrand).catch(() => {}); }, []);
+  const byLine = brand?.name ? `<div class="by">${esc(brandLine(brand))}</div>` : '';
 
   useEffect(() => {
     if (!user.functionId) {
@@ -105,13 +112,13 @@ const MoiBook = () => {
     const front = cover && cover.enabled !== false ? coverHtml(cover, coverLabels, totals) : '';
     printHtml(`${fn.functionName} - Moi`, `${front}<h1>${esc(fn.functionName)}</h1><div class="sub">${esc([fn.funPersionNames, day(fn.functionDate), fn.mahalName].filter(Boolean).join(' · '))}</div>
       <table><thead><tr><th>#</th><th>${esc(tx('Name'))}</th><th>${esc(tx('Mobile'))}</th><th>${esc(tx('Old moi'))}</th><th>${esc(tx('New moi'))}</th></tr></thead><tbody>${rows}</tbody></table>
-      <div class="grand">${esc(tx('Grand total'))}: ₹${num(grand)} · ${(data?.items || []).length} ${esc(tx('givers'))}</div>`, tx, front ? COVER_CSS : '');
+      <div class="grand">${esc(tx('Grand total'))}: ₹${num(grand)} · ${(data?.items || []).length} ${esc(tx('givers'))}</div>${byLine}`, tx, front ? COVER_CSS : '');
   };
 
   const printCards = () => {
     const cards = (data?.items || []).map((r) => `<div class="card"><div><div class="to">${esc([r.initial, r.name].filter(Boolean).join('. '))}</div><div class="pl">${esc(r.villageName)}</div></div>
       <div class="msg">${esc(cardText)}</div>${showAmount === 'yes' ? `<div class="amt">₹${num(r.amount)}</div>` : ''}
-      <div class="from">${esc(fn.funPersionNames || '')}<br>${esc(fn.functionName)} · ${esc(day(fn.functionDate))}</div></div>`).join('');
+      <div class="from">${esc(fn.funPersionNames || '')}<br>${esc(fn.functionName)} · ${esc(day(fn.functionDate))}${byLine}</div></div>`).join('');
     printHtml(`${fn.functionName} - Thank you cards`, `<div class="cards">${cards}</div>`, tx);
   };
 

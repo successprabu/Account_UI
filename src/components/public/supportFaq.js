@@ -17,7 +17,7 @@ export const FAQ = [
     keys: ['moitech', 'moi', 'மொய்', 'function', 'wedding', 'marriage function', 'virunthu', 'விருந்து', 'gift', 'receipt', 'handover', 'கல்யாண'],
     answer:
       'DigiMoi records moi (gift money) at your functions on your phone: helpers enter from their own phones, voice input, Tamil spelling help, read a handwritten list from a photo, expenses, gold gifts, hand-over per helper, and Tamil PDF/Excel reports.\n' +
-      `- Free trial for 7 days. Plans: Free ₹0 (admin only, 1 function, 300 entries), Standard ₹99/month, Premium ₹199/month.\n- Start: ${SITE}/purchase\n- Prices: ${SITE}/pricing?product=moitech\n- Guide: ${SITE}/user-guide/moitech`,
+      `- Free trial for 7 days. Free ₹0 (admin only, 1 function, 300 entries), then Function Pass ₹299 once for one function, Standard ₹999/year or Premium ₹1,999/year.\n- Start: ${SITE}/purchase\n- Prices: ${SITE}/pricing?product=moitech\n- Guide: ${SITE}/user-guide/moitech`,
   },
   {
     id: 'mahal',
@@ -60,7 +60,7 @@ export const FAQ = [
     keys: ['price', 'pricing', 'cost', 'plan', 'how much', 'rate', 'charges', 'விலை', 'கட்டணம்', 'free', 'trial', 'payment', 'upi'],
     answer:
       'You can start free on every product:\n' +
-      '- DigiMoi: 7-day trial; Free ₹0, ₹99/month or ₹199/month\n- Mahal Management: 1 month free; ₹4,999/month or ₹49,999/year\n' +
+      '- DigiMoi: 7-day trial; ₹299 per function, or ₹999/year or ₹1,999/year\n- Mahal Management: 1 month free; ₹4,999/month or ₹49,999/year\n' +
       '- School Website: 1 month free; ₹9,999/year (website) or ₹29,999/year (website + ERP)\n' +
       '- Construction App (Android): 1 month free in the app; ask us for prices\n' +
       `Pay by UPI, card or net banking. All prices: ${SITE}/pricing`,

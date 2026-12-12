@@ -30,6 +30,8 @@ export const autoPayIsOn = (a) => !!a && ['created', 'authenticated', 'active', 
 export const renewLink = (product, sub, way = 'once') => {
   let plan = sub?.plan;
   let cycle = sub?.billingCycle === 'yearly' ? 'yearly' : 'monthly';
+  // DigiMoi is sold yearly; monthly only renews an existing monthly Standard/Premium plan.
+  if (product === 'moitech' && !(sub?.billingCycle === 'monthly' && ['standard', 'premium'].includes(String(sub?.plan).toLowerCase()))) cycle = 'yearly';
   if (product === 'mahal') {
     plan = cycle === 'yearly' ? 'mahal-yearly' : 'mahal-monthly';
   } else if (plan !== 'standard' && plan !== 'premium') {

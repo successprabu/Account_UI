@@ -57,10 +57,25 @@ describe('Demo and pricing per product', () => {
     expect(screen.queryByText('₹99')).not.toBeInTheDocument();
   });
 
-  it('moitech pricing is unchanged', async () => {
+  it('DigiMoi pricing: free trial, ₹299 pass, ₹999 and ₹1,999 a year (no monthly for new customers)', async () => {
     await renderAt('/pricing');
+    expect(await screen.findByText('₹299', {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.getByText('₹999')).toBeInTheDocument();
+    expect(screen.getByText('₹1,999')).toBeInTheDocument();
+    expect(screen.queryByText('₹99')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^monthly$/i })).not.toBeInTheDocument();
+  });
+
+  it('a monthly renewal link still shows the monthly prices', async () => {
+    await renderAt('/checkout?product=moitech&plan=standard&cycle=monthly');
     expect(await screen.findByText('₹99', {}, { timeout: 5000 })).toBeInTheDocument();
-    expect(screen.getByText('₹199')).toBeInTheDocument();
+  });
+
+  it('buying the pass asks a visitor to sign in first', async () => {
+    await renderAt('/checkout');
+    fireEvent.click(await screen.findByRole('button', { name: /buy the pass/i }, { timeout: 5000 }));
+    await waitFor(() => expect(window.location.pathname).toBe('/login'));
+    expect(decodeURIComponent(window.location.search)).toContain('/checkout?plan=pass');
   });
 
   it('asks a visitor to sign in before paying', async () => {
