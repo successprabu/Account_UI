@@ -6,7 +6,8 @@ import {
 import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
 import AutorenewIcon from '@mui/icons-material/Autorenew';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
-import { cancelAutoPay } from '../../api/autoPay';
+import { cancelAutoPay, myInvoices } from '../../api/autoPay';
+import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 import { useTx } from '../../language/site';
 import { notify } from '../ui';
 import { autoPayIsOn, planName, productFor, renewLink, usePlanInfo } from '../billing/planInfo';
@@ -14,6 +15,34 @@ import BrandCard from '../billing/BrandCard';
 import PassBuyDialog from '../billing/PassBuyDialog';
 import { getMoiPlans } from '../../api/moiPlus';
 import ConfirmationNumberOutlinedIcon from '@mui/icons-material/ConfirmationNumberOutlined';
+
+/** Paid plans and passes of this product, each with its invoice (print or save as PDF). */
+const Invoices = ({ product }) => {
+  const tx = useTx();
+  const [rows, setRows] = useState(null);
+  useEffect(() => { myInvoices(product).then((r) => setRows(r.ok ? r.data || [] : [])); }, [product]);
+  if (!rows || !rows.length) return null;
+  return (
+    <Card sx={{ mt: 3 }}>
+      <CardContent>
+        <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
+          <ReceiptLongOutlinedIcon color="primary" />
+          <Typography variant="h6" fontWeight={800}>{tx('Payments and invoices')}</Typography>
+        </Stack>
+        <Divider />
+        {rows.map((r) => (
+          <Stack key={r.orderId} direction={{ xs: 'column', sm: 'row' }} spacing={1} justifyContent="space-between" alignItems={{ sm: 'center' }} sx={{ py: 1.25, borderBottom: 1, borderColor: 'divider' }}>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography fontWeight={700} sx={{ overflowWrap: 'anywhere' }}>{tx(r.item)}</Typography>
+              <Typography variant="body2" color="text.secondary">{r.number} · {fmtDate(r.date)} · ₹{Number(r.amount).toLocaleString('en-IN')}</Typography>
+            </Box>
+            <Button size="small" variant="outlined" href={r.url} target="_blank" rel="noopener">{tx('Invoice')}</Button>
+          </Stack>
+        ))}
+      </CardContent>
+    </Card>
+  );
+};
 
 /** DigiMoi: each function's cover (₹299 pass, free trial) and a button to buy a pass. Hidden on a paid plan. */
 const FunctionPasses = () => {
@@ -66,7 +95,7 @@ const MyPlan = () => {
 
   const stop = async () => {
     setStopping(true);
-    const r = await cancelAutoPay();
+    const r = await cancelAutoPay(product);
     setStopping(false);
     if (r.ok) {
       notify.success(tx('AutoPay stopped. Your plan stays on until the end of this period.'));
@@ -138,6 +167,7 @@ const MyPlan = () => {
           <BrandCard />
         </>
       )}
+      {!loading && <Invoices product={product} />}
     </Box>
   );
 };

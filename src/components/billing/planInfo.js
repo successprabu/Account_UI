@@ -61,7 +61,14 @@ export const usePlanInfo = ({ force = false } = {}) => {
   const [state, setState] = useState({ loading: true, sub: null, autoPay: null, payIssue: null });
   const reload = useCallback(async () => {
     const rec = await reconcileOnce(force);
-    const r = await myAutoPay();
+    // Plans are kept per product: a Mahal owner sees the Mahal plan, a DigiMoi owner the DigiMoi plan.
+    let userType;
+    try {
+      userType = JSON.parse(localStorage.getItem('user'))?.userType;
+    } catch (e) {
+      userType = undefined;
+    }
+    const r = await myAutoPay(productFor(userType));
     setState({
       loading: false,
       sub: r.ok ? r.data?.subscription || null : null,

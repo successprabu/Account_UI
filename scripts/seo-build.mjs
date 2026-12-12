@@ -121,6 +121,7 @@ Disallow: /live/
 Disallow: /invite/
 Disallow: /receipt/
 Disallow: /pay/
+Disallow: /invoice/
 Disallow: /dashboard
 Disallow: /login
 Disallow: /mahals/status

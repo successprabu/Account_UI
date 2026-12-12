@@ -404,7 +404,9 @@
           "text": "Your plan switches on as soon as the payment goes through. Open My plan & billing to see the plan and the date it ends.",
           "points": [
             "If money was taken but the plan did not change, open My plan & billing: it checks with Razorpay and switches the plan on by itself.",
-            "If it still shows a message with a payment id, send that id to us through Help & support."
+            "If it still shows a message with a payment id, send that id to us through Help & support.",
+            "Your invoice is under My plan & billing → Payments and invoices (in the app: Plans and prices). Print it or save it as a PDF.",
+            "A few days before your plan or pass ends, the app reminds you so you can renew in time."
           ]
         },
         {

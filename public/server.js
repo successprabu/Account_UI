@@ -53,7 +53,7 @@ const cache = new Map(); // key: file|encoding|mtime -> Buffer
 // Shared with scripts/seo-build.mjs, which writes a ready page per address at build time (pricing.html,
 // mahals/12.html, home.html…). Those files are served first; this adds the head for anything else.
 const { SITE, withHead, seoBody } = require("./seo-head.js");
-const PRIVATE_PAGE = /^\/(moi|live|invite|receipt|pay)\//;
+const PRIVATE_PAGE = /^\/(moi|live|invite|receipt|pay|invoice)\//;
 
 let PAGES = {};
 try {
