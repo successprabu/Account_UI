@@ -148,6 +148,7 @@ const Payments = lazy(() => import("./components/screen/payments/Payments"));
 const RegisterClient = lazy(() => import("./components/screen/admin/RegisterClient"));
 const AdminPartners = lazy(() => import("./components/screen/admin/AdminPartners"));
 const DataRemoval = lazy(() => import("./components/screen/admin/DataRemoval"));
+const LivePage = lazy(() => import("./components/screen/live/LivePage"));
 const PartnerDashboard = lazy(() => import("./components/screen/PartnerDashboard"));
 const DownloadApp = lazy(() => import("./components/screen/DownloadApp"));
 const ForgotPassword = lazy(() => import("./components/screen/login/ForgotPassword"));
@@ -210,6 +211,14 @@ const Router = () => {
             element={
               <ProtectedRoute allowedRoles={["SU"]}>
                 <AdminPartners />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="live"
+            element={
+              <ProtectedRoute allowedRoles={["SU", "AU", "NU", "MU", "MS"]}>
+                <LivePage />
               </ProtectedRoute>
             }
           />

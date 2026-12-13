@@ -348,5 +348,6 @@
   "supportRequestsHint": "Problems customers raised in the app",
   "supportPremiumTitle": "Support requests are for paid plans",
   "supportPremiumHint": "Upgrade your plan to raise requests here, or call or WhatsApp us any time.",
-  "seePlans": "See plans"
+  "seePlans": "See plans",
+  "live": "Live videos"
 }
