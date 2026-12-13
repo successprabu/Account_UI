@@ -27,6 +27,7 @@
     "date-fns": "^3.6.0",
     "file-saver": "^2.0.5",
     "framer-motion": "^11.2.9",
+    "hls.js": "^1.5.20",
     "html2canvas": "^1.4.1",
     "html2pdf.js": "^0.10.3",
     "i18next": "^23.11.5",

@@ -27,6 +27,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
 import AutoStoriesOutlinedIcon from '@mui/icons-material/AutoStoriesOutlined';
 import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
+import LiveTvOutlinedIcon from '@mui/icons-material/LiveTvOutlined';
 import DeleteSweepOutlinedIcon from '@mui/icons-material/DeleteSweepOutlined';
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
@@ -74,6 +75,7 @@ const COLLAPSE_KEY = 'ms-sidebar-collapsed';
  */
 const NAV = [
   { key: 'dashboard', to: '/dashboard', icon: <DashboardOutlinedIcon />, roles: ['SU', 'AU', 'NU', 'MU', 'MS', 'CU'] },
+  { key: 'live', fallback: 'Live videos', to: '/live', icon: <LiveTvOutlinedIcon />, roles: ['SU', 'AU', 'NU', 'MU', 'MS'] },
   { key: 'Clients', to: '/client-list', icon: <PeopleAltOutlinedIcon />, roles: ['SU'] },
   { key: 'registerClient', fallback: 'Register client', to: '/register-client', icon: <PersonAddAltOutlinedIcon />, roles: ['SU'] },
   { key: 'enquiries', fallback: 'Enquiries', to: '/enquiries', icon: <MarkEmailUnreadOutlinedIcon />, roles: ['SU'] },
