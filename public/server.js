@@ -41,6 +41,7 @@ const TYPES = {
   ".ttf": "font/ttf",
   ".eot": "application/vnd.ms-fontobject",
   ".pdf": "application/pdf",
+  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   ".mp4": "video/mp4",
 };
 const COMPRESSIBLE = new Set([".html", ".js", ".mjs", ".css", ".json", ".map", ".txt", ".xml", ".svg", ".ttf", ".eot", ".ico"]);
@@ -187,6 +188,10 @@ function send(req, res, file, stat, status = 200) {
         : "public, max-age=86400",
     "Last-Modified": stat.mtime.toUTCString(),
   };
+
+  if (ext === ".docx" && path.basename(file).startsWith("Antony_Prabu_Resume-")) {
+    headers["Content-Disposition"] = 'attachment; filename="Antony_Prabu_Resume.docx"';
+  }
 
   if (status === 200 && ext !== ".html" && req.headers["if-modified-since"]) {
     const since = Date.parse(req.headers["if-modified-since"]);

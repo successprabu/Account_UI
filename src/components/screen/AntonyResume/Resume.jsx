@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { FiDownload } from 'react-icons/fi';
 import resume from './resume.json';
 import pdfUrl from './Antony_Prabu_Resume.pdf?url';
@@ -6,7 +7,32 @@ import './Resume.css';
 
 const [location, phone, email] = resume.contact;
 
+// Some static hosts serve DOCX as plain text. Preserve the original bytes
+// and set the Word media type locally, with the direct link as a fallback.
+function useWordDownload() {
+  const [url, setUrl] = useState(wordUrl + '?download=1');
+  useEffect(() => {
+    const controller = new AbortController();
+    let localUrl;
+    fetch(wordUrl + '?download=1', { signal: controller.signal })
+      .then(response => response.ok ? response.arrayBuffer() : null)
+      .then(bytes => {
+        if (!bytes || controller.signal.aborted) return;
+        const type = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+        localUrl = URL.createObjectURL(new Blob([bytes], { type }));
+        setUrl(localUrl);
+      })
+      .catch(() => { /* Keep the direct download available. */ });
+    return () => {
+      controller.abort();
+      if (localUrl) URL.revokeObjectURL(localUrl);
+    };
+  }, []);
+  return url;
+}
+
 export default function Resume() {
+  const wordDownload = useWordDownload();
   return (
     <article className="antony-cv">
       <header>
@@ -24,7 +50,7 @@ export default function Resume() {
           <a href={pdfUrl} download="Antony_Prabu_Resume.pdf">
             <FiDownload aria-hidden="true" /> Export PDF
           </a>
-          <a href={wordUrl} download="Antony_Prabu_Resume.docx">
+          <a href={wordDownload} download="Antony_Prabu_Resume.docx">
             <FiDownload aria-hidden="true" /> Export Word
           </a>
         </div>
