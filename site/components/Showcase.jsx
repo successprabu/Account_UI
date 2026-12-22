@@ -3,20 +3,18 @@
 import { useState } from 'react';
 import Icon from './Icon';
 import SmartLink from './SmartLink';
-import { Crown } from './Ornaments';
 import { useT } from './i18n';
-import { DEMOS } from './Demos';
+import ProductPreview from './Demos';
 import { PRODUCTS } from '../lib/products';
 
 const SHOWN = PRODUCTS.filter((p) => p.showcase);
 const OTHERS = PRODUCTS.filter((p) => !p.showcase);
 
-/** Product tabs: a looping demo inside a palace arch on one side, what the product does on the other. */
+/** Product tabs: an animated preview on one side, what the product does on the other. */
 export default function Showcase() {
   const t = useT();
   const [active, setActive] = useState(SHOWN[0].id);
   const p = SHOWN.find((x) => x.id === active);
-  const Demo = DEMOS[p.id];
   return (
     <>
       <div className="product-tabs" role="tablist" aria-label={t('Products')}>
@@ -29,18 +27,7 @@ export default function Showcase() {
       </div>
 
       <div className="showcase" role="tabpanel">
-        <div className="arch-wrap" key={`demo-${p.id}`}>
-          <div className="arch">
-            <span className="live-chip">
-              <i />
-              {t('Live demo')}
-            </span>
-            <div className="arch-inner">
-              <Crown className="arch-crown" />
-              <Demo />
-            </div>
-          </div>
-        </div>
+        <ProductPreview key={p.id} product={p} />
         <div className="showcase-copy" key={`copy-${p.id}`}>
           <span className="medallion">
             <Icon name={p.icon} />
@@ -76,9 +63,7 @@ export default function Showcase() {
         {OTHERS.map((o, i) => (
           <div className="reveal" style={{ '--d': `${i * 0.1}s` }} key={o.id}>
             <div className="royal-card more-card">
-              <span className="medallion">
-                <Icon name={o.icon} />
-              </span>
+              <ProductPreview product={o} />
               <div>
                 <h3>
                   {t(o.title)} {o.comingSoon && <span className="badge" style={{ color: 'var(--maroon)' }}>{t('Coming soon')}</span>}
