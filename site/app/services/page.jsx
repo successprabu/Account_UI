@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import Icon from '../../components/Icon';
 import SmartLink from '../../components/SmartLink';
 import { DemoMenu } from '../../components/Header';
-import { Crown, Rosette } from '../../components/Ornaments';
-import { DEMOS } from '../../components/Demos';
+import { Rosette } from '../../components/Ornaments';
+import ProductPreview from '../../components/Demos';
 import { PageHero } from '../../components/Sections';
 import { useT } from '../../components/i18n';
 import { PRODUCTS } from '../../lib/products';
@@ -38,7 +38,6 @@ const IDS = PRODUCTS.map((p) => p.id);
 
 function ProductSection({ p, index }) {
   const t = useT();
-  const Demo = DEMOS[p.id];
   const dark = index % 2 === 1;
   return (
     <section id={p.id} className={`section product-section ${dark ? 'section-navy on-dark' : index % 4 === 0 ? 'section-ivory' : 'section-cream'}`} aria-labelledby={`${p.id}-title`}>
@@ -80,47 +79,22 @@ function ProductSection({ p, index }) {
         </div>
 
         <div className="reveal" style={{ '--d': '0.12s' }}>
-          {Demo ? (
-            <div className="arch">
-              <span className="live-chip">
-                <i />
-                {t('Live demo')}
-              </span>
-              <div className="arch-inner">
-                <Crown className="arch-crown" />
-                <Demo />
-              </div>
-            </div>
-          ) : (
-            <div className="royal-card feature-panel">
-              <span className="eyebrow">{t(p.comingSoon ? 'What it will do' : 'What it does')}</span>
-              <ul className="checklist">
-                {p.features.map((f) => (
-                  <li key={f}>
-                    <Icon name="checkCircle" />
-                    <span>{t(f)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <ProductPreview product={p} />
         </div>
       </div>
-      {Demo && (
-        <div className="container">
-          <div className="feature-strip reveal">
-            <span className="eyebrow">{t('What it does')}</span>
-            <ul className="checklist">
-              {p.features.map((f) => (
-                <li key={f}>
-                  <Icon name="checkCircle" />
-                  <span>{t(f)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div className="container">
+        <div className="feature-strip reveal">
+          <span className="eyebrow">{t(p.comingSoon ? 'What it will do' : 'What it does')}</span>
+          <ul className="checklist">
+            {p.features.map((f) => (
+              <li key={f}>
+                <Icon name="checkCircle" />
+                <span>{t(f)}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      )}
+      </div>
     </section>
   );
 }
