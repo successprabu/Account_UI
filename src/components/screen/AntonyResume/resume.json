@@ -1,0 +1,87 @@
+{
+  "name": "Antony Prabu V",
+  "title": "Technical Lead | .NET Full Stack Developer",
+  "contact": [
+    "Chennai, India",
+    "+91 80503 86769",
+    "successprabumca@gmail.com"
+  ],
+  "summary": "Technical Lead with nearly 15 years of experience building enterprise applications across mortgage lending, healthcare, logistics and ERP. I lead API development, review code and mentor engineers while working hands-on with .NET, SQL Server, Google Cloud and Azure.",
+  "skills": [
+    [
+      "Backend",
+      "C#, .NET Core 6/8, ASP.NET MVC, Web API, WCF, microservices, Entity Framework, Dapper"
+    ],
+    [
+      "Frontend",
+      "Angular 12/13/16, React.js, WPF"
+    ],
+    [
+      "Data",
+      "SQL Server, MongoDB, SSIS, SSRS, Crystal Reports"
+    ],
+    [
+      "Cloud",
+      "Google Cloud, Azure Functions, App Service, Azure SQL, Docker, Kubernetes, Azure DevOps, Git"
+    ]
+  ],
+  "jobs": [
+    {
+      "company": "Techstar Software Development (India) Private Limited",
+      "dates": "Aug 2025 - Present",
+      "role": "Technical Lead / Chennai | Client: Rocket (formerly Mr. Cooper)",
+      "projects": [
+        {
+          "title": "Libra | U.S. Loan Management | Jun 2026 - Present",
+          "details": "Develop and maintain a .NET application using WPF for the desktop interface, WCF for services and SQL Server for data storage. Developed and tested wrapper APIs for eight services. Work on WCF automation, prepare CSV test data and investigate issues with QA."
+        },
+        {
+          "title": "Cirrus | U.S. Loan Management | Aug 2025 - May 2026",
+          "details": "Developed .NET Core services backed by SQL Server and worked with Docker and Kubernetes to run containerized applications on Google Cloud."
+        }
+      ]
+    },
+    {
+      "company": "Mimasoft Technologies Pvt Ltd",
+      "dates": "Feb 2024 - Jul 2025",
+      "role": "Lead Engineer / Chennai",
+      "projects": [
+        {
+          "details": "Led four developers building dental practice management modules with Angular, .NET Core Web APIs and SQL Server. Implemented role-based access and migrated healthcare data using SSIS."
+        }
+      ]
+    },
+    {
+      "company": "AES Technologies (India) Pvt Ltd",
+      "dates": "Oct 2021 - Jan 2024",
+      "role": "Senior Software Engineer / Coimbatore",
+      "projects": [
+        {
+          "details": "Built .NET Core microservice APIs with SQL Server and contributed to React.js screens for textile preproduction, order fulfilment and shipment tracking."
+        }
+      ]
+    },
+    {
+      "company": "Easy Design Systems (Acer ODC)",
+      "dates": "Sep 2017 - Sep 2021",
+      "role": "Senior Software Engineer / Coimbatore",
+      "projects": [
+        {
+          "details": "Enhanced ERP applications with ASP.NET MVC, C#, SQL Server, SSIS and SSRS. Gathered requirements from international clients, reviewed code and mentored junior developers."
+        }
+      ]
+    },
+    {
+      "company": "GTR Aluminium Pvt Ltd",
+      "dates": "Jan 2012 - Sep 2017",
+      "role": "Software Engineer / Bengaluru",
+      "projects": [
+        {
+          "details": "Developed web pages and reports for the G Systems ERP platform using C#, .NET, SSIS, SSRS and Crystal Reports. Documented application workflows for support and knowledge transfer."
+        }
+      ]
+    }
+  ],
+  "school": "St. Joseph's College, Tiruchirappalli | Bharathidasan University",
+  "degrees": "Master of Computer Applications, 2011 / 77%   |   B.Sc. Physics, 2008 / 72%"
+}
