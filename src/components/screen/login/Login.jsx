@@ -25,7 +25,7 @@ import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined
 import PhoneIphoneOutlinedIcon from "@mui/icons-material/PhoneIphoneOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import LoginIcon from "@mui/icons-material/Login";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import LoginStories from "./LoginStories";
 import { loginSchema } from "../../../validations/ValidationSchema";
 import { LOGIN_API, LOGIN_USER_ACCOUNT_CHECK_API } from "../../common/CommonApiURL";
 import axios from "axios";
@@ -198,23 +198,6 @@ const Login = () => {
       <AppHeader />
       <Container maxWidth="lg" sx={{ flex: 1, display: "flex", alignItems: "center", py: { xs: 4, md: 8 } }}>
         <Grid container spacing={{ xs: 4, md: 8 }} alignItems="center">
-          <Grid item xs={12} md={6} sx={{ display: { xs: "none", md: "block" } }}>
-            <Box sx={{ background: "var(--ms-gradient)", color: "#fff", borderRadius: 5, p: 6 }}>
-              <Typography variant="h2" component="h2" sx={{ color: "#fff" }}>
-                {t("welcome_back")}
-              </Typography>
-              <Typography sx={{ mt: 2, opacity: 0.9, fontSize: 17 }}>{t("login_illustration_text")}</Typography>
-              <Stack spacing={1.5} sx={{ mt: 4 }}>
-                {["DigiMoi", "Mahal Management", "Reports in PDF and Excel"].map((x) => (
-                  <Stack key={x} direction="row" spacing={1.25} alignItems="center">
-                    <CheckCircleIcon sx={{ fontSize: 20, opacity: 0.9 }} />
-                    <Typography>{x}</Typography>
-                  </Stack>
-                ))}
-              </Stack>
-            </Box>
-          </Grid>
-
           <Grid item xs={12} md={6}>
             <Card sx={{ p: { xs: 3, sm: 5 }, maxWidth: 480, mx: "auto", boxShadow: "var(--ms-shadow-md)" }}>
               <Typography variant="h3" component="h1">
@@ -322,6 +305,15 @@ const Login = () => {
                 <AndroidIcon fontSize="small" /> {t("getAndroidApp", { defaultValue: "Get the Android app" })}
               </MuiLink>
             </Card>
+          </Grid>
+
+          <Grid item xs={12} md={6} sx={{ order: { md: -1 } }}>
+            <Box sx={{ background: "var(--ms-gradient)", color: "#fff", borderRadius: 5, p: { xs: 2, sm: 4 }, maxWidth: { xs: 480, md: "none" }, mx: "auto" }}>
+              <Typography variant="h2" component="h2" sx={{ color: "#fff" }}>
+                {t("welcome_back")}
+              </Typography>
+              <LoginStories />
+            </Box>
           </Grid>
         </Grid>
       </Container>
