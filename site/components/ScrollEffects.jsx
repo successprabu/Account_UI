@@ -8,7 +8,7 @@ export default function ScrollEffects() {
   const pathname = usePathname();
   useEffect(() => {
     const items = document.querySelectorAll('.reveal:not(.in-view), .steps:not(.in-view)');
-    if (!('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       items.forEach((el) => el.classList.add('in-view'));
       return undefined;
     }
@@ -20,7 +20,8 @@ export default function ScrollEffects() {
             io.unobserve(e.target);
           }
         }),
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+      // Even a section taller than the viewport must be able to reveal.
+      { rootMargin: '0px 0px -4% 0px', threshold: 0 },
     );
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
