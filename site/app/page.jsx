@@ -114,7 +114,9 @@ export default function HomePage() {
         <div className="container">
           <div className="hero-grid">
             <div>
-              <span className="eyebrow">{t('Modernize · Digitize · AI')}</span>
+              <span className="eyebrow" style={{ textTransform: 'none', letterSpacing: '0.08em', maxWidth: '100%' }}>
+                <span style={{ textWrap: 'balance' }}>{t('Modernize • Digitize • AI-Automation')}</span>
+              </span>
               <h1>
                 <KineticTitle text={t('Take your business digital and')} />{' '}
                 <KineticTitle text={t('grow it with AI')} gold />

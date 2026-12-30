@@ -242,7 +242,7 @@ const Home = () => {
           <Grid container spacing={{ xs: 5, md: 6 }} alignItems="center">
             <Grid item xs={12} md={6}>
               <Reveal y={20}>
-                <Chip icon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />} label={tx('Modernize · Digitize · AI')} variant="outlined" color="primary" sx={{ mb: 2.5, bgcolor: 'background.paper' }} />
+                <Chip icon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />} label={tx('Modernize • Digitize • AI-Automation')} variant="outlined" color="primary" sx={{ mb: 2.5, bgcolor: 'background.paper', height: 'auto', minHeight: 32, '& .MuiChip-label': { whiteSpace: 'normal', py: 0.5 } }} />
               </Reveal>
               <Reveal delay={0.1}>
                 <Typography variant="h1" component="h1" sx={{ fontSize: { xs: 34, sm: 44, md: 52 }, letterSpacing: '-0.02em', lineHeight: 1.12 }}>
