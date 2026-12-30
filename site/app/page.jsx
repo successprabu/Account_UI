@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icon from '../components/Icon';
 import SmartLink from '../components/SmartLink';
 import PaperToAi from '../components/PaperToAi';
 import Showcase from '../components/Showcase';
 import { DemoMenu } from '../components/Header';
 import { Rosette } from '../components/Ornaments';
-import { SectionHead } from '../components/Sections';
+import { KineticTitle, SectionHead } from '../components/Sections';
 import { useT } from '../components/i18n';
 
 const ASSURE = [
@@ -67,14 +67,15 @@ const FEATURES = [
 ];
 
 /** "Made for …" with the words taking turns. */
-function RotatingWord({ words }) {
+function RotatingWord({ words, playing }) {
   const [i, setI] = useState(0);
   useEffect(() => {
+    if (!playing) return;
     const id = setInterval(() => setI((x) => (x + 1) % words.length), 2400);
     return () => clearInterval(id);
-  }, [words.length]);
+  }, [words.length, playing]);
   return (
-    <span className="rotating" aria-live="polite">
+    <span className="rotating">
       {words.map((w, n) => (
         <span key={w} className={n === i ? 'on' : undefined} aria-hidden={n !== i}>
           {w}
@@ -86,10 +87,28 @@ function RotatingWord({ words }) {
 
 export default function HomePage() {
   const t = useT();
+  const hero = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [reduced, setReduced] = useState(true);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduced(media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    const observer = window.IntersectionObserver && new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    if (observer) observer.observe(hero.current);
+    else setVisible(true);
+    return () => {
+      media.removeEventListener('change', sync);
+      observer?.disconnect();
+    };
+  }, []);
+  const playing = visible && !paused && !reduced;
   return (
     <>
       {/* Hero */}
-      <section className="hero on-dark">
+      <section ref={hero} className="hero home-hero on-dark" data-paused={paused}>
         <Rosette className="hero-rosette" />
         <Rosette className="hero-rosette left" />
         <div className="container">
@@ -97,10 +116,11 @@ export default function HomePage() {
             <div>
               <span className="eyebrow">{t('Modernize · Digitize · AI')}</span>
               <h1>
-                {t('Take your business digital and')} <span className="gold-text">{t('grow it with AI')}</span>
+                <KineticTitle text={t('Take your business digital and')} />{' '}
+                <KineticTitle text={t('grow it with AI')} gold />
               </h1>
               <p className="hero-made-for">
-                {t('Made for')} <RotatingWord words={AUDIENCE.map((w) => t(w))} />
+                {t('Made for')} <RotatingWord playing={playing} words={AUDIENCE.map((w) => t(w))} />
               </p>
               <p className="lead">
                 {t('MySuccess replaces paperwork with simple cloud software, automates daily tasks and uses AI to help you make better decisions.')}
@@ -116,7 +136,7 @@ export default function HomePage() {
                 </SmartLink>
               </div>
             </div>
-            <PaperToAi />
+            <PaperToAi playing={playing} paused={paused} onPause={setPaused} />
           </div>
         </div>
       </section>
@@ -230,9 +250,9 @@ export default function HomePage() {
       <section className="section section-cream">
         <div className="container">
           <SectionHead eyebrow={t('Included with every product')} title={t('Built for the way you work')} />
-          <div className="grid grid-3">
+          <div className="feature-bento">
             {FEATURES.map((f, i) => (
-              <div key={f.title} className="feature reveal" style={{ '--d': `${(i % 3) * 0.1}s` }}>
+              <div key={f.title} className={`feature reveal tile-${f.icon}`} style={{ '--d': `${(i % 3) * 0.1}s` }}>
                 <span className="medallion sm">
                   <Icon name={f.icon} />
                 </span>
@@ -240,6 +260,14 @@ export default function HomePage() {
                   <h3>{t(f.title)}</h3>
                   <p>{t(f.text)}</p>
                 </div>
+                {f.icon === 'language' && (
+                  <div className="language-art" aria-hidden="true">
+                    {['A', 'அ', 'अ', 'అ', 'ಕ', 'മ'].map(letter => <span key={letter}>{letter}</span>)}
+                  </div>
+                )}
+                {f.icon === 'wallet' && (
+                  <div className="price-art" aria-hidden="true"><i /><i /><i>₹</i></div>
+                )}
               </div>
             ))}
           </div>

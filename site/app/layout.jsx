@@ -1,5 +1,6 @@
 import Script from 'next/script';
 import './globals.css';
+import './motion.css';
 import Providers from '../components/Providers';
 import { metaFor } from '../lib/seo';
 

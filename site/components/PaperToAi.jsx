@@ -9,7 +9,7 @@ const STAGES = [
   { id: 'digital', icon: 'monitor', label: 'Digital', caption: 'Every entry saved and every total right, on any device' },
   { id: 'ai', icon: 'sparkles', label: 'AI insights', caption: 'Smart suggestions from your own data' },
 ];
-const STAGE_MS = 4200;
+const STAGE_MS = 5500;
 
 const ROWS = [
   ['Ravi Kumar · Advance', '₹5,000'],
@@ -19,6 +19,7 @@ const ROWS = [
 ];
 
 function Paper() {
+  const t = useT();
   return (
     <div className="notebook" aria-hidden="true">
       {ROWS.map(([a, b], i) => (
@@ -28,9 +29,9 @@ function Paper() {
         </div>
       ))}
       <div className="total">
-        <span>Total</span>
+        <span>{t('Total')}</span>
         <span>
-          <s>13,150</s> 12,7?? ?
+          <s>₹13,150</s> ?
         </span>
       </div>
     </div>
@@ -89,36 +90,66 @@ function Insight() {
 
 const VIEWS = { paper: Paper, digital: Digital, ai: Insight };
 
-/** The hero story: a notebook page becomes clean digital records, then an AI suggestion. Plays by itself. */
-export default function PaperToAi() {
+// Only the inner layers rotate. The pointer target stays fixed to avoid feedback.
+function tilt(event) {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = event.currentTarget;
+  const box = el.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width;
+  const y = (event.clientY - box.top) / box.height;
+  el.style.setProperty('--yaw', `${(x - 0.5) * 12}deg`);
+  el.style.setProperty('--pitch', `${(0.5 - y) * 9}deg`);
+  el.style.setProperty('--light', `${x * 100}%`);
+}
+
+function resetTilt(event) {
+  for (const key of ['--pitch', '--yaw', '--light']) event.currentTarget.style.removeProperty(key);
+}
+
+export default function PaperToAi({ playing, paused, onPause }) {
   const t = useT();
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [i, setI] = useState(2);
   useEffect(() => {
-    if (paused) return undefined;
-    const id = setTimeout(() => setI((x) => (x + 1) % STAGES.length), STAGE_MS);
+    if (!playing) return;
+    const id = setTimeout(() => setI(x => (x + 1) % STAGES.length), STAGE_MS);
     return () => clearTimeout(id);
-  }, [i, paused]);
-  const s = STAGES[i];
-  const View = VIEWS[s.id];
+  }, [i, playing]);
+
   return (
-    <div className="story" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="story-frame">
-        <div className="story-inner">
-          <div className="story-tabs" role="tablist" aria-label={t('From paper to AI')}>
-            {STAGES.map((x, n) => (
-              <button key={x.id} type="button" role="tab" aria-selected={n === i} onClick={() => setI(n)}>
-                <Icon name={x.icon} />
-                {n + 1}. {t(x.label)}
+    <div className="story" onPointerMove={paused ? undefined : tilt} onPointerLeave={resetTilt}>
+      <div className="story-rig">
+        <div className="story-frame">
+          <div className="story-inner">
+            <div className="story-tabs" role="group" aria-label={t('From paper to AI')}>
+              {STAGES.map((stage, n) => (
+                <button key={stage.id} type="button" aria-pressed={n === i}
+                  onClick={() => { setI(n); onPause(true); }}>
+                  <Icon name={stage.icon} />{t(stage.label)}
+                </button>
+              ))}
+              <button className="story-toggle" type="button" aria-label={paused ? 'Play animation' : 'Pause animation'}
+                onClick={() => onPause(!paused)}>
+                <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                  <path d={paused ? 'M4 2v14l12-7Z' : 'M4 3h3v12H4Zm7 0h3v12h-3Z'} />
+                </svg>
               </button>
-            ))}
-          </div>
-          {!paused && <span key={i} className="story-progress" style={{ animationDuration: `${STAGE_MS}ms` }} />}
-          <div className="story-stage" key={s.id} role="tabpanel">
-            <View />
-            <p className="story-caption">{t(s.caption)}</p>
+              {playing && <span key={i} className="story-progress" style={{ animationDuration: `${STAGE_MS}ms` }} />}
+            </div>
+            <div className="story-stack">
+              {STAGES.map((stage, n) => {
+                const View = VIEWS[stage.id];
+                return (
+                  <div className="story-stage" key={stage.id} aria-hidden={n !== i}>
+                    <View />
+                    <p className="story-caption">{t(stage.caption)}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
+        <span className="orbit-icon orbit-cloud" aria-hidden="true"><Icon name="cloud" /></span>
+        <span className="orbit-icon orbit-star" aria-hidden="true"><Icon name="sparkles" /></span>
       </div>
     </div>
   );
